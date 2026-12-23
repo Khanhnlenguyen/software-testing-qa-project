@@ -1,32 +1,9 @@
 # Kiến trúc
 
-```mermaid
-flowchart LR
-    subgraph Browser[Trình duyệt]
-        Store[store.js]
-        Lab[lab.js]
-    end
-    subgraph Domain[src/domain, dùng chung]
-        Rules[rules.mjs]
-        Logic[shop-logic.mjs]
-        Search[product-search.mjs]
-    end
-    subgraph Server[Máy chủ Node.js]
-        App[app.mjs]
-        Http[http/*]
-        Orders[orders/order-service.mjs]
-        Load[load/load-runner.mjs]
-    end
-    Worker[load-worker.mjs<br/>tiến trình con]
-    Store --> Logic & Search
-    Store -->|HTTP| App
-    Lab -->|HTTP| App
-    App --> Http & Orders & Load
-    Orders --> Logic
-    Logic --> Rules
-    Load -->|fork| Worker
-    Worker -->|HTTP| App
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/moc-architecture-dark.svg">
+  <img src="images/moc-architecture.svg" alt="Trình duyệt và máy chủ Node.js cùng dùng các quy tắc trong src/domain" width="100%">
+</picture>
 
 ## Các quyết định chính
 
@@ -42,20 +19,9 @@ flowchart LR
 
 ## Luồng tạo đơn
 
-```mermaid
-sequenceDiagram
-    actor U as Khách
-    participant W as Trình duyệt
-    participant S as Máy chủ
-    U->>W: Xác nhận đơn
-    W->>S: POST /api/orders, Idempotency-Key K
-    S->>S: Xác thực, tính lại giá, lưu theo khóa K
-    S--xW: 201 nhưng mất kết nối
-    W-->>U: Chưa nhận được xác nhận
-    U->>W: Gửi lại
-    W->>S: POST /api/orders, vẫn khóa K
-    S-->>W: 200, đúng đơn đã tạo
-    W-->>U: Đặt món thành công
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/moc-order-sequence-dark.svg">
+  <img src="images/moc-order-sequence.svg" alt="Mất phản hồi 201, khách gửi lại cùng Idempotency-Key và nhận đúng đơn đã tạo" width="100%">
+</picture>
 
 Đặc tả đầy đủ của API nằm trong [openapi.yaml](openapi.yaml).
