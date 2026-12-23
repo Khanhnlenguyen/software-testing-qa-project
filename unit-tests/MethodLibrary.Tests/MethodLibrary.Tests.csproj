@@ -19,6 +19,7 @@
     <Reference Include="MethodLibrary">
       <HintPath>../lib/MethodLibrary.dll</HintPath>
     </Reference>
+    <ProjectReference Include="../MethodLibrary.Corrected/MethodLibrary.Corrected.csproj" />
     <None Include="Data/*.csv" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 

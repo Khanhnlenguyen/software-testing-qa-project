@@ -2,11 +2,22 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace MethodLibrary.Tests;
 
-/// <summary>So thư viện với một cách tính độc lập trên toàn miền hoặc trên dữ liệu ngẫu nhiên.</summary>
 [TestClass]
-public class OracleTests
+public class OriginalOracleTests : OracleTests
 {
-    private readonly MethodLibrary library = new();
+    protected override ILibrary Library { get; } = new OriginalLibrary();
+}
+
+[TestClass]
+public class CorrectedOracleTests : OracleTests
+{
+    protected override ILibrary Library { get; } = new FixedLibrary();
+}
+
+/// <summary>So thư viện với một cách tính độc lập trên toàn miền hoặc trên dữ liệu ngẫu nhiên.</summary>
+public abstract class OracleTests
+{
+    protected abstract ILibrary Library { get; }
 
     [TestMethod("OR01 primeCheck khớp phép thử chia trên toàn miền 0–1000")]
     public void PrimeCheckMatchesTrialDivision()
@@ -14,7 +25,7 @@ public class OracleTests
         for (var n = 0; n <= 1000; n++)
         {
             var expected = n >= 2 && Enumerable.Range(2, Math.Max(0, (int)Math.Sqrt(n) - 1)).All(d => n % d != 0);
-            Assert.AreEqual(expected, library.primeCheck(n), $"n = {n}");
+            Assert.AreEqual(expected, Library.PrimeCheck(n), $"n = {n}");
         }
     }
 
@@ -33,7 +44,7 @@ public class OracleTests
                 cost += units * price;
                 left -= units;
             }
-            Assert.AreEqual((double)(cost * 1.1m), library.TinhTienDien(100, 100 + used), 0.01, $"{used} kWh");
+            Assert.AreEqual((double)(cost * 1.1m), Library.TinhTienDien(100, 100 + used), 0.01, $"{used} kWh");
         }
     }
 
@@ -46,7 +57,7 @@ public class OracleTests
             var actual = Enumerable.Range(0, random.Next(1, 60)).Select(_ => random.Next(-50, 50)).ToArray();
             var expected = (int[])actual.Clone();
             Array.Sort(expected);
-            library.QuickSort(actual, 0, actual.Length - 1);
+            Library.QuickSort(actual, 0, actual.Length - 1);
             CollectionAssert.AreEqual(expected, actual, $"Vòng {round}");
         }
     }
@@ -59,7 +70,7 @@ public class OracleTests
         {
             var array = Enumerable.Range(0, random.Next(0, 7)).Select(_ => random.Next(0, 2)).ToArray();
             var expected = array.SequenceEqual(array.Reverse());
-            Assert.AreEqual(expected, library.IsSymmetry(array, array.Length), string.Join('|', array));
+            Assert.AreEqual(expected, Library.IsSymmetry(array, array.Length), string.Join('|', array));
         }
     }
 }

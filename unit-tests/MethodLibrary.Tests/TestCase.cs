@@ -27,12 +27,24 @@ public sealed record TestCase(string Id, string[] Args, string Expected, string 
     public int[] Ints(int index) =>
         Args[index] == "EMPTY" ? [] : Array.ConvertAll(Args[index].Split('|'), int.Parse);
 
+    /// <summary>
+    /// Đọc dữ liệu và từ chối dòng sai cấu trúc. Một dấu phẩy thừa làm lệch cột có thể khiến
+    /// ca kiểm thử luôn đạt mà không kiểm tra gì.
+    /// </summary>
     public static IEnumerable<object[]> Load(string function)
     {
         var file = Path.Combine(AppContext.BaseDirectory, "Data", $"{function}.csv");
-        foreach (var line in File.ReadLines(file).Skip(1).Where(line => line.Length > 0))
+        var lines = File.ReadLines(file).Where(line => line.Length > 0).Select(line => line.Split(','));
+        var columns = 0;
+        foreach (var cells in lines)
         {
-            var cells = line.Split(',');
+            if (columns == 0)
+            {
+                columns = cells.Length;
+                continue;
+            }
+            if (cells.Length != columns || (cells[^2].Length > 0 && !cells[^2].StartsWith("LIB-")))
+                throw new InvalidDataException($"{function}.csv: dòng {cells[0]} sai cấu trúc.");
             yield return [new TestCase(cells[0], cells[1..^3], cells[^3], cells[^2], cells[^1])];
         }
     }
@@ -48,10 +60,10 @@ public sealed record TestCase(string Id, string[] Args, string Expected, string 
 public static class Spec
 {
     /// <summary>
-    /// So kết quả thật với đặc tả. Với ca gắn mã lỗi, test yêu cầu lỗi vẫn còn tái hiện,
-    /// để khi thư viện được sửa thì test báo ngay và nhãn lỗi được gỡ.
+    /// So kết quả thật với đặc tả. Khi <paramref name="hasDefect"/> là true, test yêu cầu lỗi
+    /// vẫn còn tái hiện, để thư viện gốc được sửa thì test báo ngay và nhãn lỗi được gỡ.
     /// </summary>
-    public static void Verify(TestCase test, Func<string> act)
+    public static void Verify(TestCase test, bool hasDefect, Func<string> act)
     {
         string actual;
         try
@@ -68,7 +80,7 @@ public static class Spec
             ? actual.StartsWith("throws ")
             : actual == expected;
 
-        if (test.HasKnownDefect)
+        if (hasDefect)
             Assert.IsFalse(matches, $"{test.Defect} không còn tái hiện ở {test.Id}. Hãy xóa mã lỗi khỏi tệp CSV.");
         else
             Assert.IsTrue(matches, $"{test.Id}: mong đợi \"{expected}\", nhận được \"{actual}\".");
