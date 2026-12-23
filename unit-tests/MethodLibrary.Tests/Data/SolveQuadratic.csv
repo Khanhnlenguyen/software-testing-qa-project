@@ -1,0 +1,12 @@
+Id,a,b,c,Expected,Defect,Technique
+QE01,0,0,0,Vô số nghiệm,,a = b = c = 0
+QE02,0,0,5,Vô nghiệm,,a = b = 0
+QE03,0,2,-4,Có 1 nghiệm: 2 và 2,,Phương trình bậc nhất
+QE04,1,3,2,Có 2 nghiệm phân biệt: -2 và -1,,Delta > 0
+QE05,-1,3,-2,Có 2 nghiệm phân biệt: 1 và 2,,Delta > 0 và a < 0
+QE06,1,0,-4,Có 2 nghiệm phân biệt: -2 và 2,,b = 0
+QE07,1,1,1,Vô nghiệm,,Delta < 0
+QE08,1,0,0,Có nghiệm kép: 0 và 0,,Delta = 0 và b = 0
+QE09,1,2,1,Có nghiệm kép: -1 và -1,LIB-05,Delta = 0
+QE10,2,4,2,Có nghiệm kép: -1 và -1,LIB-05,Delta = 0 và a > 1
+QE11,1,50000,0,Có 2 nghiệm phân biệt: -50000 và 0,LIB-06,b * b vượt miền int

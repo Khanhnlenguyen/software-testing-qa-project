@@ -1,0 +1,14 @@
+Id,n,Expected,Defect,Technique
+LY01,1581,throws Exception,LIB-02,Biên dưới - 1
+LY02,0,throws Exception,LIB-02,Lớp không hợp lệ
+LY03,-4,throws Exception,LIB-02,Lớp không hợp lệ
+LY04,1582,False,,Biên dưới
+LY05,1583,False,,Biên dưới + 1
+LY06,1584,True,,Chia hết cho 4
+LY07,1600,True,,Chia hết cho 400
+LY08,2000,True,,Chia hết cho 400
+LY09,1700,False,LIB-01,Chia hết cho 100 mà không cho 400
+LY10,1900,False,LIB-01,Chia hết cho 100 mà không cho 400
+LY11,2100,False,LIB-01,Chia hết cho 100 mà không cho 400
+LY12,2023,False,,Không chia hết cho 4
+LY13,2024,True,,Chia hết cho 4

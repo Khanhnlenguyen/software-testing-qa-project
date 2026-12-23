@@ -1,0 +1,9 @@
+Id,a,Expected,Defect,Technique
+LG01,EMPTY,2147483647,,Mảng rỗng
+LG02,0|2147483647,2147483647,,Biên trên int
+LG03,7,7,LIB-11,Một phần tử
+LG04,9|1|2,9,LIB-11,Lớn nhất ở đầu
+LG05,7|-2|19|4|11,19,LIB-11,Lớn nhất ở giữa
+LG06,1|2|9,9,LIB-11,Lớn nhất ở cuối
+LG07,-5|-2|-9,-2,LIB-11,Toàn số âm
+LG08,-2147483648|-2147483648,-2147483648,LIB-11,Biên dưới int

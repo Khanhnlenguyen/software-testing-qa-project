@@ -1,0 +1,111 @@
+{
+    "title": "REC01 - Tai danh muc va luu ban nhap",
+    "steps": [
+        {
+            "type": "setViewport",
+            "width": 1263,
+            "height": 331,
+            "deviceScaleFactor": 1,
+            "isMobile": false,
+            "hasTouch": false,
+            "isLandscape": false
+        },
+        {
+            "type": "navigate",
+            "url": "http://127.0.0.1:4181/lab",
+            "assertedEvents": [
+                {
+                    "type": "navigation",
+                    "url": "http://127.0.0.1:4181/lab",
+                    "title": "DevTools Lab · Nhóm 9"
+                }
+            ]
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "a:nth-of-type(2) > span"
+                ],
+                [
+                    "xpath//html/body/aside/nav/a[2]/span"
+                ],
+                [
+                    "pierce/a:nth-of-type(2) > span"
+                ],
+                [
+                    "text/Ứng dụng mẫu"
+                ]
+            ],
+            "offsetY": 11.328125,
+            "offsetX": 52
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Tính và lưu bản nháp →"
+                ],
+                [
+                    "#calculate"
+                ],
+                [
+                    "xpath///*[@id=\"calculate\"]"
+                ],
+                [
+                    "pierce/#calculate"
+                ],
+                [
+                    "text/Tính và lưu bản"
+                ]
+            ],
+            "offsetY": 25.21875,
+            "offsetX": 165
+        },
+        {
+            "type": "keyDown",
+            "target": "main",
+            "key": "MediaPlayPause"
+        },
+        {
+            "type": "keyUp",
+            "key": "MediaPlayPause",
+            "target": "main"
+        },
+        {
+            "type": "keyDown",
+            "target": "main",
+            "key": "MediaPlayPause"
+        },
+        {
+            "type": "keyUp",
+            "key": "MediaPlayPause",
+            "target": "main"
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/↻ Tải danh mục"
+                ],
+                [
+                    "#catalog"
+                ],
+                [
+                    "xpath///*[@id=\"catalog\"]"
+                ],
+                [
+                    "pierce/#catalog"
+                ],
+                [
+                    "text/↻ Tải danh mục"
+                ]
+            ],
+            "offsetY": 25.142234802246094,
+            "offsetX": 68.828125
+        }
+    ]
+}

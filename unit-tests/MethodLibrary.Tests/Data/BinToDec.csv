@@ -1,0 +1,14 @@
+Id,sbin,Expected,Defect,Technique
+BD01,0,0,,Biên dưới
+BD02,1,1,,Biên dưới + 1
+BD03,1010,10,,Lớp hợp lệ
+BD04,0001,1,,Số 0 ở đầu
+BD05,1111111111111111111111111111111,2147483647,,Biên int
+BD06,11111111111111111111111111111111,4294967295,,Vượt biên int
+BD07,111111111111111111111111111111111111111111111111111111111111111,9223372036854775807,,Biên long
+BD08,2,throws FormatException,,Ký tự ngoài 0 và 1
+BD09,10201,throws FormatException,,Ký tự ngoài 0 và 1
+BD10,abc,throws FormatException,,Không phải số
+BD11,NULL,throws FormatException,LIB-03,Tham chiếu null
+BD12,EMPTY,throws FormatException,LIB-03,Chuỗi rỗng
+BD13,-1,throws FormatException,LIB-03,Có dấu trừ

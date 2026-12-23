@@ -1,0 +1,10 @@
+Id,a,b,c,Expected,Defect,Technique
+MX01,1,2,3,3,,Lớn nhất ở c
+MX02,1,3,2,3,,Lớn nhất ở b
+MX03,3,2,1,3,,Lớn nhất ở a
+MX04,5,5,5,5,,Ba số bằng nhau
+MX05,1,1,1,1,,Biên dưới
+MX06,50,1,1,50,,Biên trên
+MX07,0,1,1,throws Exception,,Biên dưới - 1
+MX08,1,51,1,throws Exception,,Biên trên + 1
+MX09,1,1,51,throws Exception,,Biên trên + 1

@@ -1,0 +1,11 @@
+Id,num,Expected,Defect,Technique
+PC01,-1,throws Exception,,Biên dưới - 1
+PC02,0,False,,Biên dưới
+PC03,1,False,,Biên dưới + 1
+PC04,2,True,,Số nguyên tố nhỏ nhất
+PC05,7,True,,Lớp hợp lệ: số nguyên tố
+PC06,9,False,,Bình phương số nguyên tố
+PC07,10,False,,Lớp hợp lệ: hợp số
+PC08,997,True,,Số nguyên tố lớn nhất trong miền
+PC09,1000,False,,Biên trên
+PC10,1001,throws Exception,,Biên trên + 1

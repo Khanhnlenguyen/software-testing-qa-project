@@ -1,0 +1,23 @@
+{
+  "type": "AI-generated marketing illustrations; not screenshots or test evidence",
+  "generator": "built-in image_gen",
+  "date": "2026-10-30",
+  "assets": {
+    "hero": "exec-e2d3344d-0162-4182-a0f3-3017bf30ef1f.png",
+    "coldbrew": "exec-000a634c-4241-4a09-897e-90473dc6ce76.png",
+    "matcha": "exec-9817452d-46e3-49e0-9065-e44880784ca7.png",
+    "peach": "exec-cf550d30-7b4c-4f23-8268-8202f463b262.png",
+    "lemon": "exec-e37eacd6-2de5-44ae-82ad-29751f3e1a74.png"
+  },
+  "espresso": {
+    "generator": "OpenAI image generation",
+    "date": "2026-10-30",
+    "original": "exec-bab26bb2-dca7-4823-8553-bce0047f0e70.png",
+    "use": "AI marketing illustration, not test evidence"
+  },
+  "fonts": {
+    "source": "https://github.com/google/fonts",
+    "families": ["Be Vietnam Pro", "Lora"],
+    "licenseFiles": ["be-vietnam-license.txt", "lora-license.txt"]
+  }
+}

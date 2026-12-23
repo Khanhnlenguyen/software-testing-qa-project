@@ -1,0 +1,40 @@
+{
+  "name": "moc-coffee-house",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Website đặt đồ uống mô phỏng dùng làm đối tượng kiểm thử nhiều tầng.",
+  "author": "Nguyễn Lê Nguyên Khánh",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "dev": "node --watch src/server.mjs",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --test \"tests/unit/**/*.test.mjs\" \"tests/api/**/*.test.mjs\"",
+    "test:unit": "node --test \"tests/unit/**/*.test.mjs\"",
+    "test:api": "node --test \"tests/api/**/*.test.mjs\"",
+    "test:coverage": "c8 node --test \"tests/unit/**/*.test.mjs\" \"tests/api/**/*.test.mjs\"",
+    "test:e2e": "playwright test",
+    "test:mutation": "stryker run",
+    "load": "node tests/load/run-load-series.mjs",
+    "docs:catalog": "node scripts/generate-test-catalog.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.66",
+    "@stryker-mutator/core": "^10.2.0",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "c8": "^12.0.0",
+    "eslint": "^10.17.0",
+    "fast-check": "^5.0.1",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "yaml": "^2.9.1"
+  }
+}

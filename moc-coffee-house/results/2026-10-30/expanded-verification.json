@@ -1,0 +1,244 @@
+{
+  "date": "2026-10-30T18:45:44.997Z",
+  "scope": "Domain logic and actual HTTP; native UI evidence is separate",
+  "summary": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0
+  },
+  "results": [
+    {
+      "id": "EX01",
+      "title": "Nhận quầy miễn phí với 1 ly",
+      "expected": "Shipping 0, total45000",
+      "status": "PASS",
+      "actual": {
+        "lines": [
+          {
+            "id": "coffee",
+            "size": "M",
+            "sugar": "50",
+            "ice": "100",
+            "note": "",
+            "qty": 1,
+            "name": "Cà Phê Sữa Đá",
+            "unitPrice": 45000,
+            "lineTotal": 45000
+          }
+        ],
+        "units": 1,
+        "subtotal": 45000,
+        "discount": 0,
+        "shipping": 0,
+        "total": 45000,
+        "promo": ""
+      }
+    },
+    {
+      "id": "EX02",
+      "title": "Nhận quầy với MOC10",
+      "expected": "Giảm4500, tổng40500",
+      "status": "PASS",
+      "actual": {
+        "lines": [
+          {
+            "id": "coffee",
+            "size": "M",
+            "sugar": "50",
+            "ice": "100",
+            "note": "",
+            "qty": 1,
+            "name": "Cà Phê Sữa Đá",
+            "unitPrice": 45000,
+            "lineTotal": 45000
+          }
+        ],
+        "units": 1,
+        "subtotal": 45000,
+        "discount": 4500,
+        "shipping": 0,
+        "total": 40500,
+        "promo": "MOC10"
+      }
+    },
+    {
+      "id": "EX03",
+      "title": "Giao hàng vẫn tính phí dưới ngưỡng",
+      "expected": "Shipping15000",
+      "status": "PASS",
+      "actual": 60000
+    },
+    {
+      "id": "EX04",
+      "title": "Nhận quầy không bắt buộc địa chỉ",
+      "expected": "Khách hợp lệ",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "id": "EX05",
+      "title": "Giao hàng thiếu địa chỉ bị chặn",
+      "expected": "Lỗi address",
+      "status": "PASS",
+      "actual": {
+        "address": "Nhập địa chỉ từ 10 đến 250 ký tự."
+      }
+    },
+    {
+      "id": "EX06",
+      "title": "Từ chối điểm nhận giả",
+      "expected": "Throw",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "id": "EX07",
+      "title": "Từ chối hình thức nhận giả",
+      "expected": "Throw",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "id": "EX08",
+      "title": "Đặt lại vào giỏ trống",
+      "expected": "2 ly",
+      "status": "PASS",
+      "actual": [
+        {
+          "id": "coffee",
+          "size": "M",
+          "sugar": "50",
+          "ice": "100",
+          "note": "",
+          "qty": 2
+        }
+      ]
+    },
+    {
+      "id": "EX09",
+      "title": "Đặt lại gộp cùng tùy chọn",
+      "expected": "3 ly, giỏ nguồn giữ1",
+      "status": "PASS",
+      "actual": [
+        {
+          "id": "coffee",
+          "size": "M",
+          "sugar": "50",
+          "ice": "100",
+          "note": "",
+          "qty": 3
+        }
+      ]
+    },
+    {
+      "id": "EX10",
+      "title": "Đặt lại quá giới hạn không sửa giỏ nguồn",
+      "expected": "Từ chối, nguồn giữ9",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "id": "EX11",
+      "title": "Đặt lại khác size tạo dòng riêng",
+      "expected": "2 dòng",
+      "status": "PASS",
+      "actual": [
+        {
+          "id": "coffee",
+          "size": "M",
+          "sugar": "50",
+          "ice": "100",
+          "note": "",
+          "qty": 1
+        },
+        {
+          "id": "coffee",
+          "size": "L",
+          "sugar": "50",
+          "ice": "100",
+          "note": "",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "EX12",
+      "title": "Đặt lại món không tồn tại bị chặn",
+      "expected": "Throw",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "id": "EX13",
+      "title": "API tạo đơn nhận quầy không địa chỉ",
+      "expected": "201 total40500 fulfilmentpickup",
+      "status": "PASS",
+      "actual": {
+        "status": 201,
+        "body": {
+          "id": "MOC-00002",
+          "units": 1,
+          "subtotal": 45000,
+          "discount": 4500,
+          "shipping": 0,
+          "total": 40500,
+          "createdAt": "2026-10-30T18:45:44.971Z",
+          "mode": "local-demo",
+          "fulfilment": {
+            "method": "pickup",
+            "storeId": "studio"
+          },
+          "status": "received"
+        }
+      }
+    },
+    {
+      "id": "EX14",
+      "title": "API phát lại cùng đơn nhận quầy",
+      "expected": "200, cùng id",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "body": {
+          "id": "MOC-00002",
+          "units": 1,
+          "subtotal": 45000,
+          "discount": 4500,
+          "shipping": 0,
+          "total": 40500,
+          "createdAt": "2026-10-30T18:45:44.971Z",
+          "mode": "local-demo",
+          "fulfilment": {
+            "method": "pickup",
+            "storeId": "studio"
+          },
+          "status": "received"
+        }
+      }
+    },
+    {
+      "id": "EX15",
+      "title": "Đổi cách nhận với cùng khóa bị chặn",
+      "expected": "409",
+      "status": "PASS",
+      "actual": {
+        "status": 409,
+        "body": {
+          "message": "Khóa giao dịch đã được dùng cho nội dung khác."
+        }
+      }
+    },
+    {
+      "id": "EX16",
+      "title": "API từ chối điểm nhận không hợp lệ",
+      "expected": "422",
+      "status": "PASS",
+      "actual": {
+        "status": 422,
+        "body": {
+          "message": "Chọn điểm nhận món hợp lệ."
+        }
+      }
+    }
+  ]
+}

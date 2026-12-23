@@ -1,0 +1,362 @@
+{
+  "date": "2026-10-30T18:45:45.217Z",
+  "scope": "Boundary domain logic and actual local HTTP; not browser UI",
+  "summary": {
+    "total": 29,
+    "passed": 29,
+    "failed": 0
+  },
+  "results": [
+    {
+      "id": "BN01",
+      "title": "Số lượng không hợp lệ 0",
+      "expected": "Từ chối",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "id": "BN02",
+      "title": "Số lượng không hợp lệ 11",
+      "expected": "Từ chối",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "id": "BN03",
+      "title": "Số lượng không hợp lệ 1.5",
+      "expected": "Từ chối",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "id": "BN04",
+      "title": "Số lượng không hợp lệ -1",
+      "expected": "Từ chối",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "id": "BN05",
+      "title": "Số lượng tại biên 1",
+      "expected": "Chấp nhận",
+      "status": "PASS",
+      "actual": 1
+    },
+    {
+      "id": "BN06",
+      "title": "Số lượng tại biên 10",
+      "expected": "Chấp nhận",
+      "status": "PASS",
+      "actual": 10
+    },
+    {
+      "id": "BN07",
+      "title": "Ghi chú món 120 ký tự",
+      "expected": "Chấp nhận",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "id": "BN08",
+      "title": "Ghi chú món 121 ký tự",
+      "expected": "Từ chối",
+      "status": "PASS",
+      "actual": false
+    },
+    {
+      "id": "BN09",
+      "title": "Chuẩn hóa mã có khoảng trắng và chữ thường",
+      "expected": "Giảm 4500",
+      "status": "PASS",
+      "actual": {
+        "lines": [
+          {
+            "id": "coffee",
+            "size": "M",
+            "sugar": "50",
+            "ice": "100",
+            "note": "",
+            "qty": 1,
+            "name": "Cà Phê Sữa Đá",
+            "unitPrice": 45000,
+            "lineTotal": 45000
+          }
+        ],
+        "units": 1,
+        "subtotal": 45000,
+        "discount": 4500,
+        "shipping": 15000,
+        "total": 55500,
+        "promo": "MOC10"
+      }
+    },
+    {
+      "id": "BN10",
+      "title": "Giảm giá chạm trần với 10 ly",
+      "expected": "Giảm 30000",
+      "status": "PASS",
+      "actual": {
+        "lines": [
+          {
+            "id": "coffee",
+            "size": "M",
+            "sugar": "50",
+            "ice": "100",
+            "note": "",
+            "qty": 10,
+            "name": "Cà Phê Sữa Đá",
+            "unitPrice": 45000,
+            "lineTotal": 450000
+          }
+        ],
+        "units": 10,
+        "subtotal": 450000,
+        "discount": 30000,
+        "shipping": 0,
+        "total": 420000,
+        "promo": "MOC10"
+      }
+    },
+    {
+      "id": "BN11",
+      "title": "Tiền hàng đúng ngưỡng miễn phí 200000",
+      "expected": "Shipping 0 trước giảm",
+      "status": "PASS",
+      "actual": {
+        "lines": [
+          {
+            "id": "coffee",
+            "size": "M",
+            "sugar": "50",
+            "ice": "100",
+            "note": "",
+            "qty": 2,
+            "name": "Cà Phê Sữa Đá",
+            "unitPrice": 45000,
+            "lineTotal": 90000
+          },
+          {
+            "id": "coldbrew",
+            "size": "M",
+            "sugar": "50",
+            "ice": "100",
+            "note": "",
+            "qty": 2,
+            "name": "Cold Brew Cam",
+            "unitPrice": 55000,
+            "lineTotal": 110000
+          }
+        ],
+        "units": 4,
+        "subtotal": 200000,
+        "discount": 20000,
+        "shipping": 0,
+        "total": 180000,
+        "promo": "MOC10"
+      }
+    },
+    {
+      "id": "BN12",
+      "title": "Tiền hàng 190000 dưới ngưỡng",
+      "expected": "Shipping 15000",
+      "status": "PASS",
+      "actual": {
+        "lines": [
+          {
+            "id": "espresso",
+            "size": "M",
+            "sugar": "50",
+            "ice": "100",
+            "note": "",
+            "qty": 2,
+            "name": "Espresso Mộc",
+            "unitPrice": 35000,
+            "lineTotal": 70000
+          },
+          {
+            "id": "tea",
+            "size": "M",
+            "sugar": "50",
+            "ice": "100",
+            "note": "",
+            "qty": 4,
+            "name": "Trà Chanh Bạc Hà",
+            "unitPrice": 30000,
+            "lineTotal": 120000
+          }
+        ],
+        "units": 6,
+        "subtotal": 190000,
+        "discount": 0,
+        "shipping": 15000,
+        "total": 205000,
+        "promo": ""
+      }
+    },
+    {
+      "id": "BN13",
+      "title": "Độ dài tên 1",
+      "expected": "Có lỗi tên",
+      "status": "PASS",
+      "actual": {
+        "name": "Nhập họ tên từ 2 đến 80 ký tự."
+      }
+    },
+    {
+      "id": "BN14",
+      "title": "Độ dài tên 2",
+      "expected": "Hợp lệ",
+      "status": "PASS",
+      "actual": {}
+    },
+    {
+      "id": "BN15",
+      "title": "Độ dài tên 80",
+      "expected": "Hợp lệ",
+      "status": "PASS",
+      "actual": {}
+    },
+    {
+      "id": "BN16",
+      "title": "Độ dài tên 81",
+      "expected": "Có lỗi tên",
+      "status": "PASS",
+      "actual": {
+        "name": "Nhập họ tên từ 2 đến 80 ký tự."
+      }
+    },
+    {
+      "id": "BN17",
+      "title": "Điện thoại sai 1900000000",
+      "expected": "Có lỗi phone",
+      "status": "PASS",
+      "actual": {
+        "phone": "Nhập 10 chữ số, bắt đầu bằng 0."
+      }
+    },
+    {
+      "id": "BN18",
+      "title": "Điện thoại sai 090000000",
+      "expected": "Có lỗi phone",
+      "status": "PASS",
+      "actual": {
+        "phone": "Nhập 10 chữ số, bắt đầu bằng 0."
+      }
+    },
+    {
+      "id": "BN19",
+      "title": "Điện thoại sai 09000000000",
+      "expected": "Có lỗi phone",
+      "status": "PASS",
+      "actual": {
+        "phone": "Nhập 10 chữ số, bắt đầu bằng 0."
+      }
+    },
+    {
+      "id": "BN20",
+      "title": "Điện thoại sai 09abcdefgh",
+      "expected": "Có lỗi phone",
+      "status": "PASS",
+      "actual": {
+        "phone": "Nhập 10 chữ số, bắt đầu bằng 0."
+      }
+    },
+    {
+      "id": "BN21",
+      "title": "Ghi chú đơn 200 ký tự",
+      "expected": "Chấp nhận",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "id": "BN22",
+      "title": "Ghi chú đơn 201 ký tự",
+      "expected": "Có lỗi note",
+      "status": "PASS",
+      "actual": {
+        "note": "Ghi chú đơn tối đa 200 ký tự."
+      }
+    },
+    {
+      "id": "BN23",
+      "title": "API từ chối JSON null",
+      "expected": "HTTP 400",
+      "status": "PASS",
+      "actual": {
+        "status": 400,
+        "body": {
+          "message": "Đơn hàng phải là một đối tượng JSON."
+        }
+      }
+    },
+    {
+      "id": "BN24",
+      "title": "API từ chối JSON []",
+      "expected": "HTTP 400",
+      "status": "PASS",
+      "actual": {
+        "status": 400,
+        "body": {
+          "message": "Đơn hàng phải là một đối tượng JSON."
+        }
+      }
+    },
+    {
+      "id": "BN25",
+      "title": "API từ chối JSON {",
+      "expected": "HTTP 400",
+      "status": "PASS",
+      "actual": {
+        "status": 400,
+        "body": {
+          "message": "Dữ liệu JSON không hợp lệ."
+        }
+      }
+    },
+    {
+      "id": "BN26",
+      "title": "API thiếu items",
+      "expected": "HTTP 422",
+      "status": "PASS",
+      "actual": {
+        "status": 422,
+        "body": {
+          "message": "Giỏ hàng không hợp lệ."
+        }
+      }
+    },
+    {
+      "id": "BN27",
+      "title": "API ghi chú món vượt 120",
+      "expected": "HTTP 422",
+      "status": "PASS",
+      "actual": {
+        "status": 422,
+        "body": {
+          "message": "Ghi chú món tối đa 120 ký tự."
+        }
+      }
+    },
+    {
+      "id": "BN28",
+      "title": "Máy chủ vẫn phản hồi sau dữ liệu sai",
+      "expected": "Health 200 ok",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "ok": true
+      }
+    },
+    {
+      "id": "BN29",
+      "title": "Danh sách lượt tải loại tệp tổng hợp",
+      "expected": "9 bản ghi đơn lẻ hợp lệ",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "count": 9,
+        "allValid": true
+      }
+    }
+  ]
+}

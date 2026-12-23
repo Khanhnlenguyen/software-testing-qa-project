@@ -1,0 +1,21 @@
+# Node.js
+node_modules/
+coverage/
+playwright-report/
+test-results/
+.stryker-tmp/
+moc-coffee-house/reports/
+*.log
+
+# .NET
+bin/
+obj/
+TestResults/
+.vs/
+*.user
+
+# Office và hệ điều hành
+~$*
+Thumbs.db
+Desktop.ini
+.DS_Store

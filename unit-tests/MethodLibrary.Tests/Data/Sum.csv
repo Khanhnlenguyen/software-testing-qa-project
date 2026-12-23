@@ -1,0 +1,5 @@
+Id,s0,Expected,Defect,Technique
+SU01,0,k=1 s=1,LIB-08,Biên dưới
+SU02,1,k=2 s=3,LIB-08,Đúng bằng một tổng
+SU03,2,k=2 s=3,LIB-08,Nằm giữa hai tổng
+SU04,5050,k=101 s=5151,LIB-08,Tổng 1 đến 100

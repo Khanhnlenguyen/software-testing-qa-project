@@ -1,0 +1,9 @@
+{
+  "include": ["src/**"],
+  "exclude": ["src/server.mjs"],
+  "reporter": ["text", "html", "json-summary"],
+  "check-coverage": true,
+  "lines": 95,
+  "branches": 95,
+  "functions": 95
+}

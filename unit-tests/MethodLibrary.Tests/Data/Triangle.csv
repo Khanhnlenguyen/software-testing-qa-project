@@ -1,0 +1,15 @@
+Id,a,b,c,Expected,Defect,Technique
+TG01,3,4,5,Scalene,,Tam giác thường
+TG02,3,3,3,Equilateral,,Tam giác đều
+TG03,1,1,1,Equilateral,,Biên nhỏ nhất
+TG04,2,2,3,Isosceles,,Cân tại a = b
+TG05,2,3,2,Isosceles,,Cân tại a = c
+TG06,3,2,2,Isosceles,,Cân tại b = c
+TG07,1,2,3,EMPTY,,Biên a + b = c
+TG08,1,3,2,EMPTY,,Biên a + c = b
+TG09,3,2,1,EMPTY,,Biên b + c = a
+TG10,2,3,6,EMPTY,,a + b < c
+TG11,-1,4,5,EMPTY,,Một cạnh âm
+TG12,0,0,0,EMPTY,LIB-04,Các cạnh bằng 0
+TG13,0,1,1,EMPTY,LIB-04,Một cạnh bằng 0
+TG14,-1,-1,-1,EMPTY,LIB-04,Các cạnh âm bằng nhau

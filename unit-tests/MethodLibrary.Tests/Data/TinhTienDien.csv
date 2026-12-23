@@ -1,0 +1,17 @@
+Id,chiSoCu,chiSoMoi,Expected,Defect,Technique
+TD01,0,0,0,,Không tiêu thụ
+TD02,0,1,1632.4,,Biên dưới + 1
+TD03,100,150,81620,,Biên trên bậc 1
+TD04,100,151,83306.3,,Biên dưới bậc 2
+TD05,0,80,132209,,Ví dụ trong đề bài
+TD06,100,200,165935,,Biên trên bậc 2
+TD07,100,201,167899.6,,Biên dưới bậc 3
+TD08,100,300,362395,,Biên trên bậc 3
+TD09,100,301,364861.2,,Biên dưới bậc 4
+TD10,100,400,609015,,Biên trên bậc 4
+TD11,100,401,611768.3,,Biên dưới bậc 5
+TD12,100,500,884345,,Biên trên bậc 5
+TD13,100,501,887190.7,,Biên dưới bậc 6
+TD14,200,100,-1,LIB-07,Chỉ số cũ lớn hơn chỉ số mới
+TD15,-1,5,-1,LIB-07,Chỉ số cũ âm
+TD16,5,-1,-1,LIB-07,Chỉ số mới âm

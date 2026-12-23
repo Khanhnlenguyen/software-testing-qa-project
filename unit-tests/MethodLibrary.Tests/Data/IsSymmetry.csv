@@ -1,0 +1,8 @@
+Id,a,Expected,Defect,Technique
+SY01,EMPTY,True,,Mảng rỗng
+SY02,5,True,,Một phần tử
+SY03,4|3|7|8|2|8|7|3|4,True,,Ví dụ trong đề bài, độ dài lẻ
+SY04,1|2|2|1,True,,Độ dài chẵn
+SY05,1|2,False,,Hai phần tử khác nhau
+SY06,1|2|3|1,False,,Chỉ sai ở cặp giữa
+SY07,1|2|3|4,False,,Không đối xứng

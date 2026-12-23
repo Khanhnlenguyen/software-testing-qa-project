@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#172035" />
+    <title>DevTools Lab · Mộc Coffee House</title>
+    <link rel="stylesheet" href="/lab.css" />
+    <link rel="stylesheet" href="/lab-polish.css" />
+    <script defer src="/lab.js"></script>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="#overview"
+        ><b class="brand-mark">D<span>T</span></b
+        ><span>DevTools<small>LAB WORKSPACE</small></span></a
+      >
+      <p class="nav-label">KHÔNG GIAN LÀM VIỆC</p>
+      <nav>
+        <a class="active" href="#overview"><i>◫</i><span>Tổng quan</span><em>↗</em></a
+        ><a href="#workspace"><i>▧</i><span>Ứng dụng mẫu</span></a
+        ><a href="#traffic"><i>↗</i><span>Phân tích tải</span><em class="badge">3</em></a>
+      </nav>
+      <div class="sidebar-user">
+        <b>NK</b>
+        <div><strong>Nguyên Khánh</strong><small>Software Testing &amp; QA</small></div>
+        <i></i>
+      </div>
+    </aside>
+    <div class="shell">
+      <header>
+        <div>
+          <a href="/">Mộc Coffee House ↗</a> <span>/</span> <strong>Chrome DevTools</strong>
+        </div>
+        <div class="environment"><i></i> LOCAL ENVIRONMENT <b>NK</b></div>
+      </header>
+      <main id="overview">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">TEST TOOLS PROJECT <span>2026</span></p>
+            <h1>Một workspace. Mọi góc nhìn.</h1>
+            <p>Thực hành kiểm tra giao diện, theo dõi API và phân tích hiệu năng.</p>
+          </div>
+          <a class="button primary" href="#workspace">Bắt đầu khám phá <span>↗</span></a>
+        </div>
+        <div class="stats">
+          <article>
+            <i class="blue">⌘</i>
+            <div>
+              <small>Công cụ thực hành</small><strong>Chrome DevTools</strong>
+              <p>Quan sát trực tiếp trên trình duyệt</p>
+            </div>
+          </article>
+          <article>
+            <i class="mint">↗</i>
+            <div>
+              <small>Kịch bản tải</small><strong>1 <span>/</span> 10 <span>/</span> 30</strong>
+              <p>Luồng HTTP đồng thời</p>
+            </div>
+          </article>
+          <article>
+            <i class="violet">✓</i>
+            <div>
+              <small>Kết quả gần nhất</small><strong id="latest-pass">Chưa chạy</strong>
+              <p id="latest-detail">Số liệu lấy từ lần thực thi thực tế</p>
+            </div>
+          </article>
+        </div>
+        <section id="workspace">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">01 / INTERACTIVE SANDBOX</span>
+              <h2>Từ giao diện đến dữ liệu</h2>
+            </div>
+            <span class="tag"><i></i> Ứng dụng minh họa</span>
+          </div>
+          <div class="workspace-grid">
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>Góc cà phê của bạn</h3>
+                  <p>Danh mục được tải từ API cục bộ.</p>
+                </div>
+                <button class="button secondary" id="catalog">↻ Tải danh mục</button>
+              </div>
+              <div id="products" class="products">
+                <div class="empty-catalog">
+                  <b>☕</b><strong>Một chút cảm hứng cho buổi kiểm thử</strong>
+                  <p>Nhấn “Tải danh mục” để quan sát yêu cầu API.</p>
+                </div>
+              </div>
+              <div class="network-strip">
+                <i></i>
+                <p id="network-status" role="status">Sẵn sàng kết nối API.</p>
+                <code>/api/products</code>
+              </div>
+              <div class="utility-actions">
+                <button id="work">↗ Gửi 1 yêu cầu xử lý</button
+                ><button id="render">◷ Tạo tác vụ giao diện</button>
+              </div>
+            </article>
+            <article class="panel checkout">
+              <div class="panel-heading">
+                <div>
+                  <h3>Đơn hàng thử nghiệm</h3>
+                  <p>Kiểm tra biểu mẫu và bản nháp.</p>
+                </div>
+                <span class="order-icon">▤</span>
+              </div>
+              <form id="order-form">
+                <label for="quantity">Số lượng cà phê <small>Từ 1 đến 10</small></label>
+                <div class="quantity-row">
+                  <div class="stepper">
+                    <button id="decrease" type="button" aria-label="Giảm số lượng">−</button
+                    ><input
+                      id="quantity"
+                      name="quantity"
+                      type="number"
+                      min="1"
+                      max="10"
+                      value="2"
+                      required
+                      aria-label="Số lượng cà phê"
+                    /><button id="increase" type="button" aria-label="Tăng số lượng">+</button>
+                  </div>
+                  <b>45.000 <small>đ / ly</small></b>
+                </div>
+                <label for="note">Ghi chú thử nghiệm</label
+                ><input id="note" name="note" value="Thực hành Chrome DevTools" maxlength="100" />
+                <div class="order-summary">
+                  <span>Thành tiền dự kiến</span>
+                  <p id="total" class="result">90.000 <small>đồng</small></p>
+                </div>
+                <button id="calculate" type="submit" class="button primary wide">
+                  Tính và lưu bản nháp <span>→</span>
+                </button>
+              </form>
+              <p id="draft-status" class="draft-status" role="status">
+                Bản nháp chưa lưu trên trình duyệt.
+              </p>
+            </article>
+          </div>
+        </section>
+        <section class="panel traffic" id="traffic">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">02 / TRAFFIC INSIGHTS</span>
+              <h2>Tải thay đổi. Dữ liệu lên tiếng.</h2>
+              <p>300 yêu cầu ở mỗi mức đồng thời; theo dõi thời gian phản hồi và tỷ lệ đạt.</p>
+            </div>
+            <span class="tag blue-tag">HTTP CLOSED LOOP</span>
+          </div>
+          <div class="traffic-body">
+            <div class="scenario-selector">
+              <h3>Chọn mức đồng thời</h3>
+              <p>Mỗi luồng gửi tiếp sau khi nhận được phản hồi.</p>
+              <div class="scenario-buttons">
+                <button class="load" data-users="1">
+                  <strong>01</strong><span>luồng HTTP</span><small>Chạy kịch bản ↗</small></button
+                ><button class="load" data-users="10">
+                  <strong>10</strong><span>luồng HTTP</span><small>Chạy kịch bản ↗</small></button
+                ><button class="load" data-users="30">
+                  <strong>30</strong><span>luồng HTTP</span><small>Chạy kịch bản ↗</small>
+                </button>
+              </div>
+              <div class="load-notice">
+                <i></i>
+                <p id="load-status" role="status">Sẵn sàng thực thi. Chưa có kịch bản đang chạy.</p>
+              </div>
+            </div>
+            <div class="result-area">
+              <div class="result-title">
+                <h3>Kết quả thực thi</h3>
+                <small>Thời gian: mili giây</small>
+              </div>
+              <div class="table-wrap" role="region" aria-label="Kết quả thực thi" tabindex="0">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Luồng</th>
+                      <th>Yêu cầu</th>
+                      <th>Đạt / lỗi</th>
+                      <th>Trung bình</th>
+                      <th>P95</th>
+                      <th>Req/s</th>
+                    </tr>
+                  </thead>
+                  <tbody id="load-results">
+                    <tr class="empty-row">
+                      <td colspan="6">
+                        <b>▥</b><strong>Dữ liệu sẽ xuất hiện ở đây</strong
+                        ><small>Chạy kịch bản để xem số liệu thực tế.</small>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div
+                id="comparison-chart"
+                class="comparison-chart"
+                role="group"
+                aria-label="So sánh P95"
+              ></div>
+              <p class="measurement-note">
+                DevTools quan sát trang đang mở. Bộ phát tải Node.js tạo các luồng HTTP riêng tới
+                API PBKDF2-SHA256.
+              </p>
+            </div>
+          </div>
+        </section>
+        <footer>
+          <span><strong>DevTools Lab</strong> / Nguyễn Lê Nguyên Khánh</span
+          ><span>Dữ liệu minh họa cục bộ · Không phát sinh giao dịch thực</span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

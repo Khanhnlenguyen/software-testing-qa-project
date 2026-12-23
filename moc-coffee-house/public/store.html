@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f8f4ed" />
+    <meta
+      name="description"
+      content="Mộc Coffee House — một chút chậm rãi, một ly thật ngon. Website cửa hàng minh họa cho kiểm thử phần mềm."
+    />
+    <title>Mộc Coffee House · Một chút Mộc mỗi ngày</title>
+    <link
+      rel="preload"
+      href="/assets/be-vietnam-regular.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="preload" href="/assets/lora-regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="/store.css" />
+    <script type="module" src="/store.js"></script>
+  </head>
+  <body>
+    <div class="announcement">
+      MỘT CHÚT CHẬM RÃI, MỘT LY THẬT NGON <span>✦</span> MỘC COFFEE HOUSE
+    </div>
+    <header class="site-header">
+      <a class="logo" href="#home" aria-label="mộc COFFEE HOUSE, trang chủ"
+        >mộc <span>COFFEE HOUSE</span></a
+      >
+      <nav id="main-nav" aria-label="Điều hướng chính">
+        <a href="#home" class="active">Trang chủ</a><a href="#menu">Thực đơn</a
+        ><a href="#story">Chuyện của Mộc</a><a href="#offers">Ưu đãi</a
+        ><a href="#orders">Đơn của bạn</a><a href="#contact">Liên hệ</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" id="open-search" aria-label="Tìm kiếm sản phẩm"></button
+        ><button class="cart-button" id="open-cart" aria-label="Giỏ hàng 0 ly, mở giỏ">
+          <span id="cart-icon"></span><span class="cart-text">Giỏ hàng</span>
+          <b id="cart-count">0</b></button
+        ><button
+          id="mobile-menu"
+          class="icon-button mobile-only"
+          aria-label="Mở menu"
+          aria-expanded="false"
+        ></button>
+      </div>
+    </header>
+    <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+    <main id="main-content">
+      <div id="home-view" class="page-view">
+        <section class="hero" aria-labelledby="hero-heading">
+          <div class="hero-inner">
+            <span class="eyebrow"><i></i> MỘC COFFEE HOUSE</span>
+            <h1 id="hero-heading">Một chút chậm rãi. <br /><em>Một ly thật ngon.</em></h1>
+            <p>
+              Cà phê đậm vị, trà tươi thanh mát. <br />Chọn một thức uống hợp gu, dành một khoảng
+              dừng cho riêng mình.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-dark" href="#menu">Khám phá thực đơn <span>↗</span></a
+              ><a class="underlined-link" href="#story">Chuyện của Mộc <span>→</span></a>
+            </div>
+            <div class="hero-signature">
+              <span class="tiny-star">✦</span> Cà phê · Trà &amp; Matcha · Pha theo gu bạn
+            </div>
+          </div>
+          <div class="hero-visual">
+            <img
+              src="/assets/hero.webp"
+              alt="Cà phê sữa đá và espresso trong ánh nắng ấm"
+              fetchpriority="high"
+              class="hero-photo"
+              width="1774"
+              height="887"
+            /><span class="hero-image-label">MỘC — MỘT KHOẢNG DỪNG TRONG NGÀY</span>
+          </div>
+        </section>
+        <section class="promise-strip">
+          <div>
+            <span>01</span><strong>Vừa đúng gu bạn</strong>
+            <p>Tự chọn size, độ ngọt và lượng đá.</p>
+          </div>
+          <div>
+            <span>02</span><strong>Chọn món thật dễ</strong>
+            <p>Thêm vào giỏ và kiểm tra tổng tiền rõ ràng.</p>
+          </div>
+          <div>
+            <span>03</span><strong>Tiếp tục thật tiện</strong>
+            <p>Giỏ hàng được lưu trên trình duyệt của bạn.</p>
+          </div>
+        </section>
+        <section class="section favorites-section">
+          <div class="section-title">
+            <div>
+              <span class="eyebrow">MỘC CHỌN CHO BẠN</span>
+              <h2>Hôm nay, bạn uống gì?</h2>
+            </div>
+            <div class="section-title-right">
+              <p>
+                Từ vị cà phê đậm đà đến những ngụm trà thanh mát. <br />Tìm một thức uống dành riêng
+                cho khoảnh khắc của bạn.
+              </p>
+              <a href="#menu" class="text-link">Xem toàn bộ thực đơn <span>↗</span></a>
+            </div>
+          </div>
+          <div id="featured-products" class="product-grid featured-grid" aria-live="polite"></div>
+        </section>
+        <section class="seasonal">
+          <div class="seasonal-image">
+            <img
+              src="/assets/coldbrew.webp"
+              alt="Cold Brew Cam với đá và lát cam tươi"
+              loading="lazy"
+            />
+          </div>
+          <div class="seasonal-copy">
+            <span class="eyebrow">HƯƠNG VỊ ĐÁNG THỬ</span>
+            <h2>Chút êm vị cà phê. <br /><em>Chút tươi vị cam.</em></h2>
+            <p>
+              Cold brew êm mượt gặp lát cam tươi sáng. Một cuộc hẹn nho nhỏ giữa hai hương vị, để
+              buổi chiều của bạn thêm phần thú vị.
+            </p>
+            <button class="button button-dark" data-detail="coldbrew">
+              Thử một chút mới mẻ <span>↗</span></button
+            ><span class="seasonal-note">COLD BREW CAM · TỪ 55.000 Đ</span>
+          </div>
+          <span class="seasonal-stamp">THƯỞNG VỊ<br />CHẬM RÃI<br />✦</span>
+        </section>
+        <section class="story-preview section">
+          <span class="eyebrow">CHUYỆN CỦA MỘC</span>
+          <h2>Những điều giản dị,<br /><em>được làm bằng sự chăm chút.</em></h2>
+          <p>
+            Mộc bắt đầu từ tình yêu với những khoảnh khắc nhỏ: hương cà phê trong buổi sáng, ly trà
+            mát vào chiều muộn, và một khoảng dừng để thấy ngày của mình dễ chịu hơn.
+          </p>
+          <a href="#story" class="underlined-link">Đọc chuyện của Mộc <span>→</span></a>
+          <div class="story-line"><span></span><i>mộc</i><span></span></div>
+        </section>
+      </div>
+      <div id="menu-view" class="page-view" hidden>
+        <section class="page-intro">
+          <span class="eyebrow">CHỌN MỘT VỊ HỢP GU</span>
+          <h1>Thực đơn của <em>Mộc.</em></h1>
+          <p>Một chút đậm đà, một chút thanh mát. Hôm nay, bạn chọn vị gì?</p>
+        </section>
+        <section class="section menu-section">
+          <div class="menu-toolbar">
+            <div class="filter-tabs" role="group" aria-label="Loại thức uống">
+              <button class="active" data-category="all">Tất cả <span>06</span></button
+              ><button data-category="coffee">Cà phê</button
+              ><button data-category="tea">Trà &amp; Matcha</button
+              ><button data-category="saved" aria-label="Sản phẩm đã lưu">Đã lưu ♡</button>
+            </div>
+            <label class="sort-label"
+              >Sắp xếp
+              <select id="product-sort" aria-label="Sắp xếp sản phẩm">
+                <option value="default">Mộc gợi ý</option>
+                <option value="price-asc">Giá tăng dần</option>
+                <option value="price-desc">Giá giảm dần</option>
+                <option value="name">Tên A–Z</option>
+              </select></label
+            >
+          </div>
+          <div class="menu-search">
+            <span id="menu-search-icon"></span
+            ><input
+              id="menu-search"
+              type="search"
+              placeholder="Tìm cà phê, matcha, trà đào..."
+              aria-label="Tìm trong thực đơn"
+            /><span id="product-count">6 thức uống</span>
+          </div>
+          <div id="menu-products" class="product-grid menu-grid" aria-live="polite"></div>
+          <div id="menu-empty" class="empty-state" hidden>
+            <span>☕</span>
+            <h3>Chưa tìm thấy vị bạn đang tìm.</h3>
+            <p>Thử một từ khóa khác hoặc xem lại toàn bộ thực đơn.</p>
+            <button class="button button-dark" id="reset-filter">Xem tất cả thức uống</button>
+          </div>
+        </section>
+      </div>
+      <div id="story-view" class="page-view" hidden>
+        <section class="page-intro">
+          <span class="eyebrow">TỪ NHỮNG ĐIỀU GIẢN DỊ</span>
+          <h1>Chuyện của <em>Mộc.</em></h1>
+          <p>Một thương hiệu minh họa, được xây dựng với sự chăm chút trong từng trải nghiệm.</p>
+        </section>
+        <section class="story-detail section">
+          <div>
+            <img src="/assets/hero.webp" alt="Cà phê và một khoảng nắng ấm" loading="lazy" />
+          </div>
+          <article>
+            <span class="eyebrow">NHỮNG ĐIỀU GIẢN DỊ</span>
+            <h2>Để mỗi ngày<br /><em>có một khoảng dừng.</em></h2>
+            <p>
+              Chúng mình tin rằng một thức uống ngon không chỉ nằm ở hương vị. Đó còn là cảm giác
+              thoải mái khi tìm được món yêu thích, lựa chọn vừa gu và biết chính xác mình đang đặt
+              gì.
+            </p>
+            <p>
+              Mộc Coffee House là ứng dụng cửa hàng do Nguyễn Lê Nguyên Khánh xây dựng cho dự án
+              kiểm thử phần mềm. Từng tương tác trong website — từ tìm món, chọn tùy chỉnh đến xác
+              nhận đơn — là một tình huống thực hành kiểm thử bằng Chrome DevTools.
+            </p>
+            <p>
+              Hình ảnh sản phẩm là ảnh minh họa được tạo cho dự án. Toàn bộ đơn hàng được xử lý tại
+              máy chủ cục bộ, không kết nối thanh toán hay dịch vụ giao hàng thực.
+            </p>
+            <a href="#menu" class="button button-dark">Tìm thức uống yêu thích <span>↗</span></a>
+          </article>
+        </section>
+      </div>
+      <div id="contact-view" class="page-view" hidden>
+        <section class="page-intro">
+          <span class="eyebrow">MỘC LUÔN LẮNG NGHE</span>
+          <h1>Kết nối với <em>Mộc.</em></h1>
+          <p>Những điều bạn muốn biết về trải nghiệm đặt món.</p>
+        </section>
+        <section class="section contact-layout">
+          <article class="contact-card">
+            <span class="eyebrow">DỰ ÁN KIỂM THỬ PHẦN MỀM</span>
+            <h2>Một không gian<br /><em>để trải nghiệm.</em></h2>
+            <p>
+              Website này là ứng dụng minh họa cục bộ của môn Đảm bảo chất lượng và Kiểm thử phần
+              mềm. Bạn có thể thử các chức năng mà không phát sinh giao dịch thực.
+            </p>
+            <a href="/lab" class="text-link">Mở khu vực thực hành kiểm thử <span>↗</span></a>
+          </article>
+          <div class="faq-list">
+            <details open>
+              <summary>Đơn hàng có được giao thật không?</summary>
+              <p>
+                Không. Thao tác đặt hàng tạo một đơn mô phỏng trên máy chủ cục bộ để quan sát yêu
+                cầu và phản hồi bằng DevTools.
+              </p>
+            </details>
+            <details>
+              <summary>Giỏ hàng có được giữ sau tải lại không?</summary>
+              <p>
+                Có. Website lưu giỏ và sản phẩm yêu thích trong localStorage của trình duyệt. Trong
+                cửa sổ ẩn danh, dữ liệu chỉ tồn tại trong phiên đó.
+              </p>
+            </details>
+            <details>
+              <summary>Giá, size và phí giao hàng được tính thế nào?</summary>
+              <p>
+                Size M dùng giá niêm yết; size L cộng 10.000 đồng. Phí giao hàng mô phỏng là 15.000
+                đồng, miễn phí từ 200.000 đồng tiền hàng. Mã MOC10 giảm 10%, tối đa 30.000 đồng.
+              </p>
+            </details>
+            <details>
+              <summary>Tôi có cần nhập dữ liệu cá nhân thật không?</summary>
+              <p>
+                Không. Đây là môi trường thử nghiệm; hãy dùng tên, số điện thoại và địa chỉ tổng hợp
+                khi thao tác.
+              </p>
+            </details>
+          </div>
+        </section>
+      </div>
+      <div id="offers-view" class="page-view" hidden>
+        <section class="page-intro">
+          <span class="eyebrow">THÊM MỘT CHÚT NIỀM VUI</span>
+          <h1>Ưu đãi dành cho <em>bạn.</em></h1>
+          <p>Điều kiện rõ ràng, tổng tiền được cập nhật trước khi xác nhận.</p>
+        </section>
+        <section class="section offers-layout">
+          <article class="voucher-card">
+            <span class="eyebrow">ƯU ĐÃI THỰC ĐƠN</span>
+            <h2>Giảm <em>10%</em><br />cho món bạn thích.</h2>
+            <p>
+              Áp dụng trên tiền hàng, tối đa 30.000đ. Dùng được cho cả giao hàng và nhận tại quầy;
+              không giảm phí giao hàng.
+            </p>
+            <div class="voucher-code">
+              <strong>MOC10</strong
+              ><button class="button button-dark" data-use-promo>Áp dụng cho giỏ →</button>
+            </div>
+          </article>
+          <article class="service-card">
+            <span class="eyebrow">CHỌN CÁCH NHẬN PHÙ HỢP</span>
+            <h2>Ghé Mộc,<br />lấy món <em>thật tiện.</em></h2>
+            <p>
+              Nhận tại quầy không tính phí giao hàng. Với hình thức giao hàng, phí mô phỏng 15.000đ
+              và miễn từ 200.000đ tiền hàng trước giảm.
+            </p>
+            <a href="#menu" class="text-link">Chọn món ngay ↗</a>
+            <p class="demo-label">Các điểm nhận là dữ liệu minh họa của dự án.</p>
+          </article>
+        </section>
+      </div>
+      <div id="orders-view" class="page-view" hidden>
+        <section class="page-intro">
+          <span class="eyebrow">NHỮNG LẦN GHÉ MỘC</span>
+          <h1>Đơn hàng của <em>bạn.</em></h1>
+          <p>Xem các đơn mô phỏng đã ghi nhận trên trình duyệt này và đặt lại món yêu thích.</p>
+        </section>
+        <section class="section">
+          <div id="order-history" class="order-history" aria-live="polite"></div>
+        </section>
+      </div>
+      <div id="checkout-view" class="page-view" hidden>
+        <section class="page-intro checkout-intro">
+          <span class="eyebrow">MÓN YÊU THÍCH ĐÃ SẴN SÀNG</span>
+          <h1>Hoàn tất <em>đơn hàng.</em></h1>
+          <p>Kiểm tra thông tin và gửi một đơn thử nghiệm.</p>
+        </section>
+        <section class="section checkout-layout">
+          <form id="checkout-form" novalidate autocomplete="off">
+            <div class="form-heading">
+              <span>01</span>
+              <h2>Thông tin giao hàng</h2>
+            </div>
+            <fieldset class="fulfilment-choice">
+              <legend>Hình thức nhận món</legend>
+              <label
+                ><input type="radio" name="fulfilment-method" value="delivery" checked /><span
+                  >Giao hàng</span
+                ></label
+              ><label
+                ><input type="radio" name="fulfilment-method" value="pickup" /><span
+                  >Nhận tại quầy · miễn phí</span
+                ></label
+              >
+            </fieldset>
+            <label id="pickup-location" hidden
+              >Điểm nhận minh họa<select id="pickup-store">
+                <option value="studio">Mộc Studio · điểm nhận minh họa</option>
+                <option value="garden">Mộc Garden · điểm nhận minh họa</option>
+              </select></label
+            >
+            <div class="form-row">
+              <label
+                >Họ và tên<input
+                  id="customer-name"
+                  name="name"
+                  placeholder="Ví dụ: Nguyễn An"
+                  maxlength="80"
+                  required /><small data-error="name"></small></label
+              ><label
+                >Số điện thoại<input
+                  id="customer-phone"
+                  name="phone"
+                  placeholder="Ví dụ: 0912345678"
+                  inputmode="tel"
+                  type="tel"
+                  maxlength="20"
+                  required /><small data-error="phone"></small
+              ></label>
+            </div>
+            <label id="delivery-address-label"
+              >Địa chỉ giao hàng<input
+                id="customer-address"
+                name="address"
+                placeholder="Nhập địa chỉ thử nghiệm, ít nhất 10 ký tự"
+                maxlength="250"
+                required /><small data-error="address"></small></label
+            ><label
+              >Ghi chú cho đơn hàng<textarea
+                id="customer-note"
+                name="note"
+                placeholder="Một lời nhắn nhỏ cho đơn của bạn..."
+                maxlength="200"
+                rows="3"
+              ></textarea>
+            </label>
+            <div class="form-heading payment-heading">
+              <span>02</span>
+              <h2>Phương thức thanh toán</h2>
+            </div>
+            <div class="payment-option">
+              <span class="radio-checked"></span>
+              <div>
+                <strong>Thanh toán khi nhận hàng</strong>
+                <p>Chế độ mô phỏng · Không thu tiền thực</p>
+              </div>
+              <span id="payment-icon"></span>
+            </div>
+            <p class="checkout-disclosure">
+              Thông tin nhập chỉ phục vụ phiên kiểm thử cục bộ. Vui lòng sử dụng dữ liệu tổng hợp.
+            </p>
+            <p id="checkout-error" class="form-global-error" role="alert"></p>
+            <button id="place-order" class="button button-dark wide" type="submit">
+              Xác nhận đơn mô phỏng <span>→</span>
+            </button>
+          </form>
+          <aside id="checkout-summary" class="checkout-summary"></aside>
+        </section>
+      </div>
+      <div id="success-view" class="page-view" hidden>
+        <section class="success-section section">
+          <div class="success-check">✓</div>
+          <span class="eyebrow">CẢM ƠN BẠN ĐÃ CHỌN MỘC</span>
+          <h1>Đơn thử nghiệm<br /><em>đã được ghi nhận.</em></h1>
+          <p>Cảm ơn bạn đã trải nghiệm Mộc. Đơn hàng này chỉ phục vụ kiểm thử cục bộ.</p>
+          <div id="success-order" class="success-order"></div>
+          <a class="text-link history-link" href="#orders">Xem lịch sử đơn →</a
+          ><a href="#menu" class="button button-dark">Tiếp tục khám phá <span>↗</span></a>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#home" class="logo">mộc <span>COFFEE HOUSE</span></a>
+          <p>Một chút chậm rãi. <br />Một ly thật ngon.</p>
+        </div>
+        <div>
+          <h3>Khám phá Mộc</h3>
+          <a href="#menu">Thực đơn</a><a href="#story">Câu chuyện</a
+          ><a href="#contact">Liên hệ &amp; câu hỏi thường gặp</a>
+        </div>
+        <div>
+          <h3>Trải nghiệm của bạn</h3>
+          <a href="#orders">Lịch sử &amp; đặt lại</a><a href="#offers">Ưu đãi của Mộc</a
+          ><button id="footer-cart">Giỏ hàng</button><a href="#menu">Chọn thức uống</a
+          ><a href="/lab">Khu vực thực hành DevTools ↗</a>
+        </div>
+        <div class="footer-note">
+          <h3>Mộc · Dự án kiểm thử</h3>
+          <p>Ứng dụng minh họa cho môn<br />Software Testing Quality Assurance.</p>
+          <span>ĐƠN HÀNG MÔ PHỎNG · CHẠY CỤC BỘ</span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Mộc Coffee House — Dự án của Nguyễn Lê Nguyên Khánh.</span
+        ><span>Được làm bằng một chút chăm chút <i>✦</i></span>
+      </div>
+    </footer>
+    <div id="cart-overlay" class="overlay" hidden></div>
+    <aside
+      id="cart-drawer"
+      class="cart-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cart-heading"
+      hidden
+    >
+      <div class="drawer-header">
+        <div>
+          <span class="eyebrow">NHỮNG MÓN BẠN ĐÃ CHỌN</span>
+          <h2 id="cart-heading">Giỏ hàng của bạn <b id="drawer-count">0</b></h2>
+        </div>
+        <button id="close-cart" class="icon-button" aria-label="Đóng giỏ hàng"></button>
+      </div>
+      <div id="cart-items" class="cart-items"></div>
+      <div id="cart-bottom" class="cart-bottom"></div>
+    </aside>
+    <dialog id="product-dialog" class="product-dialog">
+      <button
+        class="dialog-close icon-button"
+        id="close-detail"
+        aria-label="Đóng chi tiết"
+      ></button>
+      <div id="product-detail"></div>
+    </dialog>
+    <dialog id="search-dialog" class="search-dialog">
+      <div class="search-header">
+        <span class="eyebrow">TÌM MỘT CHÚT MỘC</span
+        ><button id="close-search" class="icon-button" aria-label="Đóng tìm kiếm"></button>
+      </div>
+      <h2>Hôm nay bạn muốn <em>vị gì?</em></h2>
+      <div class="search-input-wrap">
+        <span id="search-icon"></span
+        ><input
+          id="global-search"
+          type="search"
+          placeholder="Cà phê sữa, cold brew, matcha..."
+          aria-label="Tìm sản phẩm"
+          autocomplete="off"
+        />
+      </div>
+      <div id="search-results" class="search-results"></div>
+    </dialog>
+    <div id="toast" class="toast" role="status" hidden></div>
+  </body>
+</html>

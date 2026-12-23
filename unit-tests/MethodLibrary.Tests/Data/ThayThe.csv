@@ -1,0 +1,10 @@
+Id,s1,s2,s3,Expected,Defect,Technique
+TT01,EMPTY,EMPTY,EMPTY,EMPTY,,Cả ba chuỗi rỗng
+TT02,abcdef,cd,MN,abMNef,,s2 ở giữa
+TT03,abcdef,cd,EMPTY,abef,,s3 rỗng
+TT04,abcdef,ef,XY,abcdXY,,s2 ở cuối
+TT05,Truong dh cong nghiep,dh,dai hoc,Truong dai hoc cong nghiep,,Ví dụ trong đề bài
+TT06,abcdef,ab,XY,XYcdef,LIB-10,s2 ở đầu
+TT07,abcdef,EMPTY,XY,abcdef,LIB-10,s2 rỗng
+TT08,abcdef,xy,MN,abcdef,LIB-10,s2 không có trong s1
+TT09,ababab,ab,x,xxx,LIB-10,s2 lặp lại nhiều lần

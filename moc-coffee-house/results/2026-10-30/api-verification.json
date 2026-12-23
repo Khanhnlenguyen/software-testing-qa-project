@@ -1,0 +1,451 @@
+{
+  "startedAt": "2026-10-30T18:45:38.617Z",
+  "endedAt": "2026-10-30T18:45:38.781Z",
+  "scope": "Pure domain logic and actual local HTTP requests; no native UI assertions",
+  "summary": {
+    "passed": 25,
+    "failed": 0,
+    "total": 25
+  },
+  "results": [
+    {
+      "id": "API01",
+      "title": "Trang chủ và tệp giao diện được phục vụ",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "storefront": true
+      }
+    },
+    {
+      "id": "API02",
+      "title": "Danh mục có 6 sản phẩm",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "count": 6
+      }
+    },
+    {
+      "id": "API03",
+      "title": "Các ảnh minh họa cục bộ tải được",
+      "status": "PASS",
+      "actual": [
+        {
+          "name": "hero",
+          "status": 200,
+          "type": "image/webp"
+        },
+        {
+          "name": "coldbrew",
+          "status": 200,
+          "type": "image/webp"
+        },
+        {
+          "name": "espresso",
+          "status": 200,
+          "type": "image/webp"
+        },
+        {
+          "name": "matcha",
+          "status": 200,
+          "type": "image/webp"
+        },
+        {
+          "name": "peach",
+          "status": 200,
+          "type": "image/webp"
+        },
+        {
+          "name": "lemon",
+          "status": 200,
+          "type": "image/webp"
+        }
+      ]
+    },
+    {
+      "id": "API04",
+      "title": "Size M đúng giá niêm yết",
+      "status": "PASS",
+      "actual": {
+        "lines": [
+          {
+            "id": "coffee",
+            "size": "M",
+            "sugar": "50",
+            "ice": "100",
+            "note": "",
+            "qty": 1,
+            "name": "Cà Phê Sữa Đá",
+            "unitPrice": 45000,
+            "lineTotal": 45000
+          }
+        ],
+        "units": 1,
+        "subtotal": 45000,
+        "discount": 0,
+        "shipping": 15000,
+        "total": 60000,
+        "promo": ""
+      }
+    },
+    {
+      "id": "API05",
+      "title": "Size L cộng 10.000 đồng",
+      "status": "PASS",
+      "actual": {
+        "lines": [
+          {
+            "id": "coffee",
+            "size": "L",
+            "sugar": "50",
+            "ice": "100",
+            "note": "",
+            "qty": 1,
+            "name": "Cà Phê Sữa Đá",
+            "unitPrice": 55000,
+            "lineTotal": 55000
+          }
+        ],
+        "units": 1,
+        "subtotal": 55000,
+        "discount": 0,
+        "shipping": 15000,
+        "total": 70000,
+        "promo": ""
+      }
+    },
+    {
+      "id": "API06",
+      "title": "Số lượng 10 được chấp nhận",
+      "status": "PASS",
+      "actual": {
+        "lines": [
+          {
+            "id": "coffee",
+            "size": "M",
+            "sugar": "50",
+            "ice": "100",
+            "note": "",
+            "qty": 10,
+            "name": "Cà Phê Sữa Đá",
+            "unitPrice": 45000,
+            "lineTotal": 450000
+          }
+        ],
+        "units": 10,
+        "subtotal": 450000,
+        "discount": 0,
+        "shipping": 0,
+        "total": 450000,
+        "promo": ""
+      }
+    },
+    {
+      "id": "API07",
+      "title": "Từ chối số lượng 0",
+      "status": "PASS",
+      "actual": {
+        "qty": 0,
+        "rejected": true
+      }
+    },
+    {
+      "id": "API08",
+      "title": "Từ chối số lượng 11",
+      "status": "PASS",
+      "actual": {
+        "qty": 11,
+        "rejected": true
+      }
+    },
+    {
+      "id": "API09",
+      "title": "Từ chối số lượng 1.5",
+      "status": "PASS",
+      "actual": {
+        "qty": 1.5,
+        "rejected": true
+      }
+    },
+    {
+      "id": "API10",
+      "title": "Từ chối sản phẩm không tồn tại",
+      "status": "PASS",
+      "actual": {
+        "rejected": true
+      }
+    },
+    {
+      "id": "API11",
+      "title": "Từ chối tùy chọn không hợp lệ",
+      "status": "PASS",
+      "actual": {
+        "rejected": true
+      }
+    },
+    {
+      "id": "API12",
+      "title": "MOC10 giảm 10% dưới trần",
+      "status": "PASS",
+      "actual": {
+        "lines": [
+          {
+            "id": "coffee",
+            "size": "M",
+            "sugar": "50",
+            "ice": "100",
+            "note": "",
+            "qty": 2,
+            "name": "Cà Phê Sữa Đá",
+            "unitPrice": 45000,
+            "lineTotal": 90000
+          }
+        ],
+        "units": 2,
+        "subtotal": 90000,
+        "discount": 9000,
+        "shipping": 15000,
+        "total": 96000,
+        "promo": "MOC10"
+      }
+    },
+    {
+      "id": "API13",
+      "title": "MOC10 không vượt trần 30.000",
+      "status": "PASS",
+      "actual": {
+        "lines": [
+          {
+            "id": "coffee",
+            "size": "M",
+            "sugar": "50",
+            "ice": "100",
+            "note": "",
+            "qty": 10,
+            "name": "Cà Phê Sữa Đá",
+            "unitPrice": 45000,
+            "lineTotal": 450000
+          }
+        ],
+        "units": 10,
+        "subtotal": 450000,
+        "discount": 30000,
+        "shipping": 0,
+        "total": 420000,
+        "promo": "MOC10"
+      }
+    },
+    {
+      "id": "API14",
+      "title": "Từ chối mã ưu đãi sai",
+      "status": "PASS",
+      "actual": {
+        "rejected": true
+      }
+    },
+    {
+      "id": "API15",
+      "title": "Miễn phí giao hàng từ 200.000",
+      "status": "PASS",
+      "actual": {
+        "lines": [
+          {
+            "id": "matcha",
+            "size": "M",
+            "sugar": "50",
+            "ice": "100",
+            "note": "",
+            "qty": 3,
+            "name": "Matcha Latte",
+            "unitPrice": 55000,
+            "lineTotal": 165000
+          },
+          {
+            "id": "espresso",
+            "size": "M",
+            "sugar": "50",
+            "ice": "100",
+            "note": "",
+            "qty": 1,
+            "name": "Espresso Mộc",
+            "unitPrice": 35000,
+            "lineTotal": 35000
+          }
+        ],
+        "units": 4,
+        "subtotal": 200000,
+        "discount": 0,
+        "shipping": 0,
+        "total": 200000,
+        "promo": ""
+      }
+    },
+    {
+      "id": "API16",
+      "title": "Phí giao hàng khi dưới 200.000",
+      "status": "PASS",
+      "actual": {
+        "lines": [
+          {
+            "id": "matcha",
+            "size": "M",
+            "sugar": "50",
+            "ice": "100",
+            "note": "",
+            "qty": 3,
+            "name": "Matcha Latte",
+            "unitPrice": 55000,
+            "lineTotal": 165000
+          },
+          {
+            "id": "tea",
+            "size": "M",
+            "sugar": "50",
+            "ice": "100",
+            "note": "",
+            "qty": 1,
+            "name": "Trà Chanh Bạc Hà",
+            "unitPrice": 30000,
+            "lineTotal": 30000
+          }
+        ],
+        "units": 4,
+        "subtotal": 195000,
+        "discount": 0,
+        "shipping": 15000,
+        "total": 210000,
+        "promo": ""
+      }
+    },
+    {
+      "id": "API17",
+      "title": "Dữ liệu khách tổng hợp hợp lệ",
+      "status": "PASS",
+      "actual": {
+        "value": {
+          "name": "Nguyễn An",
+          "phone": "0912345678",
+          "address": "12 Nguyễn Văn Bảo, Gò Vấp",
+          "note": ""
+        },
+        "errors": {},
+        "valid": true
+      }
+    },
+    {
+      "id": "API18",
+      "title": "Điện thoại 9 chữ số bị từ chối",
+      "status": "PASS",
+      "actual": {
+        "phone": "Nhập 10 chữ số, bắt đầu bằng 0."
+      }
+    },
+    {
+      "id": "API19",
+      "title": "API tạo đơn và tự tính tổng",
+      "status": "PASS",
+      "actual": {
+        "status": 201,
+        "body": {
+          "id": "MOC-00001",
+          "units": 2,
+          "subtotal": 90000,
+          "discount": 9000,
+          "shipping": 15000,
+          "total": 96000,
+          "createdAt": "2026-10-30T18:45:38.757Z",
+          "mode": "local-demo",
+          "fulfilment": {
+            "method": "delivery"
+          },
+          "status": "received"
+        }
+      }
+    },
+    {
+      "id": "API20",
+      "title": "Gửi lại cùng khóa nhận đúng đơn cũ",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "body": {
+          "id": "MOC-00001",
+          "units": 2,
+          "subtotal": 90000,
+          "discount": 9000,
+          "shipping": 15000,
+          "total": 96000,
+          "createdAt": "2026-10-30T18:45:38.757Z",
+          "mode": "local-demo",
+          "fulfilment": {
+            "method": "delivery"
+          },
+          "status": "received"
+        }
+      }
+    },
+    {
+      "id": "API21",
+      "title": "Cùng khóa khác nội dung bị từ chối",
+      "status": "PASS",
+      "actual": {
+        "status": 409,
+        "body": {
+          "message": "Khóa giao dịch đã được dùng cho nội dung khác."
+        }
+      }
+    },
+    {
+      "id": "API22",
+      "title": "API từ chối giỏ rỗng",
+      "status": "PASS",
+      "actual": {
+        "status": 422,
+        "body": {
+          "message": "Giỏ hàng đang trống."
+        }
+      }
+    },
+    {
+      "id": "API23",
+      "title": "API từ chối điện thoại sai",
+      "status": "PASS",
+      "actual": {
+        "status": 422,
+        "body": {
+          "message": "Nhập 10 chữ số, bắt đầu bằng 0.",
+          "errors": {
+            "phone": "Nhập 10 chữ số, bắt đầu bằng 0."
+          }
+        }
+      }
+    },
+    {
+      "id": "API24",
+      "title": "Trang lab tách khỏi website cửa hàng",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "lab": true
+      }
+    },
+    {
+      "id": "API25",
+      "title": "JavaScript và mô-đun phục vụ đúng MIME",
+      "status": "PASS",
+      "actual": [
+        {
+          "file": "/store.js",
+          "status": 200,
+          "type": "text/javascript; charset=utf-8"
+        },
+        {
+          "file": "/shop-logic.mjs",
+          "status": 200,
+          "type": "text/javascript; charset=utf-8"
+        }
+      ]
+    }
+  ]
+}
