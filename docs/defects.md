@@ -2,7 +2,9 @@
 
 ## Mộc Coffee House
 
-Các lỗi BUG-02 đến BUG-08 được tái hiện trên phiên bản 1.0 và đã sửa ở phiên bản 2.0. Bộ 70 ca của phiên bản 1.0 không phát hiện lỗi nào trong số này.
+Các lỗi BUG-02 đến BUG-08 được tái hiện trên phiên bản 1.0 và đã sửa ở phiên bản 2.0. Bộ 70 ca của phiên bản 1.0 không phát hiện lỗi nào trong số này. BUG-09 nằm trong chính bộ test của phiên bản 2.0.
+
+Bảng dưới cũng có ở dạng dữ liệu trong [defects.json](defects.json). Lệnh `npm run quality` báo lỗi nếu một ca chặn không còn tồn tại.
 
 | Mã | Mức độ | Hiện tượng | Ca chặn |
 |---|---|---|---|
@@ -14,6 +16,7 @@ Các lỗi BUG-02 đến BUG-08 được tái hiện trên phiên bản 1.0 và 
 | BUG-06 | Trung bình | Chữ thiếu tương phản, nhãn và vai trò sai | `AX01` – `AX10` |
 | BUG-07 | Thấp | Thiếu tiêu đề bảo mật, nhận sai phương thức và Content-Type | `AP13`, `AP14`, `AP17` |
 | BUG-08 | Thấp | `/api/load` đọc nội dung không giới hạn | `AP22` |
+| BUG-09 | Trung bình | Ca C# `SY03` luôn đạt mà không kiểm tra gì | `SY03` |
 
 ### BUG-01. Lab hiển thị `undefined / undefined`
 
@@ -60,9 +63,16 @@ Các lỗi BUG-02 đến BUG-08 được tái hiện trên phiên bản 1.0 và 
 - **Tái hiện:** Gửi 5 MB tới `POST /api/load`. Máy chủ đọc hết rồi mới từ chối.
 - **Cách sửa:** Dừng đọc khi vượt 1.000 byte và trả 413. Kho khóa chống trùng cũng được giới hạn 1.000 khóa.
 
+### BUG-09. Một ca kiểm thử luôn đạt
+
+- **Hiện tượng:** Ca `SY03` báo đạt trong phiên bản 2.0 nhưng không hề so kết quả với đặc tả.
+- **Nguyên nhân:** Phần mô tả kỹ thuật có dấu phẩy, `Ví dụ trong đề bài, độ dài lẻ`. Bộ đọc CSV tách thành hai cột, cột mã lỗi nhận nhầm một đoạn chữ. Ca bị coi là "lỗi đã biết", mà ca loại này đạt khi kết quả khác mong đợi.
+- **Cách phát hiện:** Chạy cùng dữ liệu trên bản thư viện viết lại. Bản đúng đặc tả mà vẫn trượt `SY03` thì dữ liệu của ca đó sai.
+- **Cách sửa:** Sửa dòng dữ liệu và cho bộ đọc CSV từ chối mọi dòng thừa cột hoặc có mã lỗi không theo mẫu `LIB-xx`.
+
 ## Thư viện MethodLibrary
 
-Thư viện do học phần cung cấp để thực hành, không có mã nguồn nên các lỗi dưới đây chỉ được ghi nhận. Mỗi ca liên quan được gắn mã lỗi trong tệp CSV. Khi thư viện được sửa, ca đó sẽ báo để gỡ nhãn.
+Thư viện do học phần cung cấp để thực hành, không có mã nguồn. Bản gốc được giữ nguyên, mỗi ca phát hiện lỗi được gắn mã trong tệp CSV. Bản viết lại trong [`MethodLibrary.Corrected`](../unit-tests/MethodLibrary.Corrected/CorrectedLibrary.cs) sửa cả 11 lỗi và đúng với mọi ca.
 
 | Mã | Hàm | Theo đặc tả | Thực tế |
 |---|---|---|---|

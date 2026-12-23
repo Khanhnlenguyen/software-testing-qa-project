@@ -4,20 +4,22 @@
 
 # Mộc Coffee House: Dự án kiểm thử phần mềm
 
-**Một website đặt đồ uống, được kiểm thử từ công thức tính giá đến lúc mất mạng giữa chừng**
+**Một website đặt đồ uống, một trò chơi săn lỗi và một bảng điều khiển chất lượng, được kiểm thử từ công thức tính giá đến lúc mất mạng giữa chừng**
+
+### [Mở web chạy thật →](https://moc-coffee-house-qa.netlify.app)
 
 [![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
-![Node.js 22](https://img.shields.io/badge/Node.js-22-339933?logo=nodedotjs&logoColor=white)
-![Playwright](https://img.shields.io/badge/Playwright-E2E-2EAD33)
+[![Netlify](https://img.shields.io/badge/Netlify-%C4%91ang_ch%E1%BA%A1y-00C7B7?logo=netlify&logoColor=white)](https://moc-coffee-house-qa.netlify.app)
+![Playwright](https://img.shields.io/badge/Playwright-Chromium_%C2%B7_Firefox_%C2%B7_WebKit-2EAD33)
 ![.NET 8](https://img.shields.io/badge/.NET-8-512BD4?logo=dotnet&logoColor=white)
-![Độ phủ 99,6%](https://img.shields.io/badge/%C4%90%E1%BB%99_ph%E1%BB%A7-99%2C6%25-2E7D32)
-![Điểm đột biến 98,2%](https://img.shields.io/badge/%C4%90i%E1%BB%83m_%C4%91%E1%BB%99t_bi%E1%BA%BFn-98%2C2%25-2E7D32)
+![Độ phủ](https://img.shields.io/badge/%C4%90%E1%BB%99_ph%E1%BB%A7-99%2C7%25-2E7D32)
+![Điểm đột biến](https://img.shields.io/badge/%C4%90i%E1%BB%83m_%C4%91%E1%BB%99t_bi%E1%BA%BFn-99%2C4%25-2E7D32)
 ![WCAG 2.2 AA](https://img.shields.io/badge/axe--core-WCAG_2.2_AA-005A9C)
 
 Dự án cá nhân của **Nguyễn Lê Nguyên Khánh**<br>
 Học phần Đảm bảo chất lượng và Kiểm thử phần mềm, Trường Đại học Công nghiệp TP. Hồ Chí Minh
 
-[Chạy thử](#chạy-thử) · [Kết quả](#kết-quả) · [Lỗi tìm được](#lỗi-tìm-được) · [Kiến trúc](docs/architecture.md) · [Chiến lược kiểm thử](docs/test-strategy.md) · [Báo cáo](#báo-cáo)
+[English](README.en.md) · [Kết quả](#kết-quả) · [Lỗi tìm được](#lỗi-tìm-được) · [Chạy thử](#chạy-thử) · [Kiến trúc](docs/architecture.md) · [Chiến lược kiểm thử](docs/test-strategy.md) · [Báo cáo](#báo-cáo)
 
 </div>
 
@@ -25,22 +27,30 @@ Học phần Đảm bảo chất lượng và Kiểm thử phần mềm, Trườ
 
 ## Dự án làm gì
 
-Một đơn hàng có thể hiển thị đúng trên màn hình mà vẫn sai ở máy chủ. Khách cũng có thể bị tính tiền hai lần chỉ vì mạng rớt đúng lúc. Dự án xây một cửa hàng nhỏ có đủ những tình huống đó, rồi kiểm thử nó ở nhiều tầng.
+Một đơn hàng có thể hiển thị đúng trên màn hình mà vẫn sai ở máy chủ. Khách cũng có thể bị tính tiền hai lần chỉ vì mạng rớt đúng lúc. Dự án xây một cửa hàng nhỏ có đủ những tình huống đó, kiểm thử nó ở nhiều tầng, rồi đưa lên Internet cùng toàn bộ số liệu kiểm thử.
 
-| Phần | Nội dung |
+| Khu vực trên web | Có gì |
 |---|---|
-| [`moc-coffee-house/`](moc-coffee-house) | Website, API, 168 ca kiểm thử tự động và bộ đo tải |
-| [`unit-tests/`](unit-tests) | 139 test C# hướng dữ liệu cho thư viện `MethodLibrary` |
-| [`docs/`](docs) | Chiến lược, kiến trúc, đặc tả OpenAPI, hồ sơ lỗi, ma trận truy vết |
-| [`reports/`](reports) | Hai báo cáo và slide |
+| [Cửa hàng](https://moc-coffee-house-qa.netlify.app) | Đặt món, ba mã ưu đãi, theo dõi và hủy đơn, cài như ứng dụng, dùng được khi mất mạng |
+| [Săn lỗi](https://moc-coffee-house-qa.netlify.app/san-loi) | Trò chơi 10 màn luyện thiết kế ca kiểm thử, có 33 lỗi để sưu tầm |
+| [Chất lượng](https://moc-coffee-house-qa.netlify.app/chat-luong) | Độ phủ, đột biến, tải, truy vết và tra cứu từng ca, vẽ từ số liệu đo thật |
+| [DevTools Lab](https://moc-coffee-house-qa.netlify.app/lab) | Khu vực thực hành Chrome DevTools |
+
+<div align="center">
+<img src="docs/images/san-loi.gif" alt="Chơi một màn của trò Săn lỗi" width="88%">
+<br><sub><b>Săn lỗi</b>: đọc đặc tả, chọn đầu vào, nói trước kết quả đúng rồi chạy. Lỗi lộ ra khi chương trình trả lời khác bạn.</sub>
+</div>
+
+<br>
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/menu.jpg" alt="Thực đơn"><br><sub><b>Thực đơn</b>: tìm không dấu, lọc, sắp xếp, lưu món</sub></td>
-    <td width="50%"><img src="docs/images/cart.jpg" alt="Giỏ hàng"><br><sub><b>Giỏ hàng</b>: ưu đãi, phí giao và ngưỡng miễn phí</sub></td>
+    <td width="50%"><img src="docs/images/quality.jpg" alt="Bảng điều khiển chất lượng"><br><sub><b>Chất lượng</b>: nhấn một ô truy vết để xem đúng các ca đó</sub></td>
+    <td width="50%"><img src="docs/images/library.jpg" alt="Thư viện C# trước và sau khi sửa"><br><sub><b>Thư viện C#</b>: 40 ca sai của bản gốc, mỗi ô là một ca</sub></td>
   </tr>
   <tr>
-    <td colspan="2"><img src="docs/images/lab.jpg" alt="DevTools Lab"><br><sub><b>DevTools Lab</b>: khu vực thực hành Chrome DevTools và đo tải tại <code>/lab</code></sub></td>
+    <td><img src="docs/images/tracking.jpg" alt="Theo dõi đơn hàng"><br><sub><b>Theo dõi đơn</b>: trạng thái tự chuyển, hủy được trước khi pha chế</sub></td>
+    <td><img src="docs/images/cart.jpg" alt="Giỏ hàng"><br><sub><b>Giỏ hàng</b>: tự gợi ý mã tiết kiệm nhất cho giỏ hiện tại</sub></td>
   </tr>
 </table>
 
@@ -48,47 +58,47 @@ Một đơn hàng có thể hiển thị đúng trên màn hình mà vẫn sai �
 
 | Bộ kiểm thử | Kết quả |
 |---|---|
-| Unit và API | **137/137 ca đạt** |
-| E2E trên desktop, Pixel 7 mô phỏng và khổ 320 px | **31 ca, 93/93 lượt đạt** |
+| Unit và API | **263/263 ca đạt** |
+| E2E trên 6 cấu hình, 3 nhân trình duyệt | **66 ca, 242/242 lượt đạt** |
 | Khả năng tiếp cận | **0 vi phạm** WCAG 2.2 AA do axe-core phát hiện |
-| Độ phủ mã máy chủ | **99,6%** dòng, 97,3% nhánh, 100% hàm |
-| Kiểm thử đột biến | **98,2%** đột biến bị phát hiện (336/342) |
-| Unit test C# | **139/139 đạt**, trong đó 40 test ghi nhận lỗi của thư viện |
+| Độ phủ mã máy chủ | **99,7%** dòng, 98,8% nhánh, 99,3% hàm |
+| Kiểm thử đột biến | **99,4%** đột biến bị phát hiện (778/783) |
+| Unit test C# | **278/278 đạt**, cùng một bộ dữ liệu trên bản gốc và bản viết lại |
 
-Số liệu đo ngày 23/12/2026. Mỗi ca kiểm thử web gắn với một trong 12 yêu cầu trong [ma trận truy vết](docs/traceability.md), được sinh tự động từ kết quả chạy.
+Số liệu đo ngày 24/12/2026. Mỗi ca kiểm thử web gắn với một trong 17 yêu cầu trong [ma trận truy vết](docs/traceability.md), được sinh tự động từ kết quả chạy.
 
-### Ba ca đáng xem
+### Bốn ca đáng xem
 
 - **Mất mạng sau khi đơn đã tạo** (`E207`): test để máy chủ tạo đơn rồi cắt phản hồi. Khách nhấn gửi lại và nhận đúng đơn cũ, không có đơn thứ hai.
-- **500 giỏ hàng ngẫu nhiên** (`PB01` – `PB05`): thay vì vài ví dụ chọn sẵn, test kiểm tra những điều phải luôn đúng, như giảm giá không bao giờ vượt 10%.
-- **Kiểm thử chính bộ test**: Stryker cố ý sửa sai mã nghiệp vụ. Lần đầu có 24 chỗ sửa sai không bị phát hiện, nhờ đó 5 ca mới được thêm và nhiều ca cũ được siết chặt.
+- **Hai môi trường, một câu trả lời** (`CL06`): cùng 11 yêu cầu được gửi tới máy chủ cục bộ và API đám mây, từng phản hồi phải giống hệt nhau.
+- **2.544 tổ hợp giá** (`PM21`): mọi tổ hợp mã, giờ, hình thức nhận và giỏ hàng được so với một cách tính viết độc lập.
+- **Kiểm thử chính trò chơi** (`BH01` – `BH03`): bộ ca mẫu của mỗi màn phải bắt được mọi biến thể lỗi, không có ca thừa, và đầu vào điền sẵn không được làm lộ đáp án.
 
 ## Lỗi tìm được
 
-Bộ kiểm thử mới tìm ra 7 lỗi mà 70 ca của phiên bản đầu bỏ sót. Tất cả đã được sửa và có ca chống tái phát.
+| Mã | Mức độ | Lỗi | Kỹ thuật tìm ra |
+|---|---|---|---|
+| BUG-02 | Nghiêm trọng | Một yêu cầu `GET //` làm máy chủ dừng hẳn | Đầu vào bất thường |
+| BUG-03 | Cao | Tách một món thành hai dòng để mua 20 ly, vượt giới hạn 10 | Giá trị biên |
+| BUG-04 | Trung bình | Đơn được tạo với tên khách là `[object Object]` | Đầu vào bất thường |
+| BUG-05 | Trung bình | Món thứ 51 làm giỏ hàng ngừng cập nhật | Giá trị biên |
+| BUG-06 | Trung bình | 14 kiểu chữ quá mờ so với chuẩn WCAG | Quét khả năng tiếp cận |
+| BUG-09 | Trung bình | Một ca C# luôn đạt mà không kiểm tra gì | Chạy chéo hai bản cài đặt |
 
-| Mã | Mức độ | Lỗi |
-|---|---|---|
-| BUG-02 | Nghiêm trọng | Một yêu cầu `GET //` làm máy chủ dừng hẳn |
-| BUG-03 | Cao | Tách một món thành hai dòng để mua 20 ly, vượt giới hạn 10 |
-| BUG-04 | Trung bình | Đơn được tạo với tên khách là `[object Object]` |
-| BUG-05 | Trung bình | Món thứ 51 làm giỏ hàng ngừng cập nhật |
-| BUG-06 | Trung bình | 14 kiểu chữ quá mờ so với chuẩn WCAG |
-| BUG-07 | Thấp | Thiếu tiêu đề bảo mật, trả sai mã trạng thái HTTP |
-| BUG-08 | Thấp | API đo tải đọc nội dung không giới hạn |
+7 lỗi từ BUG-02 đến BUG-08 đã lọt qua toàn bộ 70 ca của phiên bản đầu. Tất cả đã được sửa và có ca chống tái phát.
 
-Bộ test C# còn chỉ ra 11 lỗi trong thư viện của học phần. Ví dụ, `Largest` luôn trả về 2147483647 và `IsLeapYear` xem năm 1900 là năm nhuận. Cách tái hiện và nguyên nhân từng lỗi nằm trong [hồ sơ lỗi](docs/defects.md).
+Bộ test C# còn chỉ ra 11 lỗi trong thư viện của học phần. Ví dụ, `Largest` luôn trả về 2147483647 và `IsLeapYear` xem năm 1900 là năm nhuận. Dự án có [bản viết lại](unit-tests/MethodLibrary.Corrected/CorrectedLibrary.cs) đúng với cả 135 ca. Cách tái hiện và nguyên nhân từng lỗi nằm trong [hồ sơ lỗi](docs/defects.md).
 
 ## Chạy thử
 
-Cần [Node.js 22](https://nodejs.org) trở lên. Website không dùng thư viện ngoài nên chạy được ngay:
+Cần [Node.js 22](https://nodejs.org) trở lên. Bản chạy trên máy không dùng thư viện ngoài nên khởi động được ngay:
 
 ```bash
 cd moc-coffee-house
 npm start
 ```
 
-Mở http://127.0.0.1:4181 để đặt món hoặc http://127.0.0.1:4181/lab để vào khu vực thực hành.
+Mở http://127.0.0.1:4181. Bản này có thêm phần đo tải ở `/lab`, vốn không mở trên web công khai.
 
 <details>
 <summary>Chạy bằng Docker</summary>
@@ -105,17 +115,19 @@ docker run --rm -p 127.0.0.1:4181:4181 moc-coffee-house
 ```bash
 cd moc-coffee-house
 npm ci
-npx playwright install chromium
+npx playwright install
 ```
 
 | Lệnh | Việc thực hiện |
 |---|---|
-| `npm test` | Unit và API |
+| `npm test` | Unit và API, xong trong vài giây |
 | `npm run test:coverage` | Như trên, kèm độ phủ và ngưỡng 95% |
-| `npm run test:e2e` | E2E trên 3 cấu hình màn hình |
-| `npm run test:mutation` | Kiểm thử đột biến, mất vài phút |
+| `npm run test:e2e` | E2E trên Chromium, Firefox và WebKit |
+| `npm run test:mutation` | Kiểm thử đột biến, mất khoảng 15 phút |
 | `npm run load` | 9 lượt đo tải, ghi đè `results/load/load-series.json` |
 | `npm run docs:catalog` | Chạy lại mọi ca và sinh ma trận truy vết |
+| `npm run quality` | Gom số liệu đo cho trang Chất lượng |
+| `npm run smoke -- <địa chỉ>` | Kiểm tra nhanh một bản đang chạy |
 | `npm run lint` | Kiểm tra mã bằng ESLint |
 
 Unit test C# cần [.NET SDK 8](https://dotnet.microsoft.com/download), chạy từ thư mục gốc:
@@ -128,13 +140,16 @@ dotnet test unit-tests/MethodLibrary.Tests
 
 | Quy tắc | Giá trị |
 |---|---|
-| Size L | Cộng 10.000 đồng |
+| Size L | Cộng 10.000 đồng mỗi ly |
 | Số lượng | 1 đến 10 ly cho mỗi tùy chọn, tối đa 50 dòng |
-| Mã `MOC10` | Giảm 10% tiền hàng, tối đa 30.000 đồng |
 | Phí giao hàng | 15.000 đồng, miễn phí khi tiền hàng trước giảm từ 200.000 đồng |
 | Nhận tại quầy | Không tính phí, không cần địa chỉ |
+| `MOC10` | Giảm 10% tiền hàng, tối đa 30.000 đồng |
+| `CHIEU20` | Giảm 20% Trà & Matcha từ 14:00 đến trước 17:00 giờ Việt Nam, tối đa 40.000 đồng |
+| `FREESHIP` | Miễn phí giao hàng cho đơn từ 80.000 đồng |
+| Hủy đơn | Trong 30 giây đầu, trước khi quầy bắt đầu pha chế |
 
-Các giá trị này nằm trong một tệp duy nhất, [`rules.mjs`](moc-coffee-house/src/domain/rules.mjs), dùng chung cho trình duyệt, máy chủ và bộ kiểm thử.
+Mỗi đơn dùng một mã. Các quy tắc nằm trong [`src/domain/`](moc-coffee-house/src/domain), dùng chung cho trình duyệt, máy chủ, hàm đám mây và bộ kiểm thử.
 
 ## Đo tải
 
@@ -152,21 +167,23 @@ Từ 10 lên 30 luồng, thông lượng chỉ tăng khoảng 20% trong khi th�
 
 ```text
 .
-├── .github/workflows/ci.yml      Kiểm tra tự động mỗi lần đẩy mã
+├── .github/                      CI, kiểm tra web công khai, mẫu báo lỗi
 ├── moc-coffee-house/
 │   ├── src/
-│   │   ├── domain/               Quy tắc giá, giỏ hàng, xác thực, tìm kiếm
-│   │   ├── orders/               Tạo đơn và chống trùng
-│   │   ├── http/                 Đọc nội dung, tiêu đề bảo mật, tệp tĩnh
-│   │   ├── load/                 Bộ phát tải
+│   │   ├── domain/               Giá, ưu đãi, trạng thái đơn, dữ liệu trò chơi
+│   │   ├── orders/               Đặt, tra, hủy đơn; kho bộ nhớ và kho Netlify Blobs
+│   │   ├── api/                  API Request → Response dùng chung
+│   │   ├── cloud/, http/, lab/   Lớp vỏ đám mây, lớp vỏ Node.js, bộ phát tải
 │   │   └── app.mjs, server.mjs
-│   ├── public/                   Giao diện cửa hàng và Lab
+│   ├── netlify/functions/        Hàm API và hàm dọn đơn mỗi giờ
+│   ├── public/                   Bốn trang, service worker, số liệu đo
 │   ├── tests/                    unit, api, e2e, load
-│   ├── evidence/                 Ảnh thực hành Chrome DevTools
-│   └── results/                  Dữ liệu đo gốc
+│   ├── evidence/, results/       Ảnh thực hành DevTools và dữ liệu đo gốc
+│   └── scripts/                  Sinh ma trận truy vết, gom số liệu, dựng và kiểm tra web
 ├── unit-tests/
-│   ├── lib/MethodLibrary.dll
-│   └── MethodLibrary.Tests/      Mỗi hàm một tệp CSV
+│   ├── lib/MethodLibrary.dll     Thư viện gốc của học phần
+│   ├── MethodLibrary.Corrected/  Bản viết lại đúng đặc tả
+│   └── MethodLibrary.Tests/      Mỗi hàm một tệp CSV, chạy trên cả hai bản
 ├── docs/
 └── reports/
 ```
@@ -179,13 +196,13 @@ Từ 10 lên 30 luồng, thông lượng chỉ tăng khoảng 20% trong khi th�
 | Testing Mobile Web Applications | [PDF](reports/Bao-cao-Testing-Mobile-Web-Applications.pdf) · [Word](reports/Bao-cao-Testing-Mobile-Web-Applications.docx) |
 | Slide Chrome DevTools | [PDF](reports/Slide-Chrome-DevTools.pdf) · [PowerPoint](reports/Slide-Chrome-DevTools.pptx) |
 
-Đây là phiên bản cá nhân, biên tập tháng 12/2026. Bản nộp cho học phần vào tháng 11/2026 đứng tên Nhóm 9.
+Đây là phiên bản cá nhân, biên tập tháng 12/2026. Bản nộp cho học phần vào tháng 11/2026 đứng tên Nhóm 9. Phụ lục A và B của báo cáo Chrome DevTools trình bày hai đợt nâng cấp dự án.
 
 ## Giới hạn
 
-- E2E chạy trên Chromium. Firefox, Safari và điện thoại thật chưa được kiểm tra.
+- WebKit của Playwright gần với Safari nhưng không phải Safari. Điện thoại thật chưa được kiểm tra.
 - axe-core chỉ phát hiện một phần vấn đề tiếp cận, chưa thay thế việc thử với trình đọc màn hình.
-- Đơn hàng nằm trong bộ nhớ và mất khi máy chủ khởi động lại. Không có thanh toán hay giao hàng thật.
+- Đơn hàng chỉ là mô phỏng. Trên web công khai, đơn bị xóa sau 24 giờ; trên máy cục bộ, đơn mất khi máy chủ khởi động lại.
 
 ## Nguồn tài nguyên
 
