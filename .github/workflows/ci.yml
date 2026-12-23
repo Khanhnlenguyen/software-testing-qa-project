@@ -13,13 +13,14 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+defaults:
+  run:
+    working-directory: moc-coffee-house
+
 jobs:
   web:
     name: Web (lint, unit, API, độ phủ)
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: moc-coffee-house
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,14 +32,15 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm run test:coverage
+      - name: Số liệu trên trang Chất lượng khớp tài liệu
+        run: npm run quality:check
+      - name: Dựng được bản triển khai
+        run: npm run build
 
   e2e:
-    name: E2E (Chromium, 3 cấu hình)
+    name: E2E (Chromium, Firefox, WebKit)
     runs-on: ubuntu-latest
     needs: web
-    defaults:
-      run:
-        working-directory: moc-coffee-house
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -47,7 +49,7 @@ jobs:
           cache: npm
           cache-dependency-path: moc-coffee-house/package-lock.json
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps
       - run: npm run test:e2e
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
@@ -56,12 +58,31 @@ jobs:
           path: moc-coffee-house/playwright-report
           retention-days: 14
 
+  docker:
+    name: Docker (dựng ảnh và kiểm tra nhanh)
+    runs-on: ubuntu-latest
+    needs: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: docker build -t moc-coffee-house .
+      - run: docker run -d --name moc -p 4181:4181 moc-coffee-house
+      - run: timeout 30 sh -c 'until curl -sf http://127.0.0.1:4181/api/health; do sleep 1; done'
+      - run: node scripts/smoke-test.mjs http://127.0.0.1:4181
+      - if: ${{ failure() }}
+        run: docker logs moc
+
   dotnet:
     name: Unit test C#
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: unit-tests
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
-      - run: dotnet test unit-tests/MethodLibrary.Tests --nologo
+      - run: dotnet test MethodLibrary.Tests --nologo

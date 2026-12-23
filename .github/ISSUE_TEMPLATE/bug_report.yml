@@ -1,0 +1,38 @@
+name: Báo lỗi
+description: Ghi lại một lỗi theo mẫu của hồ sơ lỗi
+labels: [bug]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Các bước tái hiện
+      placeholder: |
+        1. Mở trang …
+        2. Nhập …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Kết quả theo đặc tả
+      description: Dẫn yêu cầu RQxx hoặc quy tắc nghiệp vụ liên quan nếu có.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Kết quả thực tế
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Mức độ
+      options: [Nghiêm trọng, Cao, Trung bình, Thấp]
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Môi trường
+      placeholder: Trình duyệt, hệ điều hành, phiên bản
