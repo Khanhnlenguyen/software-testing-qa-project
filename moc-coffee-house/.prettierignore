@@ -6,3 +6,6 @@ playwright-report
 test-results
 .stryker-tmp
 package-lock.json
+dist
+.netlify
+public/data

@@ -5,8 +5,8 @@ export const products = [
     category: 'coffee',
     categoryName: 'Cà phê',
     price: 45000,
-    image: '/assets/hero.webp',
-    imageClass: 'milk-coffee',
+    image: '/assets/coffee.webp',
+    thumb: '/assets/coffee-card.webp',
     tag: 'Mộc Signature',
     short: 'Đậm vị cà phê, dịu dàng lớp sữa.',
     description:
@@ -21,6 +21,7 @@ export const products = [
     categoryName: 'Cà phê',
     price: 55000,
     image: '/assets/coldbrew.webp',
+    thumb: '/assets/coldbrew-card.webp',
     tag: 'Fresh Pick',
     short: 'Êm vị cà phê, sáng hương cam.',
     description:
@@ -35,6 +36,7 @@ export const products = [
     categoryName: 'Cà phê',
     price: 35000,
     image: '/assets/espresso.webp',
+    thumb: '/assets/espresso-card.webp',
     tag: 'Original',
     short: 'Một ngụm nhỏ, trọn vị cà phê.',
     description:
@@ -49,6 +51,7 @@ export const products = [
     categoryName: 'Trà & Matcha',
     price: 55000,
     image: '/assets/matcha.webp',
+    thumb: '/assets/matcha-card.webp',
     tag: 'Êm Dịu',
     short: 'Sắc xanh mộc mạc, vị sữa êm mịn.',
     description:
@@ -63,6 +66,7 @@ export const products = [
     categoryName: 'Trà & Matcha',
     price: 49000,
     image: '/assets/peach.webp',
+    thumb: '/assets/peach-card.webp',
     tag: 'Hương Mùa Hè',
     short: 'Thơm hương sả, ngọt thanh vị đào.',
     description:
@@ -77,6 +81,7 @@ export const products = [
     categoryName: 'Trà & Matcha',
     price: 30000,
     image: '/assets/lemon.webp',
+    thumb: '/assets/lemon-card.webp',
     tag: 'Tươi Mát',
     short: 'Chua nhẹ vị chanh, mát lành bạc hà.',
     description:

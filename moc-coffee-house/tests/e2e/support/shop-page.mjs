@@ -46,6 +46,18 @@ export class ShopPage {
     if (address) await this.page.locator('#checkout-form [name="address"]').fill(address);
   }
 
+  /** Đi trọn luồng đặt hàng và trả về đơn mà máy chủ xác nhận. */
+  async placeOrder(names) {
+    await this.fillCart(names);
+    await this.page.goto('/#checkout');
+    await this.fillCustomer();
+    const reply = this.page.waitForResponse('**/api/orders');
+    await this.submit.click();
+    const order = await (await reply).json();
+    await expect(this.page.locator('#success-view')).toBeVisible();
+    return order;
+  }
+
   async expectTotal(scope, amount) {
     await expect(scope.locator('.grand-total strong')).toHaveText(`${amount} đ`);
   }

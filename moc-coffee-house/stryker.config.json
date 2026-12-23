@@ -3,10 +3,10 @@
   "testRunner": "command",
   "commandRunner": { "command": "node --test tests/unit/*.test.mjs" },
   "mutate": [
-    "src/domain/shop-logic.mjs",
-    "src/domain/product-search.mjs",
-    "src/domain/rules.mjs",
-    "src/orders/order-service.mjs"
+    "src/domain/*.mjs",
+    "!src/domain/catalog.mjs",
+    "src/domain/bug-hunt/engine.mjs",
+    "src/orders/*.mjs"
   ],
   "reporters": ["clear-text", "json", "html"],
   "jsonReporter": { "fileName": "reports/mutation.json" },

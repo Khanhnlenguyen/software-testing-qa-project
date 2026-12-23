@@ -1,25 +1,24 @@
 import { HttpError } from './errors.mjs';
 
-export async function readJsonObject(req, { limit = 20_000 } = {}) {
-  const type = String(req.headers['content-type'] ?? '')
-    .split(';')[0]
-    .trim()
-    .toLowerCase();
+/** Đọc thân yêu cầu dạng JSON, dừng ngay khi vượt giới hạn thay vì đọc hết rồi mới từ chối. */
+export async function readJsonObject(request, { limit = 20_000 } = {}) {
+  const type = (request.headers.get('content-type') ?? '').split(';')[0].trim().toLowerCase();
   if (type !== 'application/json')
     throw new HttpError(415, 'Yêu cầu phải dùng Content-Type application/json.');
 
-  const chunks = [];
+  const decoder = new TextDecoder();
   let size = 0;
-  for await (const chunk of req) {
+  let text = '';
+  for await (const chunk of request.body ?? []) {
     size += chunk.length;
     if (size > limit)
       throw new HttpError(413, 'Dữ liệu gửi lên vượt giới hạn.', { Connection: 'close' });
-    chunks.push(chunk);
+    text += decoder.decode(chunk, { stream: true });
   }
 
   let body;
   try {
-    body = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+    body = JSON.parse(text + decoder.decode());
   } catch {
     throw new HttpError(400, 'Dữ liệu JSON không hợp lệ.');
   }

@@ -4,6 +4,8 @@ coverage/
 playwright-report/
 test-results/
 .stryker-tmp/
+.netlify/
+moc-coffee-house/dist/
 moc-coffee-house/reports/
 *.log
 

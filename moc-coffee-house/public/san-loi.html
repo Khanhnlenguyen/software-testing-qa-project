@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#16281f" />
+    <meta
+      name="description"
+      content="Trò chơi luyện thiết kế ca kiểm thử: đọc đặc tả, đoán kết quả đúng và tìm lỗi bằng ít ca nhất."
+    />
+    <title>Săn lỗi · Trò chơi thiết kế ca kiểm thử</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/css/fonts.css" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <link rel="stylesheet" href="/css/san-loi.css" />
+    <script type="module" src="/js/san-loi.js"></script>
+    <script type="module" src="/js/pwa.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#game">Bỏ qua điều hướng</a>
+    <header class="site-bar">
+      <a class="site-brand" href="/">mộc <small>Phòng kiểm thử</small></a>
+      <nav aria-label="Các khu vực của dự án">
+        <a href="/">Cửa hàng</a>
+        <a href="/san-loi" aria-current="page">Săn lỗi</a>
+        <a href="/chat-luong">Chất lượng</a>
+        <a href="/lab">DevTools Lab</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <h1>Săn lỗi</h1>
+          <p>
+            Mỗi màn là một chương trình có đúng một lỗi giấu bên trong. Đọc đặc tả, chọn đầu vào,
+            nói trước kết quả đúng rồi chạy. Lỗi lộ ra khi chương trình trả lời khác bạn.
+          </p>
+        </div>
+        <dl class="score" id="score"></dl>
+      </section>
+      <div class="game" id="game">
+        <nav class="levels" aria-label="Danh sách màn chơi">
+          <ol id="levels"></ol>
+        </nav>
+        <article class="level" id="level" aria-live="polite"></article>
+      </div>
+      <section class="cabinet" aria-labelledby="cabinet-title">
+        <div class="cabinet-head">
+          <h2 id="cabinet-title">Tủ tiêu bản</h2>
+          <p id="cabinet-note"></p>
+        </div>
+        <ul id="cabinet"></ul>
+        <button type="button" class="quiet" id="reset">Xóa tiến độ và chơi lại từ đầu</button>
+      </section>
+    </main>
+    <footer class="site-foot">
+      Dự án kiểm thử phần mềm của Nguyễn Lê Nguyên Khánh. Tiến độ chỉ lưu trên trình duyệt của bạn.
+    </footer>
+  </body>
+</html>

@@ -14,7 +14,7 @@ describe('POST /api/orders', () => {
     assert.equal(status, 201);
     assert.deepEqual(
       [body.subtotal, body.discount, body.shipping, body.total, body.mode],
-      [90000, 9000, 15000, 96000, 'local-demo'],
+      [90000, 9000, 15000, 96000, 'demo'],
     );
   });
   test('API20 [RQ05] Gửi lại cùng khóa nhận đúng đơn cũ', async () => {
@@ -101,5 +101,60 @@ describe('POST /api/orders', () => {
     const { body } = await app.postOrder(order());
     const text = JSON.stringify(body);
     for (const value of Object.values(customer()).filter(Boolean)) assert.ok(!text.includes(value));
+  });
+});
+
+describe('Theo dõi và hủy đơn qua API', () => {
+  let app;
+  let current = Date.parse('2026-12-23T08:00:00.000Z');
+  before(async () => (app = await startTestServer({ now: () => new Date(current) })));
+  after(() => app.close());
+
+  const read = async (response) => ({ status: response.status, body: await response.json() });
+  const find = async (id) => read(await app.get(`/api/orders/${id}`));
+  const cancel = async (id) => read(await app.get(`/api/orders/${id}/cancel`, { method: 'POST' }));
+
+  test('AP34 [RQ13] Tra đơn bằng mã nhận đúng nội dung vừa đặt', async () => {
+    const { body } = await app.postOrder(order());
+    assert.deepEqual(await find(body.id), { status: 200, body });
+  });
+  test('AP35 [RQ13] Đơn đi trọn hành trình theo thời gian', async () => {
+    const { body } = await app.postOrder(order());
+    const seen = [];
+    for (const seconds of [0, 30, 60, 90]) {
+      current += seconds * 1000;
+      seen.push((await find(body.id)).body.status);
+    }
+    assert.deepEqual(seen, ['received', 'preparing', 'delivering', 'completed']);
+  });
+  test('AP36 [RQ13] Hủy đơn mới, hủy lại vẫn trả 200', async () => {
+    const { body } = await app.postOrder(order());
+    const first = await cancel(body.id);
+    assert.deepEqual([first.status, first.body.status], [200, 'cancelled']);
+    assert.deepEqual(await cancel(body.id), first);
+  });
+  test('AP37 [RQ13] Hủy đơn đang pha trả 409', async () => {
+    const { body } = await app.postOrder(order());
+    current += 30_000;
+    assert.deepEqual(await cancel(body.id), {
+      status: 409,
+      body: { message: 'Đơn đã được pha chế nên không thể hủy.' },
+    });
+  });
+  test('AP38 [RQ13] Mã không tồn tại và mã sai dạng đều trả 404 giống nhau', async () => {
+    const missing = { status: 404, body: { message: 'Không tìm thấy đơn hàng.' } };
+    for (const id of ['MOC-00000-00000', 'MOC-1', '..%2f..%2fpackage.json', '__proto__']) {
+      assert.deepEqual(await find(id), missing, id);
+      assert.deepEqual(await cancel(id), missing, id);
+    }
+  });
+  test('AP39 [RQ03] Máy chủ từ chối CHIEU20 ngoài khung giờ dù trình duyệt vẫn gửi', async () => {
+    current = Date.parse('2026-12-23T17:00:00+07:00');
+    const tea = order({ items: [item({ id: 'tea' })], promo: 'CHIEU20' });
+    const { status, body } = await app.postOrder(tea);
+    assert.deepEqual(
+      [status, body.message],
+      [422, 'CHIEU20 chỉ áp dụng từ 14:00 đến trước 17:00.'],
+    );
   });
 });

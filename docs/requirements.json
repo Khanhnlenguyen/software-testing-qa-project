@@ -1,7 +1,7 @@
 {
   "RQ01": "Danh mục 6 món, tìm kiếm không dấu, lọc, sắp xếp và tài nguyên tải đúng",
   "RQ02": "Giá theo size, tùy chọn hợp lệ, mỗi tùy chọn 1–10 ly, tối đa 50 dòng",
-  "RQ03": "MOC10 giảm 10% tối đa 30.000 đồng; phí giao 15.000 đồng, miễn từ 200.000 đồng",
+  "RQ03": "Ba mã ưu đãi MOC10, CHIEU20, FREESHIP đúng điều kiện; phí giao 15.000 đồng, miễn từ 200.000 đồng",
   "RQ04": "Xác thực thông tin khách và nội dung JSON",
   "RQ05": "Tạo đơn, chống tạo trùng, giao hàng hoặc nhận tại quầy",
   "RQ06": "Lịch sử đơn, đặt lại và khôi phục giỏ từ trình duyệt",
@@ -10,5 +10,10 @@
   "RQ09": "Phản hồi API khớp đặc tả OpenAPI",
   "RQ10": "Bảo mật cơ bản: tiêu đề HTTP, chống chèn mã, không lộ tệp và thông tin cá nhân",
   "RQ11": "Khả năng tiếp cận theo WCAG 2.2 mức AA và dùng được bằng bàn phím",
-  "RQ12": "Bố cục dùng được từ 320 px đến màn hình máy tính"
+  "RQ12": "Bố cục dùng được từ 320 px đến màn hình máy tính",
+  "RQ13": "Theo dõi đơn theo mã, hành trình tự chuyển trạng thái, hủy được trước khi pha chế",
+  "RQ14": "Cài như ứng dụng, xem thực đơn và giỏ hàng khi mất mạng",
+  "RQ15": "Trò chơi Săn lỗi: mọi màn đều giải được, chấm điểm đúng luật, giữ tiến độ",
+  "RQ16": "Trang Chất lượng hiển thị đúng số liệu đo thật và tra cứu được mọi ca kiểm thử",
+  "RQ17": "Bản đám mây hoạt động giống máy chủ cục bộ và không mở tuyến đo tải"
 }

@@ -4,24 +4,22 @@ import { fileURLToPath } from 'node:url';
 import { SECURITY_HEADERS } from './respond.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const inPublic = (name) => path.join(root, 'public', name);
-const inDomain = (name) => path.join(root, 'src/domain', name);
 
-/** Danh sách cho phép: đường dẫn ngoài bảng này không bao giờ chạm tới hệ thống tệp. */
-const routes = new Map([
-  ['/', inPublic('store.html')],
-  ['/index.html', inPublic('store.html')],
-  ['/store.js', inPublic('store.js')],
-  ['/store.css', inPublic('store.css')],
-  ['/lab', inPublic('lab.html')],
-  ['/lab.js', inPublic('lab.js')],
-  ['/lab.css', inPublic('lab.css')],
-  ['/lab-polish.css', inPublic('lab-polish.css')],
-  ['/domain/rules.mjs', inDomain('rules.mjs')],
-  ['/domain/shop-logic.mjs', inDomain('shop-logic.mjs')],
-  ['/domain/product-search.mjs', inDomain('product-search.mjs')],
+/** Trang có đường dẫn gọn. Mọi tệp khác phải khớp một trong các thư mục cho phép bên dưới. */
+const PAGES = new Map([
+  ['/', 'index.html'],
+  ['/index.html', 'index.html'],
+  ['/favicon.ico', 'assets/icon-192.png'],
+  ['/lab', 'lab.html'],
+  ['/san-loi', 'san-loi.html'],
+  ['/chat-luong', 'chat-luong.html'],
 ]);
-const ASSET = /^\/assets\/([a-z0-9-]+\.(?:webp|json|ttf|txt))$/;
+const FOLDERS = [
+  { pattern: /^\/((?:assets|data)\/[a-z0-9-]+\.(?:webp|png|svg|json|woff2|txt))$/, base: 'public' },
+  { pattern: /^\/((?:js|css)\/[a-z0-9-]+\.(?:js|css))$/, base: 'public' },
+  { pattern: /^\/(sw\.js|manifest\.webmanifest)$/, base: 'public' },
+  { pattern: /^\/(domain\/(?:bug-hunt\/)?[a-z-]+\.mjs)$/, base: 'src' },
+];
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -29,19 +27,31 @@ const MIME = {
   '.mjs': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
   '.webp': 'image/webp',
-  '.ttf': 'font/ttf',
+  '.png': 'image/png',
+  '.svg': 'image/svg+xml',
+  '.woff2': 'font/woff2',
 };
 
+/** Danh sách cho phép: đường dẫn ngoài bảng này không bao giờ chạm tới hệ thống tệp. */
 export function resolveStaticFile(pathname) {
-  const asset = ASSET.exec(pathname);
-  const file = asset ? inPublic(path.join('assets', asset[1])) : routes.get(pathname);
-  return file && fs.existsSync(file) ? file : null;
+  const page = PAGES.get(pathname);
+  if (page) return path.join(root, 'public', page);
+  for (const { pattern, base } of FOLDERS) {
+    const match = pattern.exec(pathname);
+    if (!match) continue;
+    const file = path.join(root, base, match[1]);
+    return fs.existsSync(file) ? file : null;
+  }
+  return null;
 }
 
-export function sendFile(req, res, file) {
-  res.writeHead(200, {
+export const NOT_FOUND_PAGE = path.join(root, 'public/404.html');
+
+export function sendFile(req, res, file, status = 200) {
+  res.writeHead(status, {
     ...SECURITY_HEADERS,
     'Content-Type': MIME[path.extname(file)],
     'Content-Length': fs.statSync(file).size,

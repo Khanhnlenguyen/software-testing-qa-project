@@ -9,10 +9,10 @@ test.describe('Luồng đặt món', () => {
     shop = new ShopPage(page);
   });
 
-  test('UI01 [RQ03] Trang ưu đãi nêu đủ điều kiện MOC10', async ({ page }) => {
+  test('UI01 [RQ03] Trang ưu đãi nêu đủ ba mã và điều kiện', async ({ page }) => {
     await shop.open('offers');
     const offers = page.locator('#offers-view');
-    await expect(offers).toContainText('MOC10');
+    for (const code of ['MOC10', 'CHIEU20', 'FREESHIP']) await expect(offers).toContainText(code);
     await expect(offers).toContainText('30.000');
     await expect(offers).toContainText('200.000');
   });
@@ -62,7 +62,7 @@ test.describe('Luồng đặt món', () => {
     await page.reload();
     const card = page.locator('.history-card');
     await expect(card).toHaveCount(1);
-    await expect(card).toContainText('115.000đ');
+    await expect(card).toContainText('115.000 đ');
   });
 
   test('UI06 [RQ06] Đặt lại thêm đúng món và không chép ưu đãi cũ', async ({ page }) => {
@@ -124,6 +124,52 @@ test.describe('Luồng đặt món', () => {
     await shop.applyPromo('SAI');
     await expect(shop.cart.locator('#promo-message')).toContainText('chưa hợp lệ');
     await shop.expectTotal(shop.cart, '50.000');
+  });
+});
+
+test.describe('Ưu đãi theo giỏ hàng', () => {
+  /** Đặt giờ của trình duyệt theo giờ Việt Nam; máy chủ vẫn dùng giờ thật. */
+  const openAt = async (page, clock) => {
+    await page.clock.setFixedTime(new Date(`2026-12-23T${clock}:00+07:00`));
+    const shop = new ShopPage(page);
+    await shop.fillCart(['Matcha Latte', 'Matcha Latte']);
+    await shop.openCart();
+    return shop;
+  };
+
+  test('E213 [RQ03] Buổi chiều, giỏ trà được gợi ý CHIEU20 và áp dụng bằng một lần nhấn', async ({
+    page,
+  }) => {
+    const shop = await openAt(page, '15:00');
+    await expect(shop.cart).toContainText('CHIEU20 giúp đơn này tiết kiệm 22.000 đ');
+    await shop.cart.getByRole('button', { name: 'Dùng mã này' }).click();
+    await expect(shop.cart).toContainText('−22.000 đ');
+    await shop.expectTotal(shop.cart, '103.000');
+    await expect(shop.cart.getByRole('button', { name: 'Dùng mã này' })).toHaveCount(0);
+  });
+
+  test('E214 [RQ03] Mã hết giờ được giải thích và đơn vẫn đặt được theo giá thường', async ({
+    page,
+  }) => {
+    const shop = await openAt(page, '17:00');
+    await shop.applyPromo('CHIEU20');
+    await expect(shop.cart.locator('#promo-message')).toContainText('trước 17:00');
+    await shop.expectTotal(shop.cart, '125.000');
+    await page.locator('#go-checkout').click();
+    await shop.fillCustomer();
+    await shop.submit.click();
+    await expect(page.locator('#success-order')).toContainText('125.000 đ');
+  });
+
+  test('E215 [RQ03] FREESHIP chọn từ trang Ưu đãi bỏ phí giao hàng', async ({ page }) => {
+    const shop = new ShopPage(page);
+    await shop.fillCart(['Matcha Latte', 'Trà Đào Cam Sả']);
+    await page.goto('/#offers');
+    await page
+      .locator('.voucher-card', { hasText: 'FREESHIP' })
+      .getByRole('button', { name: /Dùng mã/ })
+      .click();
+    await shop.expectTotal(shop.cart, '104.000');
   });
 });
 

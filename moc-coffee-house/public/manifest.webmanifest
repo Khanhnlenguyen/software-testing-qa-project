@@ -1,0 +1,27 @@
+{
+  "name": "Mộc Coffee House",
+  "short_name": "Mộc",
+  "description": "Website đặt đồ uống mô phỏng cho dự án kiểm thử phần mềm.",
+  "lang": "vi",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#faf7f1",
+  "theme_color": "#342b23",
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "Thực đơn", "url": "/#menu" },
+    { "name": "Theo dõi đơn", "url": "/#track" },
+    { "name": "Trò chơi Săn lỗi", "url": "/san-loi" }
+  ]
+}

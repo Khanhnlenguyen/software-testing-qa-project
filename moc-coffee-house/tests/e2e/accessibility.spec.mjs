@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { GamePage } from './support/game-page.mjs';
 import { ShopPage } from './support/shop-page.mjs';
 
 const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
@@ -17,6 +18,7 @@ test.describe('Khả năng tiếp cận WCAG 2.2 AA', () => {
     ['AX04', 'orders'],
     ['AX05', 'story'],
     ['AX06', 'contact'],
+    ['AX11', 'track'],
   ])
     test(`${id} [RQ11] Trang #${view} không có vi phạm`, async ({ page }) => {
       await new ShopPage(page).open(view);
@@ -79,5 +81,37 @@ test.describe('Khả năng tiếp cận WCAG 2.2 AA', () => {
     await page.keyboard.press('Escape');
     await expect(shop.cart).toBeHidden();
     await expect(page.locator('#open-cart')).toBeFocused();
+  });
+
+  test('AX12 [RQ11] Trò chơi Săn lỗi không có vi phạm ở cả hai chế độ', async ({ page }) => {
+    const game = new GamePage(page);
+    await game.open('so-luong', { variant: 0 });
+    await game.play({ 'Số ly': '0' }, 'Nhận');
+    expect(await violations(page)).toEqual([]);
+    await game.play({ 'Số ly': '11' }, 'Từ chối');
+    await page.locator('.victory summary').click();
+    await page.waitForTimeout(500);
+    expect(await violations(page)).toEqual([]);
+    await game.designMode();
+    await game.addCase({ 'Số ly': '11' });
+    await game.grade();
+    expect(await violations(page)).toEqual([]);
+  });
+
+  test('AX13 [RQ11] Trang Chất lượng không có vi phạm', async ({ page }) => {
+    await page.goto('/chat-luong');
+    await expect(page.locator('#explorer-rows tr').first()).toBeVisible();
+    for (const details of await page.locator('details').all())
+      await details.evaluate((node) => (node.open = true));
+    expect(await violations(page)).toEqual([]);
+  });
+
+  test('AX14 [RQ11] Trang theo dõi có đơn không có vi phạm', async ({ page }) => {
+    const shop = new ShopPage(page);
+    await shop.placeOrder(['Cà Phê Sữa Đá']);
+    await page.getByRole('link', { name: 'Theo dõi đơn hàng' }).click();
+    await expect(page.locator('.timeline')).toBeVisible();
+    await expect(shop.toast).toBeHidden({ timeout: 6000 });
+    expect(await violations(page)).toEqual([]);
   });
 });

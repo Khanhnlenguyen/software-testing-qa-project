@@ -1,0 +1,298 @@
+/* Theo dõi đơn, thẻ ưu đãi, trạng thái mạng và các bổ sung của phiên bản 3. */
+.offline-banner {
+  margin: 0;
+  padding: 11px 20px;
+  background: #7a3518;
+  color: #fff6ea;
+  font-size: 14px;
+  text-align: center;
+}
+
+.promo-suggestion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0 0 16px;
+  padding: 11px 14px;
+  background: #e8ecdf;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #3f5133;
+}
+.promo-suggestion button {
+  flex: none;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  font-weight: 600;
+}
+
+.promotion-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.promotion-cards .voucher-card {
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+}
+.promotion-cards h2 {
+  font-size: 30px;
+  margin: 20px 0 0;
+}
+.promotion-cards .voucher-code {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: auto;
+}
+.promotion-cards .voucher-code strong {
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+.voucher-status {
+  align-self: flex-start;
+  padding: 5px 12px;
+  border-radius: 30px;
+  background: #ddcdb3;
+  color: #5d4527;
+  font-size: 13px;
+}
+.voucher-status.open {
+  background: #d9e4cf;
+  color: #3b5230;
+}
+
+.track-section {
+  max-width: 860px;
+}
+.track-form label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+.track-form > div {
+  display: flex;
+  gap: 12px;
+}
+.track-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 16px;
+  border: 1px solid #a98f70;
+  border-radius: 5px;
+  background: var(--paper);
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+.track-form small {
+  display: block;
+  min-height: 24px;
+  margin-top: 8px;
+  color: #9a3412;
+  font-size: 14px;
+}
+.track-card {
+  margin-top: 18px;
+  padding: 36px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.track-card header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+.track-card h2 {
+  margin-top: 8px;
+  font-size: 34px;
+}
+.track-hint {
+  margin: 12px 0 34px;
+  color: var(--muted);
+}
+
+.timeline {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.timeline li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  text-align: center;
+  color: var(--muted);
+}
+.timeline li + li::before {
+  content: '';
+  position: absolute;
+  top: 25px;
+  right: calc(50% + 34px);
+  width: calc(100% - 68px);
+  height: 2px;
+  background: #d9cbb7;
+}
+.timeline li.done + li.done::before {
+  background: #5d7a4a;
+}
+.stage-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: #eee5d7;
+  color: #7a6a57;
+}
+.timeline .done .stage-icon {
+  background: #5d7a4a;
+  color: #fff;
+}
+.timeline .current .stage-icon {
+  box-shadow: 0 0 0 5px #5d7a4a2e;
+}
+.timeline .current strong {
+  color: var(--ink);
+}
+.timeline.cancelled li:last-child .stage-icon {
+  background: #9a3412;
+}
+.timeline.cancelled li.done + li.done::before {
+  background: #9a3412;
+}
+.timeline strong {
+  font-size: 15px;
+  font-weight: 500;
+}
+.timeline small {
+  font-size: 13px;
+}
+
+.track-summary {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.track-summary ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.track-summary li {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 7px 0;
+}
+.track-summary small {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: right;
+}
+.track-summary > p {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 16px;
+}
+.track-summary strong {
+  font-size: 23px;
+  color: #794c2b;
+}
+
+.order-badge.cancelled {
+  background: #f3dcd2;
+  color: #8a2f10;
+}
+.order-badge.received,
+.order-badge.preparing,
+.order-badge.delivering,
+.order-badge.ready {
+  background: #f3e3c4;
+  color: #6b4a16;
+}
+.history-actions,
+.success-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.success-actions {
+  justify-content: center;
+  margin-top: 30px;
+}
+.success-actions .button {
+  margin: 0;
+}
+.project-links {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+.footer-demo {
+  font-size: 13px;
+  color: #6b5741;
+}
+
+@media (max-width: 1100px) {
+  .promotion-cards {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .promotion-cards .voucher-card,
+  .track-card {
+    padding: 24px;
+  }
+  .track-form > div {
+    flex-direction: column;
+  }
+  .track-card header {
+    flex-direction: column;
+  }
+  .timeline {
+    grid-auto-flow: row;
+    gap: 22px;
+  }
+  .timeline li {
+    grid-template-columns: 52px 1fr;
+    justify-items: start;
+    column-gap: 16px;
+    text-align: left;
+  }
+  .timeline li + li::before {
+    top: -22px;
+    left: 25px;
+    right: auto;
+    width: 2px;
+    height: 22px;
+  }
+  .stage-icon {
+    grid-row: 1 / 3;
+    margin: 0;
+  }
+  .timeline strong {
+    align-self: end;
+  }
+  .track-summary li {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .track-summary small {
+    text-align: left;
+  }
+}

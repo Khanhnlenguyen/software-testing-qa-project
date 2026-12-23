@@ -31,13 +31,15 @@ function add(title, level, file, passed) {
   cases.push({ id, requirement, level, description, file, passed });
 }
 
-const unescape = (text) =>
+const decode = (text) =>
   text
     .replaceAll('&quot;', '"')
     .replaceAll('&apos;', "'")
     .replaceAll('&lt;', '<')
     .replaceAll('&gt;', '>')
     .replaceAll('&amp;', '&');
+/** Bộ xuất JUnit của Node.js mã hóa tiêu đề hai lần. */
+const unescape = (text) => decode(decode(text));
 
 for (const [dir, level] of [
   ['unit', 'Unit'],
@@ -52,6 +54,8 @@ for (const [dir, level] of [
 const e2e = run('npx', ['playwright', 'test', '--reporter=json'], {
   shell: process.platform === 'win32',
 });
+fs.mkdirSync(new URL('../reports/', import.meta.url), { recursive: true });
+fs.writeFileSync(new URL('../reports/e2e.json', import.meta.url), e2e.stdout);
 const visit = (suite, file) => {
   for (const child of suite.suites ?? []) visit(child, file);
   for (const spec of suite.specs ?? []) {

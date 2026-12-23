@@ -1,13 +1,6 @@
+import { BusinessRuleError } from './errors.mjs';
+import { bestPromotion, evaluatePromotion, normalizePromo } from './promotions.mjs';
 import { RULES } from './rules.mjs';
-
-/** Lỗi do dữ liệu người dùng vi phạm quy tắc nghiệp vụ. Máy chủ ánh xạ lỗi này sang HTTP 422. */
-export class BusinessRuleError extends Error {
-  constructor(message, errors) {
-    super(message);
-    this.name = 'BusinessRuleError';
-    if (errors) this.errors = errors;
-  }
-}
 
 const reject = (message) => {
   throw new BusinessRuleError(message);
@@ -55,13 +48,6 @@ function assertQtyPerOption(lines) {
   }
 }
 
-export function normalizePromo(promo = '') {
-  if (typeof promo !== 'string') reject('Mã ưu đãi không hợp lệ.');
-  const code = promo.trim().toUpperCase();
-  if (code && code !== RULES.promoCode) reject('Mã ưu đãi không hợp lệ.');
-  return code;
-}
-
 export function normalizeFulfilment(value = {}) {
   const method = value?.method || 'delivery';
   if (!['delivery', 'pickup'].includes(method)) reject('Hình thức nhận món không hợp lệ.');
@@ -70,12 +56,8 @@ export function normalizeFulfilment(value = {}) {
   return { method, storeId: value.storeId };
 }
 
-export function calculateCartTotals(
-  items,
-  products,
-  promo = '',
-  fulfilment = { method: 'delivery' },
-) {
+/** Tính giá từng dòng, chưa xét ưu đãi và phí giao hàng. */
+export function priceCart(items, products) {
   if (!Array.isArray(items) || items.length > RULES.maxLines) reject('Giỏ hàng không hợp lệ.');
   const lines = items.map((item) => {
     const normalized = normalizeCartItem(item, products);
@@ -84,27 +66,75 @@ export function calculateCartTotals(
     return {
       ...normalized,
       name: product.name,
+      category: product.category,
       unitPrice,
       lineTotal: unitPrice * normalized.qty,
     };
   });
   assertQtyPerOption(lines);
-
-  const subtotal = lines.reduce((sum, line) => sum + line.lineTotal, 0);
-  const code = normalizePromo(promo);
-  const discount = code ? Math.min(Math.round(subtotal * RULES.promoRate), RULES.promoCap) : 0;
-  const { method } = normalizeFulfilment(fulfilment);
-  const freeShipping = method === 'pickup' || subtotal === 0 || subtotal >= RULES.freeShippingFrom;
-  const shipping = freeShipping ? 0 : RULES.shippingFee;
-
   return {
     lines,
     units: lines.reduce((sum, line) => sum + line.qty, 0),
+    subtotal: lines.reduce((sum, line) => sum + line.lineTotal, 0),
+  };
+}
+
+const baseShipping = (subtotal, method) =>
+  method === 'pickup' || subtotal === 0 || subtotal >= RULES.freeShippingFrom
+    ? 0
+    : RULES.shippingFee;
+
+function price(items, products, promo, fulfilment, now) {
+  const { lines, units, subtotal } = priceCart(items, products);
+  const code = normalizePromo(promo);
+  const { method } = normalizeFulfilment(fulfilment);
+  const fee = baseShipping(subtotal, method);
+  const { reason, discount, freeShipping } = evaluatePromotion(code, {
+    lines,
     subtotal,
-    discount,
-    shipping,
-    total: subtotal - discount + shipping,
-    promo: code,
+    method,
+    now,
+  });
+  const shipping = freeShipping ? 0 : fee;
+  return {
+    reason,
+    saving: discount + fee - shipping,
+    best: bestPromotion({ lines, subtotal, method, now, shippingFee: fee }),
+    totals: {
+      lines,
+      units,
+      subtotal,
+      discount,
+      shipping,
+      total: subtotal - discount + shipping,
+      promo: reason ? '' : code,
+    },
+  };
+}
+
+/** Tính tiền để tạo đơn. Mã không đủ điều kiện làm đơn bị từ chối. */
+export function calculateCartTotals(
+  items,
+  products,
+  promo = '',
+  fulfilment = { method: 'delivery' },
+  now = new Date(),
+) {
+  const { reason, totals } = price(items, products, promo, fulfilment, now);
+  if (reason) reject(reason);
+  return totals;
+}
+
+/**
+ * Báo giá cho giao diện. Mã không đủ điều kiện được nêu lý do trong `promoIssue` thay vì
+ * làm hỏng cả giỏ; `suggestion` là mã có lợi hơn mã đang dùng, nếu có.
+ */
+export function quoteCart(items, products, promo, fulfilment, now = new Date()) {
+  const { reason, saving, best, totals } = price(items, products, promo, fulfilment, now);
+  return {
+    ...totals,
+    promoIssue: reason,
+    suggestion: best && best.saving > saving ? best : null,
   };
 }
 

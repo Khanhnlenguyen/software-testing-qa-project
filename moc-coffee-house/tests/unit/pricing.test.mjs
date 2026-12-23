@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { products } from '../../src/domain/catalog.mjs';
-import { calculateCartTotals, normalizePromo } from '../../src/domain/shop-logic.mjs';
+import { normalizePromo } from '../../src/domain/promotions.mjs';
+import { calculateCartTotals } from '../../src/domain/shop-logic.mjs';
 import { item, pickup } from '../support/fixtures.mjs';
 
 const totals = (items, promo, fulfilment) =>
@@ -88,6 +89,7 @@ describe('Tính giá, ưu đãi và phí giao hàng', () => {
       note: 'ít ngọt',
       qty: 3,
       name: 'Cà Phê Sữa Đá',
+      category: 'coffee',
       unitPrice: 55000,
       lineTotal: 165000,
     });

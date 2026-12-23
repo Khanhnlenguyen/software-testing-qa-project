@@ -1,8 +1,8 @@
 {
   "name": "moc-coffee-house",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
-  "description": "Website đặt đồ uống mô phỏng dùng làm đối tượng kiểm thử nhiều tầng.",
+  "description": "Website đặt đồ uống mô phỏng, trò chơi Săn lỗi và bảng điều khiển chất lượng, dùng làm đối tượng kiểm thử nhiều tầng.",
   "author": "Nguyễn Lê Nguyên Khánh",
   "type": "module",
   "engines": {
@@ -21,7 +21,11 @@
     "test:e2e": "playwright test",
     "test:mutation": "stryker run",
     "load": "node tests/load/run-load-series.mjs",
-    "docs:catalog": "node scripts/generate-test-catalog.mjs"
+    "docs:catalog": "node scripts/generate-test-catalog.mjs",
+    "quality": "node scripts/generate-quality-data.mjs",
+    "quality:check": "node scripts/generate-quality-data.mjs --check",
+    "build": "node scripts/build-site.mjs",
+    "smoke": "node scripts/smoke-test.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
@@ -36,5 +40,8 @@
     "globals": "^17.15.1",
     "prettier": "^3.10.3",
     "yaml": "^2.9.1"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15"
   }
 }

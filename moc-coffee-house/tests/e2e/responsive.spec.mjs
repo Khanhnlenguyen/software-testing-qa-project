@@ -5,7 +5,16 @@ test.describe('Bố cục đáp ứng', () => {
   test('RS01 [RQ12] Không trang nào tràn ngang', async ({ page }) => {
     const shop = new ShopPage(page);
     await shop.fillCart(['Cà Phê Sữa Đá']);
-    for (const view of ['home', 'menu', 'offers', 'orders', 'story', 'contact', 'checkout']) {
+    for (const view of [
+      'home',
+      'menu',
+      'offers',
+      'orders',
+      'story',
+      'contact',
+      'checkout',
+      'track',
+    ]) {
       await page.goto(`/#${view}`);
       await expect(page.locator(`#${view}-view`)).toBeVisible();
       const overflow = await page.evaluate(
@@ -26,11 +35,18 @@ test.describe('Bố cục đáp ứng', () => {
     await expect(page.locator('#offers-view')).toBeVisible();
   });
 
-  test('RS03 [RQ12] Trang Lab không tràn ngang', async ({ page }) => {
-    await page.goto('/lab');
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-    );
-    expect(overflow).toBeLessThanOrEqual(0);
-  });
+  for (const [id, path, ready] of [
+    ['RS03', '/lab', '#load-results'],
+    ['RS04', '/san-loi', '#cabinet li'],
+    ['RS05', '/chat-luong', '#explorer-rows tr'],
+    ['RS06', '/duong-dan-la', 'h1'],
+  ])
+    test(`${id} [RQ12] Trang ${path} không tràn ngang`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page.locator(ready).first()).toBeVisible();
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow).toBeLessThanOrEqual(0);
+    });
 });

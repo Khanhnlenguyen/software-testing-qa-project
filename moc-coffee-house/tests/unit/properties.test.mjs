@@ -2,7 +2,13 @@ import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import * as fc from 'fast-check';
 import { products } from '../../src/domain/catalog.mjs';
-import { calculateCartTotals, itemKey, restoreCart } from '../../src/domain/shop-logic.mjs';
+import {
+  calculateCartTotals,
+  itemKey,
+  quoteCart,
+  restoreCart,
+} from '../../src/domain/shop-logic.mjs';
+import { PROMOTIONS } from '../../src/domain/promotions.mjs';
 import { pickup } from '../support/fixtures.mjs';
 
 const line = fc.record({
@@ -17,6 +23,13 @@ const cart = fc.uniqueArray(line, {
   minLength: 1,
   maxLength: 12,
   selector: (entry) => itemKey({ ...entry, note: entry.note.trim() }),
+});
+const code = fc.constantFrom(...PROMOTIONS.map((promotion) => promotion.code));
+const fulfilment = fc.constantFrom({ method: 'delivery' }, pickup);
+const moment = fc.date({
+  min: new Date('2026-01-01T00:00:00Z'),
+  max: new Date('2027-01-01T00:00:00Z'),
+  noInvalidDate: true,
 });
 const totals = (items, ...rest) => calculateCartTotals(items, products, ...rest);
 
@@ -61,6 +74,31 @@ describe('Tính chất luôn đúng với mọi giỏ hàng hợp lệ', () => {
       fc.property(cart, fc.array(fc.anything(), { maxLength: 5 }), (items, junk) => {
         const restored = restoreCart([...junk, ...items], products);
         assert.equal(totals(restored).total, totals(items).total);
+      }),
+    );
+  });
+  test('PB06 [RQ03] Báo giá không bao giờ lỗi và không bao giờ đắt hơn khi thêm mã', () => {
+    check(
+      fc.property(cart, code, fulfilment, moment, (items, promo, method, now) => {
+        const plain = quoteCart(items, products, '', method, now);
+        const quoted = quoteCart(items, products, promo, method, now);
+        assert.ok(quoted.total <= plain.total);
+        if (quoted.promoIssue) assert.equal(quoted.total, plain.total);
+      }),
+    );
+  });
+  test('PB07 [RQ03] Dùng mã được gợi ý tiết kiệm đúng số tiền đã hứa và là mức tốt nhất', () => {
+    check(
+      fc.property(cart, fulfilment, moment, (items, method, now) => {
+        const plain = quoteCart(items, products, '', method, now);
+        const all = PROMOTIONS.map(
+          (promotion) => quoteCart(items, products, promotion.code, method, now).total,
+        );
+        const best = Math.min(plain.total, ...all);
+        const saving = plain.suggestion?.saving ?? 0;
+        assert.equal(plain.total - saving, best);
+        if (plain.suggestion)
+          assert.equal(quoteCart(items, products, plain.suggestion.code, method, now).total, best);
       }),
     );
   });

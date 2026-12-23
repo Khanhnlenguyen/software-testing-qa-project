@@ -10,14 +10,17 @@ export const SECURITY_HEADERS = Object.freeze({
   ].join('; '),
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'no-referrer',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
 });
 
-export function sendJson(res, status, data, headers = {}) {
-  res.writeHead(status, {
-    ...SECURITY_HEADERS,
-    'Content-Type': 'application/json; charset=utf-8',
-    'Cache-Control': 'no-store',
-    ...headers,
+export function json(status, data, headers = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      ...SECURITY_HEADERS,
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      ...headers,
+    },
   });
-  res.end(JSON.stringify(data));
 }

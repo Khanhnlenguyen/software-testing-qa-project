@@ -2,7 +2,11 @@ import { defineConfig, devices } from '@playwright/test';
 
 const PORT = 4182;
 // Cho phép dùng Chromium cài sẵn thay cho bản Playwright tải về.
-const executablePath = process.env.CHROMIUM_PATH || undefined;
+const chromium = { launchOptions: { executablePath: process.env.CHROMIUM_PATH || undefined } };
+
+/** Nhân trình duyệt khác chỉ chạy các luồng chính; bố cục và tiếp cận đã phủ trên Chromium. */
+const CORE_FLOWS = ['ordering.spec.mjs', 'tracking.spec.mjs', 'game.spec.mjs'];
+const CHROMIUM_ONLY = ['offline.spec.mjs', 'performance.spec.mjs'];
 
 export default defineConfig({
   testDir: 'tests/e2e',
@@ -14,19 +18,37 @@ export default defineConfig({
   reporter: [['list'], ['html', { open: 'never' }], ['json', { outputFile: 'reports/e2e.json' }]],
   use: {
     baseURL: `http://127.0.0.1:${PORT}`,
-    launchOptions: { executablePath },
     locale: 'vi-VN',
     timezoneId: 'Asia/Ho_Chi_Minh',
+    // Service worker làm page.route không chặn được yêu cầu, nên chỉ bật ở nhóm "offline".
+    serviceWorkers: 'block',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
   projects: [
-    { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
-    { name: 'pixel-7', use: { ...devices['Pixel 7'] } },
+    {
+      name: 'desktop',
+      testIgnore: CHROMIUM_ONLY,
+      use: { ...devices['Desktop Chrome'], ...chromium },
+    },
+    { name: 'pixel-7', testIgnore: CHROMIUM_ONLY, use: { ...devices['Pixel 7'], ...chromium } },
     {
       name: 'mobile-320',
-      use: { ...devices['Desktop Chrome'], viewport: { width: 320, height: 640 }, hasTouch: true },
+      testIgnore: CHROMIUM_ONLY,
+      use: {
+        ...devices['Desktop Chrome'],
+        ...chromium,
+        viewport: { width: 320, height: 640 },
+        hasTouch: true,
+      },
     },
+    {
+      name: 'offline',
+      testMatch: CHROMIUM_ONLY,
+      use: { ...devices['Desktop Chrome'], ...chromium, serviceWorkers: 'allow' },
+    },
+    { name: 'firefox', testMatch: CORE_FLOWS, use: { ...devices['Desktop Firefox'] } },
+    { name: 'webkit', testMatch: CORE_FLOWS, use: { ...devices['Desktop Safari'] } },
   ],
   webServer: {
     command: 'node src/server.mjs',

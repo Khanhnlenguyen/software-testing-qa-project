@@ -1,0 +1,102 @@
+{
+  "releases": [
+    { "version": "1.0", "date": "2026-10-30", "webCases": 70 },
+    { "version": "2.0", "date": "2026-12-23", "webCases": 168 }
+  ],
+  "defects": [
+    {
+      "id": "BUG-01",
+      "severity": "Trung bình",
+      "title": "Thẻ kết quả trên Lab hiện undefined / undefined",
+      "technique": "Kiểm thử thăm dò",
+      "found": "1.0",
+      "fixed": "1.0",
+      "guards": ["BN29"]
+    },
+    {
+      "id": "BUG-02",
+      "severity": "Nghiêm trọng",
+      "title": "Yêu cầu GET // làm máy chủ dừng hẳn",
+      "technique": "Đầu vào bất thường",
+      "found": "1.0",
+      "fixed": "2.0",
+      "guards": ["AP11"]
+    },
+    {
+      "id": "BUG-03",
+      "severity": "Cao",
+      "title": "Tách dòng để mua quá 10 ly cùng tùy chọn",
+      "technique": "Giá trị biên",
+      "found": "1.0",
+      "fixed": "2.0",
+      "guards": ["UN06", "AP03"]
+    },
+    {
+      "id": "BUG-04",
+      "severity": "Trung bình",
+      "title": "Họ tên là đối tượng JSON vẫn tạo được đơn",
+      "technique": "Đầu vào bất thường",
+      "found": "1.0",
+      "fixed": "2.0",
+      "guards": ["UN21", "AP02"]
+    },
+    {
+      "id": "BUG-05",
+      "severity": "Trung bình",
+      "title": "Dòng món thứ 51 làm giỏ ngừng cập nhật",
+      "technique": "Giá trị biên",
+      "found": "1.0",
+      "fixed": "2.0",
+      "guards": ["UN10"]
+    },
+    {
+      "id": "BUG-06",
+      "severity": "Trung bình",
+      "title": "Chữ thiếu tương phản, nhãn và vai trò sai",
+      "technique": "Quét khả năng tiếp cận",
+      "found": "1.0",
+      "fixed": "2.0",
+      "guards": ["AX01", "AX02", "AX07", "AX08", "AX10"]
+    },
+    {
+      "id": "BUG-07",
+      "severity": "Thấp",
+      "title": "Thiếu tiêu đề bảo mật, nhận sai phương thức và Content-Type",
+      "technique": "Kiểm thử hợp đồng",
+      "found": "1.0",
+      "fixed": "2.0",
+      "guards": ["AP13", "AP14", "AP17"]
+    },
+    {
+      "id": "BUG-08",
+      "severity": "Thấp",
+      "title": "Tuyến đo tải đọc nội dung không giới hạn",
+      "technique": "Đầu vào bất thường",
+      "found": "1.0",
+      "fixed": "2.0",
+      "guards": ["AP22"]
+    },
+    {
+      "id": "BUG-09",
+      "severity": "Trung bình",
+      "title": "Ca C# SY03 luôn đạt vì tệp CSV bị lệch cột",
+      "technique": "Chạy chéo hai bản cài đặt",
+      "found": "2.0",
+      "fixed": "3.0",
+      "guards": ["SY03"]
+    }
+  ],
+  "library": {
+    "LIB-01": "Năm chia hết cho 100 luôn bị coi là năm nhuận",
+    "LIB-02": "Năm trước 1582 không ném ngoại lệ",
+    "LIB-03": "Chuỗi null, rỗng hoặc có dấu trừ không ném FormatException",
+    "LIB-04": "Cạnh bằng 0 hoặc âm vẫn là tam giác",
+    "LIB-05": "Nghiệm kép bị tính gấp đôi",
+    "LIB-06": "Biệt thức tràn kiểu int nên báo vô nghiệm",
+    "LIB-07": "Chỉ số điện không hợp lệ vẫn tính ra tiền",
+    "LIB-08": "Tổng 1 đến k trả về k lớn hơn 1 đơn vị",
+    "LIB-09": "Xóa chuỗi lệch một vị trí và ném ngoại lệ ở biên",
+    "LIB-10": "Thay thế thất bại khi chuỗi cần tìm ở đầu hoặc không có",
+    "LIB-11": "Phần tử lớn nhất luôn là 2147483647"
+  }
+}

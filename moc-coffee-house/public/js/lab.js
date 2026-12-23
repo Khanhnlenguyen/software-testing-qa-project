@@ -1,5 +1,7 @@
-'use strict';
-const money = (value) => new Intl.NumberFormat('vi-VN').format(value);
+import { money } from './dom.js';
+
+/** Bản công khai không mở các tuyến đo tải, nên chỉ xem lại số liệu đã đo trên máy cục bộ. */
+let resultsUrl = '/api/results';
 
 for (const [id, delta] of [
   ['decrease', -1],
@@ -9,14 +11,14 @@ for (const [id, delta] of [
     quantity.value = Math.min(10, Math.max(1, Number(quantity.value || 1) + delta));
     quantity.dispatchEvent(new Event('change'));
   });
-for (const link of document.querySelectorAll('.sidebar nav a'))
+for (const link of document.querySelectorAll('.sidebar nav a[href^="#"]'))
   link.addEventListener('click', () => {
     document
-      .querySelectorAll('.sidebar nav a')
+      .querySelectorAll('.sidebar nav a[href^="#"]')
       .forEach((x) => x.classList.toggle('active', x === link));
   });
 document
-  .querySelectorAll('.sidebar nav a')
+  .querySelectorAll('.sidebar nav a[href^="#"]')
   .forEach((link) => link.classList.toggle('active', link.hash === (location.hash || '#overview')));
 
 const statusNode = document.querySelector('#network-status');
@@ -107,7 +109,7 @@ document.querySelector('#render').addEventListener('click', () => {
   statusNode.textContent = 'Đã chạy tác vụ CPU chủ động 180 ms để quan sát trên Performance.';
 });
 async function showResults() {
-  const response = await fetch('/api/results');
+  const response = await fetch(resultsUrl);
   const raw = await response.json();
   const rows = raw.filter(
     (x) =>
@@ -221,5 +223,22 @@ try {
 } catch {
   // Bản nháp hỏng không được chặn trang; người dùng chỉ cần nhập lại.
 }
-showResults();
-console.info('[DevTools Lab] Ứng dụng sẵn sàng');
+function usePublicMode() {
+  resultsUrl = '/data/load-results.json';
+  for (const button of document.querySelectorAll('.load, #work')) button.disabled = true;
+  document.querySelector('#load-status').textContent =
+    'Đo tải chỉ chạy trên máy cục bộ. Bảng bên cạnh là số liệu đã đo và lưu trong dự án.';
+}
+
+async function initialize() {
+  const health = await fetch('/api/health').then(
+    (response) => response.json(),
+    () => ({ runtime: 'offline' }),
+  );
+  document.querySelector('#environment').textContent =
+    { node: 'MÁY CỤC BỘ', netlify: 'WEB CÔNG KHAI' }[health.runtime] ?? 'NGOẠI TUYẾN';
+  if (health.runtime !== 'node') usePublicMode();
+  await showResults();
+  console.info('[DevTools Lab] Ứng dụng sẵn sàng', health);
+}
+initialize();
