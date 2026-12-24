@@ -20,6 +20,7 @@
 - Ảnh món nở ra thành trang chi tiết, món vừa thêm bay vào giỏ; người bật giảm chuyển động không thấy các hiệu ứng này
 - Đo tải được chạy lại trên phiên bản 4.0
 - README có thêm 13 biểu đồ sinh từ số liệu và từ chính mã nguồn, mỗi hình một bản sáng và một bản tối; CI báo lỗi khi hình cũ hơn số liệu
+- Báo cáo Chrome DevTools có thêm phụ lục C, slide có thêm hai trang về phiên bản 4.0
 
 ### Sửa
 

@@ -421,7 +421,7 @@ dotnet test unit-tests/MethodLibrary.Tests
 | Testing Mobile Web Applications | [PDF](reports/Bao-cao-Testing-Mobile-Web-Applications.pdf) · [Word](reports/Bao-cao-Testing-Mobile-Web-Applications.docx) |
 | Slide Chrome DevTools | [PDF](reports/Slide-Chrome-DevTools.pdf) · [PowerPoint](reports/Slide-Chrome-DevTools.pptx) |
 
-Đây là phiên bản cá nhân, biên tập tháng 12/2026. Bản nộp cho học phần vào tháng 11/2026 đứng tên Nhóm 9. Phụ lục A và B của báo cáo Chrome DevTools trình bày hai đợt nâng cấp lên phiên bản 2.0 và 3.0; những thay đổi của phiên bản 4.0 nằm trong [nhật ký thay đổi](CHANGELOG.md).
+Đây là phiên bản cá nhân, biên tập tháng 12/2026. Bản nộp cho học phần vào tháng 11/2026 đứng tên Nhóm 9. Phụ lục A, B và C của báo cáo Chrome DevTools trình bày ba đợt nâng cấp lên phiên bản 2.0, 3.0 và 4.0; danh sách đầy đủ nằm trong [nhật ký thay đổi](CHANGELOG.md).
 
 ## Giới hạn
 
