@@ -1,0 +1,129 @@
+{
+  "measuredAt": "2026-12-24T16:18:41.323Z",
+  "version": "12.8.2",
+  "runs": 3,
+  "target": "moc-coffee-house-qa.netlify.app",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.80GHz",
+  "pages": [
+    {
+      "page": "/",
+      "title": "Cửa hàng",
+      "device": "mobile",
+      "performance": 99,
+      "accessibility": 100,
+      "bestPractices": 93,
+      "seo": 100,
+      "lcpMs": 1816,
+      "tbtMs": 0,
+      "cls": 0
+    },
+    {
+      "page": "/",
+      "title": "Cửa hàng",
+      "device": "desktop",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 93,
+      "seo": 100,
+      "lcpMs": 422,
+      "tbtMs": 0,
+      "cls": 0.002
+    },
+    {
+      "page": "/dot-bien",
+      "title": "Phòng đột biến",
+      "device": "mobile",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 93,
+      "seo": 100,
+      "lcpMs": 1022,
+      "tbtMs": 5,
+      "cls": 0.002
+    },
+    {
+      "page": "/dot-bien",
+      "title": "Phòng đột biến",
+      "device": "desktop",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 93,
+      "seo": 100,
+      "lcpMs": 298,
+      "tbtMs": 0,
+      "cls": 0.009
+    },
+    {
+      "page": "/mat-mang",
+      "title": "Phòng mất mạng",
+      "device": "mobile",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 93,
+      "seo": 100,
+      "lcpMs": 1032,
+      "tbtMs": 6,
+      "cls": 0.007
+    },
+    {
+      "page": "/mat-mang",
+      "title": "Phòng mất mạng",
+      "device": "desktop",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 93,
+      "seo": 100,
+      "lcpMs": 305,
+      "tbtMs": 0,
+      "cls": 0.004
+    },
+    {
+      "page": "/san-loi",
+      "title": "Săn lỗi",
+      "device": "mobile",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 93,
+      "seo": 100,
+      "lcpMs": 1004,
+      "tbtMs": 7,
+      "cls": 0.003
+    },
+    {
+      "page": "/san-loi",
+      "title": "Săn lỗi",
+      "device": "desktop",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 93,
+      "seo": 100,
+      "lcpMs": 277,
+      "tbtMs": 0,
+      "cls": 0.002
+    },
+    {
+      "page": "/chat-luong",
+      "title": "Chất lượng",
+      "device": "mobile",
+      "performance": 99,
+      "accessibility": 100,
+      "bestPractices": 93,
+      "seo": 100,
+      "lcpMs": 1704,
+      "tbtMs": 95,
+      "cls": 0.002
+    },
+    {
+      "page": "/chat-luong",
+      "title": "Chất lượng",
+      "device": "desktop",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 93,
+      "seo": 100,
+      "lcpMs": 392,
+      "tbtMs": 0,
+      "cls": 0.002
+    }
+  ]
+}
