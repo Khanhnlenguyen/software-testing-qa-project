@@ -4,12 +4,15 @@
  * - Ảnh và phông chữ: trả bản đã lưu ngay rồi cập nhật ngầm.
  * - Đơn hàng và mọi yêu cầu ghi dữ liệu: không bao giờ lưu, luôn đi thẳng tới máy chủ.
  */
-const CACHE = 'moc-v3';
+const CACHE = 'moc-v4';
 const SHELL = [
   '/',
   '/css/fonts.css',
   '/css/store.css',
   '/css/tracking.css',
+  '/css/home.css',
+  '/js/theme.js',
+  '/js/theme-toggle.js',
   '/js/shop.js',
   '/js/shop-state.js',
   '/js/shop-render.js',
@@ -18,7 +21,20 @@ const SHELL = [
   '/js/shop-tracking.js',
   '/js/dom.js',
   '/js/storage.js',
+  '/js/effects.js',
+  '/js/steam.js',
+  '/js/specimen.js',
+  '/js/brew-bar.js',
+  '/js/brew-drinks.js',
+  '/js/brew-glass.js',
+  '/js/brew-shader.js',
+  '/js/brew-sound.js',
+  '/js/brew-stage.js',
+  '/js/brew-worker.js',
   '/js/pwa.js',
+  '/domain/brew/physics.mjs',
+  '/domain/brew/recipe.mjs',
+  '/domain/daypart.mjs',
   '/domain/errors.mjs',
   '/domain/order-id.mjs',
   '/domain/order-status.mjs',

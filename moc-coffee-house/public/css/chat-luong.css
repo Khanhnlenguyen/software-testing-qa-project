@@ -3,6 +3,28 @@
   --good-fill: #1f8a5f;
   --bad-fill: #c2461f;
   --grid: #e3e9e1;
+  --step-1: #d9efe4;
+  --step-2: #b2dec9;
+  --step-3: #85c8a8;
+  --step-4: #55ab84;
+  --step-5: #1d7852;
+  --step-6: #0e4f36;
+  --on-step-low: #16281f;
+  --on-step-high: #ffffff;
+}
+:root[data-theme='dark'] {
+  --series: #35a876;
+  --good-fill: #2c9468;
+  --bad-fill: #d9603c;
+  --grid: #26352d;
+  --step-1: #173527;
+  --step-2: #1c4a35;
+  --step-3: #205a41;
+  --step-4: #286d50;
+  --step-5: #5fbf93;
+  --step-6: #a5e6c8;
+  --on-step-low: #e8f0e9;
+  --on-step-high: #08150f;
 }
 .intro {
   padding: 52px 0 40px;
@@ -173,7 +195,7 @@
 .column-label {
   width: 100%;
   padding-top: 8px;
-  border-top: 1px solid #aab8ae;
+  border-top: 1px solid var(--field-line);
   text-align: center;
   font-weight: 500;
 }
@@ -223,24 +245,28 @@ button.heat:hover {
   color: var(--ink-2);
 }
 .step-1 {
-  background: #d9efe4;
+  background: var(--step-1);
+  color: var(--on-step-low);
 }
 .step-2 {
-  background: #b2dec9;
+  background: var(--step-2);
+  color: var(--on-step-low);
 }
 .step-3 {
-  background: #85c8a8;
+  background: var(--step-3);
+  color: var(--on-step-low);
 }
 .step-4 {
-  background: #55ab84;
+  background: var(--step-4);
+  color: var(--on-step-low);
 }
 .step-5 {
-  background: #1d7852;
-  color: #fff;
+  background: var(--step-5);
+  color: var(--on-step-high);
 }
 .step-6 {
-  background: #0e4f36;
-  color: #fff;
+  background: var(--step-6);
+  color: var(--on-step-high);
 }
 
 .legend {
@@ -293,7 +319,7 @@ button.heat:hover {
   top: 0;
   bottom: 0;
   left: var(--threshold);
-  border-left: 1.5px dashed #77877d;
+  border-left: 1.5px dashed var(--field-line);
 }
 .dot {
   position: absolute;
@@ -366,10 +392,10 @@ button.heat:hover {
   fill: transparent;
 }
 .hit:hover {
-  fill: #16281f12;
+  fill: color-mix(in srgb, var(--ink) 8%, transparent);
 }
 .axis {
-  stroke: #aab8ae;
+  stroke: var(--field-line);
 }
 .reference {
   stroke: var(--ink-2);
@@ -393,7 +419,7 @@ button.heat:hover {
 }
 .mode button[aria-pressed='true'] {
   background: var(--ink);
-  color: #fff;
+  color: var(--surface);
 }
 .library-row {
   display: grid;
@@ -463,9 +489,9 @@ button.heat:hover {
   width: 100%;
   min-height: 46px;
   padding: 9px 14px;
-  border: 1px solid #83958a;
+  border: 1px solid var(--field-line);
   border-radius: 6px;
-  background: #fff;
+  background: var(--surface);
   font: 400 16px var(--sans);
 }
 .filters .filter-text {
@@ -531,7 +557,14 @@ button.heat:hover {
   }
   .columns {
     gap: 8px;
-    justify-content: space-between;
+  }
+  .column {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .column-label small {
+    min-height: 40px;
+    line-height: 20px;
   }
   .histograms figure {
     grid-template-columns: minmax(0, 1fr);
@@ -571,5 +604,36 @@ button.heat:hover {
   }
   .filters > div {
     flex: 1 1 130px;
+  }
+}
+
+.pulse svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.pulse .sample {
+  stroke: var(--series);
+  stroke-width: 3;
+  opacity: 0.55;
+}
+.pulse .guide {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.pulse text {
+  font: 500 15px var(--sans);
+  fill: var(--ink-2);
+}
+.panel .more {
+  margin-top: 16px;
+}
+.panel .more a {
+  color: var(--accent);
+  font-weight: 500;
+}
+@media (max-width: 760px) {
+  .pulse text {
+    font-size: 30px;
   }
 }

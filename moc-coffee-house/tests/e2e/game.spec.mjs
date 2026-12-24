@@ -79,10 +79,30 @@ test.describe('Trò chơi Săn lỗi', () => {
   test('GM07 [RQ15] Chuyển màn bằng danh sách và nút màn tiếp theo', async ({ page }) => {
     await game.open('trum-cuoi');
     await expect(page.locator('.level-head h2')).toContainText('Trùm cuối');
-    await page.locator('#levels a').first().click();
+    await page.locator('#levels li:not(.daily) a').first().click();
     await expect(page.locator('.level-head h2')).toHaveText('Mười ly là đủ');
     await game.play({ 'Số ly': '11' }, 'Từ chối');
     await page.getByRole('link', { name: /Màn tiếp theo/ }).click();
     await expect(page.locator('.level-head h2')).toHaveText('Ngưỡng miễn phí');
+  });
+
+  test('GM08 [RQ15] Lỗi của ngày: ai cũng gặp cùng một lỗi, bắt được thì tính chuỗi ngày', async ({
+    page,
+  }) => {
+    // 24/12/2026 là ngày số 1: màn "Hủy đơn đúng lúc", biến thể hủy được đơn đã hoàn tất.
+    await page.clock.setFixedTime(new Date('2026-12-24T09:00:00+07:00'));
+    await page.goto('/san-loi#hom-nay');
+    await expect(page.locator('.technique')).toContainText('Lỗi của ngày số 1');
+    const game = new GamePage(page);
+    await game.play({ 'Đơn đang ở': 'Hoàn tất', 'Thao tác': 'Hủy đơn' }, 'Hoàn tất');
+    await expect(page.locator('.victory h3')).toHaveText('Hủy được đơn hoàn tất');
+    await expect(page.locator('.daily')).toContainText('Chuỗi 1 ngày');
+    await page.clock.setFixedTime(new Date('2026-12-25T00:00:01+07:00'));
+    await page.reload();
+    await expect(page.locator('.technique')).toContainText('Lỗi của ngày số 2');
+    await expect(page.locator('.daily')).toContainText('Chuỗi 1 ngày, chơi để giữ');
+    await page.clock.setFixedTime(new Date('2026-12-26T00:00:01+07:00'));
+    await page.reload();
+    await expect(page.locator('.daily')).toContainText('Ai cũng gặp cùng một lỗi');
   });
 });

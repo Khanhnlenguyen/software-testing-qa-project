@@ -40,9 +40,7 @@ async function send(payload) {
 function setBusy(busy) {
   state.busy = busy;
   submit.disabled = busy || !state.cart.length;
-  submit.innerHTML = busy
-    ? 'Đang ghi nhận đơn mô phỏng...'
-    : 'Xác nhận đơn mô phỏng <span>→</span>';
+  submit.innerHTML = busy ? 'Đang ghi nhận đơn mô phỏng...' : 'Xác nhận đơn mô phỏng';
 }
 
 form.addEventListener('submit', async (event) => {

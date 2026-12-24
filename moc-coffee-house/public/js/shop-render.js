@@ -91,7 +91,7 @@ export function renderCart() {
   $('#cart-bottom').hidden = !state.cart.length;
   if (!state.cart.length) {
     $('#cart-items').innerHTML =
-      `<div class="cart-empty">${icon('bag')}<h3>Giỏ hàng đang chờ một chút Mộc.</h3><p>Chọn một thức uống yêu thích để bắt đầu nhé.</p><a href="#menu" class="button button-dark" data-browse>Khám phá thực đơn <span>↗</span></a></div>`;
+      `<div class="cart-empty">${icon('bag')}<h3>Giỏ hàng đang chờ một chút Mộc.</h3><p>Chọn một thức uống yêu thích để bắt đầu nhé.</p><a href="#menu" class="button button-dark" data-browse>Khám phá thực đơn</a></div>`;
     return;
   }
   const progress = Math.min((totals.subtotal / RULES.freeShippingFrom) * 100, 100);
@@ -104,7 +104,7 @@ export function renderCart() {
     <p id="promo-message" class="promo-message" role="status">${promoMessage(totals)}</p>
     ${suggestion ? `<p class="promo-suggestion"><span>Mã <strong>${suggestion.code}</strong> giúp đơn này tiết kiệm ${money(suggestion.saving)} đ.</span><button data-use-promo="${suggestion.code}">Dùng mã này</button></p>` : ''}
     ${summaryLines(totals)}
-    <button class="button button-dark wide" id="go-checkout">Tiến hành đặt món <span>→</span></button>
+    <button class="button button-dark wide" id="go-checkout">Tiến hành đặt món</button>
     <p class="cart-safe-note">Đơn mô phỏng · Không thu tiền thực</p>`;
 }
 
@@ -125,7 +125,7 @@ export function renderCheckout() {
     '<h2>Đơn hàng của bạn</h2>' +
     (state.cart.length
       ? state.cart.map((item) => itemRow(item, false)).join('') + issue + summaryLines(totals)
-      : '<p class="checkout-empty">Giỏ hàng đang trống. Hãy chọn món trước khi đặt hàng.</p><a href="#menu" class="button button-outline wide">Xem thực đơn →</a>');
+      : '<p class="checkout-empty">Giỏ hàng đang trống. Hãy chọn món trước khi đặt hàng.</p><a href="#menu" class="button button-outline wide">Xem thực đơn</a>');
   $('#place-order').disabled = state.busy || !state.cart.length;
 }
 
@@ -148,7 +148,7 @@ export function renderOffers(now = new Date()) {
       <span class="voucher-status ${open ? 'open' : ''}">${text}</span>
       <h2>${esc(promotion.title)}</h2>
       <p>${esc(promotion.summary)}</p>
-      <div class="voucher-code"><strong>${promotion.code}</strong><button class="button button-dark" data-use-promo="${promotion.code}">Dùng mã →</button></div>
+      <div class="voucher-code"><strong>${promotion.code}</strong><button class="button button-dark" data-use-promo="${promotion.code}">Dùng mã</button></div>
     </article>`;
   }).join('');
 }
@@ -180,7 +180,7 @@ const STORE_NAMES = { studio: 'Mộc Studio', garden: 'Mộc Garden' };
 export function renderHistory() {
   if (!state.history.length) {
     $('#order-history').innerHTML =
-      '<div class="empty-state"><span>☕</span><h3>Một chút Mộc đang chờ bạn.</h3><p>Chưa có đơn mô phỏng nào được lưu trên trình duyệt này.</p><a class="button button-dark" href="#menu">Khám phá thực đơn ↗</a></div>';
+      '<div class="empty-state"><span>☕</span><h3>Một chút Mộc đang chờ bạn.</h3><p>Chưa có đơn mô phỏng nào được lưu trên trình duyệt này.</p><a class="button button-dark" href="#menu">Khám phá thực đơn</a></div>';
     return;
   }
   $('#order-history').innerHTML = state.history
@@ -188,12 +188,12 @@ export function renderHistory() {
       const status = historyStatus(order);
       const place = STORE_NAMES[order.fulfilment?.storeId];
       const track = ORDER_ID.test(order.id)
-        ? `<a class="button button-dark" href="#track/${order.id}">Theo dõi đơn →</a>`
+        ? `<a class="button button-dark" href="#track/${order.id}">Theo dõi đơn</a>`
         : '';
       return `<article class="history-card">
         <header><div><span class="eyebrow">${esc(order.id)}</span><h2>${new Date(order.createdAt).toLocaleString('vi-VN')}</h2></div><span class="order-badge ${status}">${STATUS_LABELS[status]}</span></header>
         <div class="history-items">${order.items.map(historyItem).join('')}</div>
-        <footer><div><p>${place ? `Nhận tại ${place}` : 'Giao hàng mô phỏng'}</p><strong>${money(Number(order.total) || 0)} đ</strong></div><div class="history-actions"><button class="button button-outline" data-reorder="${index}">Đặt lại các món ↗</button>${track}</div></footer>
+        <footer><div><p>${place ? `Nhận tại ${place}` : 'Giao hàng mô phỏng'}</p><strong>${money(Number(order.total) || 0)} đ</strong></div><div class="history-actions"><button class="button button-outline" data-reorder="${index}">Đặt lại các món</button>${track}</div></footer>
       </article>`;
     })
     .join('');

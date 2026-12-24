@@ -21,15 +21,18 @@ export function createLoadRunner({ resultsDir, requests = 300 }) {
     start(port, users) {
       const id = Date.now().toString();
       job = { id, users, status: 'running', startedAt: new Date().toISOString() };
-      child = fork(worker, [String(port), String(users), String(requests)], {
+      const own = fork(worker, [String(port), String(users), String(requests)], {
         stdio: ['ignore', 'ignore', 'ignore', 'ipc'],
       });
-      child.on('message', (data) => {
+      child = own;
+      own.on('message', (data) => {
         job = { ...job, status: 'complete', ...data };
         const file = path.join(resultsDir, `load-${users}-${id}.json`);
         fs.writeFileSync(file, JSON.stringify(job, null, 2));
       });
-      child.on('exit', (code) => {
+      own.on('exit', (code) => {
+        // Lượt sau có thể đã bắt đầu trước khi tiến trình này thoát hẳn; đừng động vào lượt đó.
+        if (child !== own) return;
         if (job.status === 'running') job = { ...job, status: 'error', code };
         child = null;
       });

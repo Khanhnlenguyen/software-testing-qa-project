@@ -114,4 +114,64 @@ test.describe('Khả năng tiếp cận WCAG 2.2 AA', () => {
     await expect(shop.toast).toBeHidden({ timeout: 6000 });
     expect(await violations(page)).toEqual([]);
   });
+
+  test('AX15 [RQ11] Quầy pha không có vi phạm với món phông sáng lẫn phông tối', async ({
+    page,
+  }) => {
+    await new ShopPage(page).open();
+    for (const drink of ['coffee', 'coldbrew', 'espresso', 'matcha', 'peach', 'tea']) {
+      await page
+        .locator(`#brew-form label:has(input[name="drink"][value="${drink}"])`)
+        .dispatchEvent('click');
+      expect(await violations(page), drink).toEqual([]);
+    }
+  });
+
+  test('AX16 [RQ11] Phòng đột biến không có vi phạm trước và sau khi cấy lỗi', async ({ page }) => {
+    await page.goto('/dot-bien');
+    await expect(page.locator('#status')).toContainText('ca đạt trên mã gốc');
+    expect(await violations(page)).toEqual([]);
+    await page.getByRole('button', { name: 'Phút cuối của giờ vàng' }).click();
+    await expect(page.locator('#outcome').getByRole('heading')).toBeVisible();
+    expect(await violations(page)).toEqual([]);
+  });
+
+  test('AX17 [RQ11] Phòng mất mạng không có vi phạm', async ({ page }) => {
+    await page.goto('/mat-mang');
+    await page.getByRole('button', { name: 'Cho 1.000 khách đặt đơn' }).click();
+    await expect(page.locator('#crowd-result')).toBeVisible({ timeout: 30_000 });
+    expect(await violations(page)).toEqual([]);
+  });
+
+  test('AX18 [RQ21] Giao diện tối không có vi phạm trên mọi trang của cửa hàng', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    const shop = new ShopPage(page);
+    for (const view of ['home', 'menu', 'offers', 'orders', 'story', 'contact', 'track']) {
+      await shop.open(view);
+      expect(await violations(page), view).toEqual([]);
+    }
+    await shop.fillCart(['Cà Phê Sữa Đá']);
+    await shop.openCart();
+    await expect(shop.toast).toBeHidden({ timeout: 6000 });
+    expect(await violations(page), 'giỏ hàng').toEqual([]);
+    await page.locator('#go-checkout').click();
+    await shop.submit.click();
+    expect(await violations(page), 'đặt món').toEqual([]);
+  });
+
+  test('AX19 [RQ21] Giao diện tối không có vi phạm trong các phòng kiểm thử', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    for (const [path, ready] of [
+      ['/dot-bien', '#code li'],
+      ['/mat-mang', '#keyed .bill'],
+      ['/san-loi', '#levels li'],
+      ['/chat-luong', '#explorer-rows tr'],
+    ]) {
+      await page.goto(path);
+      await expect(page.locator(ready).first()).toBeVisible();
+      expect(await violations(page), path).toEqual([]);
+    }
+  });
 });

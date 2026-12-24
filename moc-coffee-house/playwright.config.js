@@ -5,7 +5,14 @@ const PORT = 4182;
 const chromium = { launchOptions: { executablePath: process.env.CHROMIUM_PATH || undefined } };
 
 /** Nhân trình duyệt khác chỉ chạy các luồng chính; bố cục và tiếp cận đã phủ trên Chromium. */
-const CORE_FLOWS = ['ordering.spec.mjs', 'tracking.spec.mjs', 'game.spec.mjs'];
+const CORE_FLOWS = [
+  'ordering.spec.mjs',
+  'tracking.spec.mjs',
+  'game.spec.mjs',
+  'brew.spec.mjs',
+  'mutation-lab.spec.mjs',
+  'network.spec.mjs',
+];
 const CHROMIUM_ONLY = ['offline.spec.mjs', 'performance.spec.mjs'];
 
 export default defineConfig({
@@ -22,6 +29,8 @@ export default defineConfig({
     timezoneId: 'Asia/Ho_Chi_Minh',
     // Service worker làm page.route không chặn được yêu cầu, nên chỉ bật ở nhóm "offline".
     serviceWorkers: 'block',
+    // Mặc định tắt chuyển động để ca kiểm thử ổn định; motion.spec.mjs bật lại cho riêng nó.
+    contextOptions: { reducedMotion: 'reduce' },
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },

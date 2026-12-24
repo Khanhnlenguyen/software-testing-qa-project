@@ -29,7 +29,7 @@ test.describe('Theo dõi và hủy đơn', () => {
     await page.goto('/#orders');
     await page.reload();
     await expect(page.locator('.order-badge')).toHaveText('Đã hủy');
-    await page.getByRole('link', { name: /Theo dõi đơn →/ }).click();
+    await page.locator('#order-history').getByRole('link', { name: 'Theo dõi đơn' }).click();
     await expect(status(page)).toHaveText('Đã hủy');
   });
 

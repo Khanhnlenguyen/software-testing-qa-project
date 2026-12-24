@@ -12,6 +12,7 @@ export default [
       '.stryker-tmp',
       'dist',
       '.netlify',
+      'public/js/mutation-suite.js',
     ],
   },
   js.configs.recommended,

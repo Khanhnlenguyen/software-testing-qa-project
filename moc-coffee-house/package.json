@@ -1,8 +1,8 @@
 {
   "name": "moc-coffee-house",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "private": true,
-  "description": "Website đặt đồ uống mô phỏng, trò chơi Săn lỗi và bảng điều khiển chất lượng, dùng làm đối tượng kiểm thử nhiều tầng.",
+  "description": "Website đặt đồ uống mô phỏng với quầy pha 3D, phòng đột biến, phòng mất mạng, trò chơi Săn lỗi và bảng điều khiển chất lượng, dùng làm đối tượng kiểm thử nhiều tầng.",
   "author": "Nguyễn Lê Nguyên Khánh",
   "type": "module",
   "engines": {
@@ -24,6 +24,11 @@
     "docs:catalog": "node scripts/generate-test-catalog.mjs",
     "quality": "node scripts/generate-quality-data.mjs",
     "quality:check": "node scripts/generate-quality-data.mjs --check",
+    "mutation-lab": "node scripts/generate-mutation-lab.mjs",
+    "mutation-lab:check": "node scripts/generate-mutation-lab.mjs --check",
+    "readme:charts": "node scripts/generate-readme-charts.mjs",
+    "readme:check": "node scripts/generate-readme-charts.mjs --check",
+    "lighthouse": "node scripts/measure-lighthouse.mjs",
     "build": "node scripts/build-site.mjs",
     "smoke": "node scripts/smoke-test.mjs"
   },
@@ -32,13 +37,17 @@
     "@eslint/js": "^10.0.1",
     "@playwright/test": "1.66",
     "@stryker-mutator/core": "^10.2.0",
+    "@stryker-mutator/instrumenter": "^10.2.0",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
     "c8": "^12.0.0",
+    "esbuild": "^0.28.2",
     "eslint": "^10.17.0",
     "fast-check": "^5.0.1",
     "globals": "^17.15.1",
+    "opentype.js": "^2.0.2",
     "prettier": "^3.10.3",
+    "typed-inject": "^5.0.0",
     "yaml": "^2.9.1"
   },
   "dependencies": {

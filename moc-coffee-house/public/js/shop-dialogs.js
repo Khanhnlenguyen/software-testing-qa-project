@@ -2,6 +2,7 @@ import { selectProducts } from '/domain/product-search.mjs';
 import { RULES } from '/domain/rules.mjs';
 import { unitPriceOf } from '/domain/shop-logic.mjs';
 import { $, $$, esc, money } from './dom.js';
+import { rollMoney, withTransition } from './effects.js';
 import { renderCart } from './shop-render.js';
 import { productOf, state } from './shop-state.js';
 
@@ -49,8 +50,11 @@ const optionGroup = (name, title, values, selected) =>
     )
     .join('')}</div></fieldset>`;
 
-/** Mở hộp chi tiết. `onAdd` nhận món đã chọn và trả về true nếu thêm được vào giỏ. */
-export function openDetail(id, onAdd) {
+/**
+ * Mở hộp chi tiết. `onAdd` nhận món đã chọn và trả về true nếu thêm được vào giỏ;
+ * `source` là phần tử vừa bấm, dùng làm điểm xuất phát của chuyển cảnh.
+ */
+export function openDetail(id, onAdd, source) {
   const product = productOf(id);
   if (!product) return;
   let qty = 1;
@@ -104,8 +108,8 @@ export function openDetail(id, onAdd) {
   const form = $('#detail-form');
   const refresh = () => {
     const unit = unitPriceOf(product, new FormData(form).get('size'));
-    $('#detail-unit-price').textContent = `${money(unit)} đ`;
-    $('#detail-add-price').textContent = `${money(unit * qty)} đ`;
+    rollMoney($('#detail-unit-price'), unit);
+    rollMoney($('#detail-add-price'), unit * qty);
     $('#detail-qty').textContent = qty;
   };
   form.addEventListener('change', refresh);
@@ -120,7 +124,19 @@ export function openDetail(id, onAdd) {
     $('#product-dialog').close();
     openCart();
   });
-  if (!$('#product-dialog').open) $('#product-dialog').showModal();
+  if ($('#product-dialog').open) return;
+  revealDialog(source);
+}
+
+/** Ảnh trên thẻ món nở ra thành ảnh lớn trong hộp chi tiết. */
+function revealDialog(source) {
+  const image = source?.querySelector('img');
+  if (image) image.style.viewTransitionName = 'drink-photo';
+  withTransition(() => {
+    if (image) image.style.viewTransitionName = '';
+    $('.detail-image img').style.viewTransitionName = 'drink-photo';
+    $('#product-dialog').showModal();
+  });
 }
 
 function renderSearch() {
@@ -129,7 +145,7 @@ function renderSearch() {
     ? found
         .map(
           (product) =>
-            `<button class="search-result" data-detail="${product.id}"><img src="${product.thumb}" alt="${esc(product.name)}"><span><strong>${esc(product.name)}</strong><small>${money(product.price)} đ · ${esc(product.categoryName)}</small></span><span>↗</span></button>`,
+            `<button class="search-result" data-detail="${product.id}"><img src="${product.thumb}" alt="${esc(product.name)}"><span><strong>${esc(product.name)}</strong><small>${money(product.price)} đ · ${esc(product.categoryName)}</small></span></button>`,
         )
         .join('')
     : '<p class="search-empty">Chưa có thức uống phù hợp. Thử từ khóa khác nhé.</p>';

@@ -17,7 +17,8 @@ const run = (command, args, options = {}) =>
   spawnSync(command, args, { cwd: root, encoding: 'utf8', maxBuffer: 1 << 28, ...options });
 const testFiles = (dir) =>
   fs
-    .readdirSync(new URL(`../tests/${dir}/`, import.meta.url))
+    .readdirSync(new URL(`../tests/${dir}/`, import.meta.url), { recursive: true })
+    .map((name) => name.replaceAll('\\', '/'))
     .filter((name) => name.endsWith('.test.mjs'))
     .map((name) => `tests/${dir}/${name}`);
 

@@ -2,8 +2,8 @@
 .offline-banner {
   margin: 0;
   padding: 11px 20px;
-  background: #7a3518;
-  color: #fff6ea;
+  background: var(--accent);
+  color: var(--on-dark);
   font-size: 14px;
   text-align: center;
 }
@@ -15,11 +15,11 @@
   gap: 14px;
   margin: 0 0 16px;
   padding: 11px 14px;
-  background: #e8ecdf;
+  background: var(--sage);
   border-radius: 6px;
   font-size: 13px;
   line-height: 1.5;
-  color: #3f5133;
+  color: var(--olive);
 }
 .promo-suggestion button {
   flex: none;
@@ -60,13 +60,13 @@
   align-self: flex-start;
   padding: 5px 12px;
   border-radius: 30px;
-  background: #ddcdb3;
-  color: #5d4527;
+  background: var(--sand-2);
+  color: var(--brown-2);
   font-size: 13px;
 }
 .voucher-status.open {
-  background: #d9e4cf;
-  color: #3b5230;
+  background: var(--sage);
+  color: var(--olive);
 }
 
 .track-section {
@@ -85,7 +85,7 @@
   flex: 1;
   min-width: 0;
   padding: 13px 16px;
-  border: 1px solid #a98f70;
+  border: 1px solid var(--line-3);
   border-radius: 5px;
   background: var(--paper);
   font-size: 17px;
@@ -95,7 +95,7 @@
   display: block;
   min-height: 24px;
   margin-top: 8px;
-  color: #9a3412;
+  color: var(--accent-2);
   font-size: 14px;
 }
 .track-card {
@@ -143,10 +143,10 @@
   right: calc(50% + 34px);
   width: calc(100% - 68px);
   height: 2px;
-  background: #d9cbb7;
+  background: var(--sand-2);
 }
 .timeline li.done + li.done::before {
-  background: #5d7a4a;
+  background: var(--olive-fill);
 }
 .stage-icon {
   display: grid;
@@ -155,12 +155,12 @@
   height: 52px;
   margin-bottom: 8px;
   border-radius: 50%;
-  background: #eee5d7;
-  color: #7a6a57;
+  background: var(--sand);
+  color: var(--muted);
 }
 .timeline .done .stage-icon {
-  background: #5d7a4a;
-  color: #fff;
+  background: var(--olive-fill);
+  color: var(--on-dark);
 }
 .timeline .current .stage-icon {
   box-shadow: 0 0 0 5px #5d7a4a2e;
@@ -169,10 +169,10 @@
   color: var(--ink);
 }
 .timeline.cancelled li:last-child .stage-icon {
-  background: #9a3412;
+  background: var(--accent);
 }
 .timeline.cancelled li.done + li.done::before {
-  background: #9a3412;
+  background: var(--accent);
 }
 .timeline strong {
   font-size: 15px;
@@ -211,19 +211,19 @@
 }
 .track-summary strong {
   font-size: 23px;
-  color: #794c2b;
+  color: var(--brown);
 }
 
 .order-badge.cancelled {
-  background: #f3dcd2;
-  color: #8a2f10;
+  background: var(--blush);
+  color: var(--accent-2);
 }
 .order-badge.received,
 .order-badge.preparing,
 .order-badge.delivering,
 .order-badge.ready {
-  background: #f3e3c4;
-  color: #6b4a16;
+  background: var(--sand);
+  color: var(--brown-2);
 }
 .history-actions,
 .success-actions {
@@ -245,7 +245,7 @@
 }
 .footer-demo {
   font-size: 13px;
-  color: #6b5741;
+  color: var(--brown);
 }
 
 @media (max-width: 1100px) {

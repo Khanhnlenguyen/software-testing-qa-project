@@ -9,7 +9,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { createApp } from '../../src/app.mjs';
-import { LOAD_LEVELS } from '../../src/load/load-runner.mjs';
+import { LOAD_LEVELS } from '../../src/lab/load-runner.mjs';
 
 const REPEATS = 3;
 const maxP95 = Number(process.env.MAX_P95_MS || 1000);
@@ -38,7 +38,8 @@ async function runOnce(users) {
     await sleep(100);
     job = await getJson('/api/load');
   } while (job.status === 'running');
-  if (job.status !== 'complete') throw new Error(`Lượt đo ${users} luồng không hoàn tất`);
+  if (job.status !== 'complete')
+    throw new Error(`Lượt đo ${users} luồng không hoàn tất: ${JSON.stringify(job)}`);
   return job;
 }
 

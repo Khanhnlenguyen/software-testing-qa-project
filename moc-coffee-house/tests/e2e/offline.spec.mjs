@@ -64,10 +64,10 @@ test.describe('Khi mất mạng', () => {
     context,
   }) => {
     await page.goto('/san-loi');
-    await expect(page.locator('#levels li')).toHaveCount(10);
+    await expect(page.locator('#levels li:not(.daily)')).toHaveCount(10);
     await context.setOffline(true);
     await page.reload();
-    await expect(page.locator('#levels li')).toHaveCount(10);
+    await expect(page.locator('#levels li:not(.daily)')).toHaveCount(10);
     await expect(page.getByRole('button', { name: 'Chạy ca này' })).toBeVisible();
   });
 });

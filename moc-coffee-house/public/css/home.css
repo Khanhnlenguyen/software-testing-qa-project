@@ -1,0 +1,665 @@
+/* Trang chủ: quầy pha, bốn phòng kiểm thử và ảnh cuối trang. */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Quầy pha. Màu nền, màu chữ lấy theo món đang chọn. */
+body {
+  --edge: max(48px, calc((100vw - 1240px) / 2));
+}
+.brew {
+  --wall: #d99a5b;
+  --words: #fff1dc;
+  --on-wall: #2a170b;
+  --pill: rgb(255 253 249 / 0.46);
+  --strong: #2a1a10;
+  --on-strong: #fff8ec;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: clamp(660px, calc(100svh - 124px), 900px);
+  background: var(--wall);
+  color: var(--on-wall);
+  transition: background 0.5s ease-out;
+}
+/* Phông tối: giao diện tối, hoặc món có phông vốn đã tối như Espresso. */
+.brew[data-tone='night'] {
+  --pill: rgb(0 0 0 / 0.3);
+  --strong: #fbeedd;
+  --on-strong: #2a1a10;
+  color: var(--words);
+}
+:root[data-theme='dark'] .brew {
+  background: color-mix(in srgb, var(--wall) 42%, black);
+}
+.brew-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+.brew[data-glass='loading'] .brew-canvas,
+.brew[data-glass='photo'] .brew-canvas {
+  visibility: hidden;
+}
+.brew-stage {
+  grid-area: 1 / 1 / 2 / 3;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  cursor: grab;
+}
+.brew-stage:active {
+  cursor: grabbing;
+}
+#brew-photo {
+  width: auto;
+  height: min(62vh, 460px);
+  border-radius: 8px;
+}
+.brew-copy {
+  grid-area: 1 / 1;
+  align-self: end;
+  max-width: calc(var(--edge) + 350px);
+  padding: 0 0 34px var(--edge);
+}
+.brew-copy h1 {
+  margin: 4px 0 12px;
+  font: 500 clamp(28px, 2.7vw, 38px) / 1.18 var(--serif);
+  letter-spacing: -0.025em;
+}
+.brew-copy p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.brew-copy .brew-greeting {
+  font-weight: 600;
+}
+.brew-link {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 4px 0;
+  border-bottom: 2px solid;
+  font-weight: 600;
+}
+.brew-form {
+  display: contents;
+}
+.brew-panel {
+  grid-area: 1 / 2;
+  place-self: end;
+  width: 384px;
+  padding: 0 0 30px;
+  margin-right: var(--edge);
+}
+.brew-title h2 {
+  margin: 0 0 12px;
+  font: 500 24px/1.25 var(--serif);
+}
+.brew-option {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  align-items: center;
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+}
+.brew-option legend {
+  float: left;
+  padding: 0;
+  font-size: 15px;
+}
+.brew-option > div {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  border-radius: 999px;
+  background: var(--pill);
+}
+.brew-option input,
+.brew-drinks input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.brew-option label {
+  position: relative;
+  cursor: pointer;
+}
+.brew-option span {
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.brew-option input:checked + span {
+  background: var(--strong);
+  color: var(--on-strong);
+}
+.brew-option input:focus-visible + span,
+.brew-drinks input:focus-visible + span {
+  outline: 3px solid currentcolor;
+  outline-offset: 2px;
+}
+.brew-option input:checked:focus-visible + span {
+  outline-color: var(--strong);
+}
+.brew-readout {
+  min-height: 48px;
+  margin: 12px 0 14px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.brew-actions {
+  display: flex;
+  gap: 8px;
+}
+.brew-actions button {
+  min-height: 50px;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.brew-add {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 20px;
+  white-space: nowrap;
+  background: var(--strong);
+  color: var(--on-strong);
+}
+.brew-add span {
+  font-variant-numeric: tabular-nums;
+}
+.brew-stir,
+.brew-sound {
+  background: var(--pill);
+  color: inherit;
+}
+.brew-stir {
+  padding: 0 18px;
+}
+.brew-sound {
+  display: grid;
+  place-items: center;
+  width: 50px;
+}
+.brew-sound svg {
+  width: 22px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.brew-add:hover,
+.brew-stir:hover,
+.brew-sound:hover {
+  filter: brightness(1.12);
+}
+
+.brew-drinks {
+  grid-area: 2 / 1 / 3 / 3;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, currentcolor 30%, transparent);
+  background: rgb(255 253 249 / 0.14);
+}
+.brew-drinks > div {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  min-height: 74px;
+  padding: 0 calc(var(--edge) - 14px);
+}
+.brew-drinks label {
+  position: relative;
+  cursor: pointer;
+}
+.brew-drinks span {
+  display: grid;
+  align-content: center;
+  height: 100%;
+  padding: 12px 14px;
+  border-top: 3px solid transparent;
+  margin-top: -1px;
+  line-height: 1.35;
+}
+.brew-drinks b {
+  font-weight: 500;
+}
+.brew-drinks small {
+  font-size: 14px;
+}
+.brew-drinks input:checked + span {
+  border-color: currentcolor;
+}
+.brew-drinks input:checked + span b {
+  font-weight: 700;
+}
+.brew-drinks label:hover span {
+  background: rgb(255 253 249 / 0.16);
+}
+
+/* Bốn căn phòng phía sau quầy, dùng màu của khu kiểm thử. */
+.counter {
+  background: #16281f;
+  color: #edf3ec;
+}
+.counter-inner {
+  padding: 92px var(--edge) 84px;
+}
+.counter header {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 24px 64px;
+  align-items: end;
+  margin-bottom: 44px;
+}
+.counter h2 {
+  max-width: 13ch;
+  margin: 0;
+  font: 500 clamp(36px, 4.6vw, 62px) / 1.08 var(--serif);
+  letter-spacing: -0.03em;
+}
+.counter header p {
+  max-width: 48ch;
+  margin: 0;
+  font-size: 17px;
+  color: #cfdcd2;
+}
+.counter-rooms {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.counter-rooms a {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 20px 48px;
+  align-items: center;
+  padding: 24px 0;
+  border-top: 1px solid #3a5547;
+}
+.room-text {
+  display: grid;
+  grid-template-columns: minmax(210px, 0.7fr) 1fr;
+  gap: 6px 36px;
+  align-items: baseline;
+}
+.room-text strong {
+  font: 500 30px/1.2 var(--serif);
+}
+.room-text span {
+  max-width: 52ch;
+  color: #cfdcd2;
+}
+.counter-rooms a:hover strong {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.room-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 104px;
+  border-radius: 6px;
+  background: #20382c;
+  overflow: hidden;
+}
+.room-mutant code {
+  font-size: 15px;
+  color: #dfe9e1;
+}
+.room-mutant del,
+.room-mutant ins {
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-decoration: none;
+}
+.room-mutant del {
+  background: #5a2a20;
+  color: #ffc9b8;
+  text-decoration: line-through;
+}
+.room-mutant ins {
+  background: #2f6b4c;
+  color: #d6ffe4;
+}
+.room-packets {
+  position: relative;
+}
+.room-packets::before,
+.room-packets::after {
+  content: '';
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  width: 2px;
+  background: #6f8c7c;
+}
+.room-packets::before {
+  left: 54px;
+}
+.room-packets::after {
+  right: 54px;
+}
+.room-packets i {
+  position: absolute;
+  left: 62px;
+  width: 26px;
+  height: 14px;
+  border-radius: 3px;
+  background: #e0a021;
+}
+.room-packets i:nth-child(1) {
+  top: 22px;
+  translate: 130px;
+}
+.room-packets i:nth-child(2) {
+  top: 45px;
+  translate: 60px;
+  background: #d5573b;
+  rotate: 18deg;
+}
+.room-packets i:nth-child(3) {
+  top: 68px;
+  translate: 24px;
+  background: #4fae7e;
+}
+.room-bug {
+  background: #dfe8d8;
+}
+.room-bug svg {
+  width: 96px;
+  height: 96px;
+}
+.room-bars {
+  gap: 10px;
+  align-items: flex-end;
+  padding: 18px;
+}
+.room-bars i {
+  width: 28px;
+  height: 100%;
+  background: #4fae7e;
+  transform-origin: bottom;
+}
+.room-bars i:nth-child(1) {
+  height: 34%;
+}
+.room-bars i:nth-child(2) {
+  height: 52%;
+}
+.room-bars i:nth-child(3) {
+  height: 47%;
+}
+.room-bars i:nth-child(4) {
+  height: 78%;
+}
+
+/* Ảnh cuối trang có hơi nóng bay lên từ tách espresso. */
+.slow {
+  position: relative;
+  display: grid;
+  background: #2b1a10;
+  color: #fff6e8;
+}
+.slow-photo {
+  grid-area: 1 / 1;
+  position: relative;
+  overflow: hidden;
+}
+.slow-photo img,
+.slow-photo canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.slow-photo img {
+  aspect-ratio: 2;
+  max-height: 720px;
+  object-fit: cover;
+  object-position: 70% 60%;
+}
+.slow-photo canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.slow-copy {
+  grid-area: 1 / 1;
+  align-self: stretch;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  z-index: 1;
+  width: min(56%, 720px);
+  padding: 40px 90px 40px var(--edge);
+  background: linear-gradient(90deg, #24140bf2 45%, #24140b00);
+}
+.slow-copy h2 {
+  max-width: 15ch;
+  margin: 0 0 16px;
+  font: 500 clamp(30px, 3.4vw, 46px) / 1.15 var(--serif);
+  letter-spacing: -0.025em;
+}
+.slow-copy p {
+  max-width: 40ch;
+  margin: 0 0 22px;
+  color: #f1dfc8;
+}
+
+.slow .underlined-link {
+  color: inherit;
+}
+
+.flying-drink {
+  position: fixed;
+  z-index: 90;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  object-fit: cover;
+  pointer-events: none;
+}
+::view-transition-group(root) {
+  animation-duration: 0.28s;
+}
+::view-transition-group(drink-photo) {
+  animation-duration: 0.42s;
+  animation-timing-function: cubic-bezier(0.3, 0.1, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .counter-rooms a:hover .room-packets i,
+  .counter-rooms a:focus-visible .room-packets i {
+    animation: packet 1.3s linear infinite;
+  }
+  .counter-rooms a:hover .room-packets i:nth-child(2),
+  .counter-rooms a:focus-visible .room-packets i:nth-child(2) {
+    animation-name: packet-lost;
+  }
+  .counter-rooms a:hover .room-packets i:nth-child(3),
+  .counter-rooms a:focus-visible .room-packets i:nth-child(3) {
+    animation-direction: reverse;
+  }
+  .counter-rooms a:hover .room-bars i,
+  .counter-rooms a:focus-visible .room-bars i {
+    animation: grow 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+  }
+  .counter-rooms a:hover .room-bug svg,
+  .counter-rooms a:focus-visible .room-bug svg {
+    animation: scuttle 0.5s steps(4) infinite;
+  }
+}
+@keyframes packet {
+  from {
+    translate: 0;
+  }
+  to {
+    translate: 150px;
+  }
+}
+@keyframes packet-lost {
+  from {
+    translate: 0;
+    opacity: 1;
+  }
+  55% {
+    translate: 80px;
+    opacity: 1;
+  }
+  90%,
+  to {
+    translate: 90px 40px;
+    opacity: 0;
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes scuttle {
+  0%,
+  to {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg) translateX(3px);
+  }
+}
+
+@media (min-width: 981px) and (max-width: 1220px) {
+  body {
+    --edge: 32px;
+  }
+  .brew-copy {
+    max-width: calc(var(--edge) + 262px);
+  }
+  .brew-panel {
+    width: 350px;
+  }
+  .brew-option {
+    grid-template-columns: 78px 1fr;
+  }
+  .brew-add {
+    padding: 0 16px;
+  }
+  .brew-stir {
+    padding: 0 13px;
+  }
+  .brew-sound {
+    width: 46px;
+  }
+}
+@media (max-width: 980px) {
+  body {
+    --edge: 20px;
+  }
+  .announcement {
+    min-height: 32px;
+    padding: 4px 8px;
+    font-size: 12px;
+    text-align: center;
+  }
+  .brew {
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .brew-copy {
+    grid-area: 1 / 1;
+    max-width: 520px;
+    padding: 22px 20px 18px;
+  }
+  .brew-copy h1 {
+    margin: 2px 0 0;
+  }
+  .brew-copy p:not(.brew-greeting),
+  .brew-link {
+    display: none;
+  }
+  .brew-drinks {
+    grid-area: 2 / 1;
+    background: none;
+    border-block: 1px solid color-mix(in srgb, currentcolor 26%, transparent);
+  }
+  .brew-drinks > div {
+    grid-template-columns: repeat(6, max-content);
+    min-height: 62px;
+    padding: 0 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .brew-drinks input:focus-visible + span {
+    outline-offset: -3px;
+  }
+  .brew-drinks span {
+    padding: 8px 12px;
+    font-size: 15px;
+  }
+  .brew-stage {
+    grid-area: 3 / 1;
+    min-height: 380px;
+  }
+  .brew-panel {
+    grid-area: 4 / 1;
+    place-self: stretch;
+    width: auto;
+    max-width: 520px;
+    margin: 0;
+    padding: 4px 20px 28px;
+  }
+  .brew-actions {
+    flex-wrap: wrap;
+  }
+  .brew-add {
+    flex: 1 0 100%;
+  }
+  .brew-stir {
+    flex: 1;
+  }
+  .counter-inner {
+    padding: 64px var(--edge) 56px;
+  }
+  .counter header {
+    grid-template-columns: 1fr;
+  }
+  .counter-rooms a {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .room-text {
+    grid-template-columns: 1fr;
+  }
+  .slow {
+    display: block;
+  }
+  .slow-photo img {
+    aspect-ratio: 1.2;
+    object-position: 60% 50%;
+  }
+  .slow-copy {
+    width: auto;
+    padding: 36px 20px 48px;
+    background: none;
+  }
+}

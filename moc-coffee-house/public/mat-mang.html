@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#16281f" />
+    <meta
+      name="description"
+      content="Mô phỏng đường truyền hay rớt gói và đếm số đơn trùng khi có và không có khóa chống trùng, bằng chính mã máy chủ của cửa hàng."
+    />
+    <title>Phòng mất mạng · Đơn trùng sinh ra từ đâu</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/assets/icon.svg" type="image/svg+xml" />
+    <script src="/js/theme.js"></script>
+    <link rel="stylesheet" href="/css/fonts.css" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <link rel="stylesheet" href="/css/mat-mang.css" />
+    <script type="module" src="/js/mat-mang.js"></script>
+    <script type="module" src="/js/theme-toggle.js"></script>
+    <script type="module" src="/js/pwa.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Bỏ qua điều hướng</a>
+    <header class="site-bar">
+      <a class="site-brand" href="/">mộc <small>Phòng kiểm thử</small></a>
+      <nav aria-label="Các khu vực của dự án">
+        <a href="/">Cửa hàng</a>
+        <a href="/dot-bien">Đột biến</a>
+        <a href="/mat-mang" aria-current="page">Mất mạng</a>
+        <a href="/san-loi">Săn lỗi</a>
+        <a href="/chat-luong">Chất lượng</a>
+        <a href="/lab">DevTools Lab</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button"></button>
+    </header>
+    <main id="content">
+      <section class="intro">
+        <h1>Phòng mất mạng</h1>
+        <p>
+          Khách bấm đặt đơn, máy chủ đã ghi, nhưng câu trả lời rơi dọc đường. Khách không biết nên
+          gửi lại. Hai bên dưới đây gặp cùng một vận mạng, chỉ khác ở chỗ có giữ khóa chống trùng
+          hay không.
+        </p>
+      </section>
+      <section aria-label="Một đơn hàng">
+        <div class="scenes">
+          <button type="button" class="secondary" data-scene="reply">Rớt câu trả lời</button
+          ><button type="button" class="secondary" data-scene="request">Rớt yêu cầu</button
+          ><button type="button" class="secondary" data-scene="storm">Mạng rất tệ</button
+          ><button type="button" class="secondary" data-scene="random">Ngẫu nhiên</button>
+        </div>
+        <div class="stage after-load" id="stage">
+          <article id="keyed">
+            <h2>Giữ khóa chống trùng</h2>
+            <p>Cách cửa hàng đang làm: mọi lần gửi lại mang cùng một khóa.</p>
+            <div class="wire"></div>
+            <h3>Sổ đơn của máy chủ</h3>
+            <div class="ledger"></div>
+          </article>
+          <article id="unkeyed">
+            <h2>Không giữ khóa</h2>
+            <p>Mỗi lần gửi lại là một yêu cầu mới tinh đối với máy chủ.</p>
+            <div class="wire"></div>
+            <h3>Sổ đơn của máy chủ</h3>
+            <div class="ledger"></div>
+          </article>
+        </div>
+      </section>
+      <section class="crowd after-load" aria-labelledby="crowd-title">
+        <div class="crowd-head">
+          <div>
+            <h2 id="crowd-title">Một nghìn khách cùng đặt</h2>
+            <p id="theory"></p>
+          </div>
+          <form id="settings">
+            <label for="loss">Rớt gói tin <output id="loss-value" for="loss"></output></label>
+            <input id="loss" type="range" min="0" max="60" step="5" value="25" />
+            <label for="retries"
+              >Gửi lại tối đa <output id="retries-value" for="retries"></output
+            ></label>
+            <input id="retries" type="range" min="0" max="5" step="1" value="3" />
+          </form>
+        </div>
+        <div class="crowd-run">
+          <button type="button" class="primary" id="crowd">Cho 1.000 khách đặt đơn</button>
+          <p id="crowd-status" role="status"></p>
+        </div>
+        <div class="crowd-result" id="crowd-result" hidden>
+          <section aria-label="Có giữ khóa">
+            <h3>Giữ khóa chống trùng</h3>
+            <div id="crowd-keyed"></div>
+          </section>
+          <section aria-label="Không giữ khóa">
+            <h3>Không giữ khóa</h3>
+            <div id="crowd-unkeyed"></div>
+          </section>
+        </div>
+      </section>
+      <section class="why after-load" aria-labelledby="why-title">
+        <h2 id="why-title">Vì sao giữ khóa thì không trùng</h2>
+        <p>
+          Trình duyệt sinh một khóa ngẫu nhiên cho mỗi lần đặt và giữ nguyên nó khi gửi lại. Máy chủ
+          băm khóa bằng SHA-256 để ra mã đơn, nên cùng khóa luôn chỉ về đúng một mã. Kho đơn chỉ ghi
+          khi mã chưa tồn tại, vì vậy hai yêu cầu tới cùng lúc cũng chỉ một yêu cầu thắng. Trang này
+          chạy đúng tệp <code>order-service.mjs</code> mà máy chủ đang dùng.
+        </p>
+      </section>
+    </main>
+    <footer class="site-foot">
+      Đơn hàng ở trang này chỉ tồn tại trong bộ nhớ trình duyệt của bạn. Dự án kiểm thử phần mềm của
+      Nguyễn Lê Nguyên Khánh.
+    </footer>
+  </body>
+</html>

@@ -1,3 +1,4 @@
+import { dailyBug, liveStreak, recordDaily, restoreDaily } from '/domain/bug-hunt/daily.mjs';
 import {
   chooseVariant,
   findLevel,
@@ -18,6 +19,8 @@ import { specimen } from './specimen.js';
 import { load, save } from './storage.js';
 
 const STORAGE_KEY = 'moc-san-loi-v1';
+const DAILY_KEY = 'moc-loi-cua-ngay-v1';
+const DAILY_HASH = 'hom-nay';
 const VERDICT_TEXT = {
   [VERDICT.pass]: ['✓', 'Khớp đặc tả'],
   [VERDICT.bug]: ['✗', 'Phát hiện lỗi'],
@@ -26,12 +29,14 @@ const VERDICT_TEXT = {
 const TOTAL_VARIANTS = LEVELS.reduce((sum, level) => sum + level.variants.length, 0);
 
 const progress = restoreProgress(load(STORAGE_KEY, {}));
+let record = restoreDaily(load(DAILY_KEY, null));
+let daily = null;
 let mode = 'hunt';
 let level = LEVELS[0];
 let round = null;
 
 const newRound = () => ({
-  variant: chooseVariant(level, progress.caught),
+  variant: daily ? daily.variant : chooseVariant(level, progress.caught),
   tests: [],
   inputs: [],
   done: false,
@@ -53,11 +58,22 @@ function renderScore() {
     <div><dt>Sao thiết kế</dt><dd>${totalStars(progress.design)}<small>/${LEVELS.length * 3}</small></dd></div>`;
 }
 
+function dailyEntry() {
+  const today = dailyBug(new Date());
+  const streak = liveStreak(record, today.day);
+  const done = record.last === today.day;
+  const text = streak
+    ? `Chuỗi ${streak} ngày${done ? '' : ', chơi để giữ'}`
+    : 'Ai cũng gặp cùng một lỗi';
+  return `<li class="daily"><a href="#${DAILY_HASH}" ${daily ? 'aria-current="true"' : ''}><b aria-hidden="true">✦</b><span>Lỗi của ngày<small>${text}</small></span>${done ? stars(record.stars) : ''}</a></li>`;
+}
+
 function renderLevels() {
-  $('#levels').innerHTML = LEVELS.map((entry, index) => {
-    const active = entry === level ? 'aria-current="true"' : '';
+  const list = LEVELS.map((entry, index) => {
+    const active = entry === level && !daily ? 'aria-current="true"' : '';
     return `<li><a href="#${entry.id}" ${active}><b>${index + 1}</b><span>${esc(entry.title)}<small>${esc(entry.technique)}</small></span>${stars(progress[mode][entry.id] ?? 0)}</a></li>`;
   }).join('');
+  $('#levels').innerHTML = dailyEntry() + list;
 }
 
 function renderCabinet() {
@@ -100,7 +116,7 @@ const modeSwitch = () => `<div class="mode" role="group" aria-label="Chế độ
 </div>`;
 
 const levelHead = () => `<header class="level-head">
-  <div><p class="technique">${esc(level.technique)}</p><h2>${esc(level.title)}</h2></div>${modeSwitch()}</header>
+  <div><p class="technique">${daily ? `Lỗi của ngày số ${daily.day}, ${esc(level.technique.toLowerCase())}` : esc(level.technique)}</p><h2>${esc(level.title)}</h2></div>${daily ? '' : modeSwitch()}</header>
   <div class="spec"><h3>Đặc tả</h3><p>${esc(level.spec)}</p></div>`;
 
 function huntLog() {
@@ -139,6 +155,19 @@ function matrixTable(inputs, matrix, revealAll) {
   return `<div class="table-wrap" role="region" aria-label="Ma trận biến thể và ca kiểm thử" tabindex="0"><table class="matrix"><thead><tr><th>Biến thể lỗi</th>${columns}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
 }
 
+const dailyActions = () =>
+  `<button type="button" class="primary" data-copy>Chép kết quả để khoe</button><p>Chuỗi hiện tại ${record.streak} ngày, dài nhất ${record.best} ngày. Lỗi mới xuất hiện lúc nửa đêm.</p>`;
+
+async function copyResult(button) {
+  const text = `Săn lỗi, lỗi của ngày số ${daily.day}: bắt sau ${round.tests.length} ca ${'★'.repeat(record.stars)}${'☆'.repeat(3 - record.stars)}\n${location.origin}/san-loi#${DAILY_HASH}`;
+  try {
+    await navigator.clipboard.writeText(text);
+    button.textContent = 'Đã chép';
+  } catch {
+    button.textContent = 'Trình duyệt không cho chép';
+  }
+}
+
 function victory() {
   const id = `${level.id}/${round.variant}`;
   const mine = gradeSuite(
@@ -152,7 +181,7 @@ function victory() {
     <div class="catch">${specimen(id)}<div>${stars(starsFor(level, round.tests))}<h3>${esc(level.variants[round.variant].name)}</h3><p>Bắt được sau ${count} ca. Mốc ba sao của màn này là ${parOf(level)} ca${misread ? ', và bạn mất một sao vì đọc nhầm đặc tả' : ''}.</p></div></div>
     <p class="lesson">${esc(level.lesson)}</p>
     <details><summary>Bộ ca của bạn bắt được ${mine.killed} trên ${mine.total} biến thể. Xem bộ ca mẫu bắt được tất cả</summary>${matrixTable(level.suite, gradeSuite(level, level.suite).matrix, true)}</details>
-    <div class="actions">${next ? `<a class="primary" href="#${next.id}">Màn tiếp theo: ${esc(next.title)}</a>` : ''}<button type="button" class="quiet" data-replay>Săn biến thể khác</button></div>
+    <div class="actions">${daily ? dailyActions() : `${next ? `<a class="primary" href="#${next.id}">Màn tiếp theo: ${esc(next.title)}</a>` : ''}<button type="button" class="quiet" data-replay>Săn biến thể khác</button>`}</div>
   </section>`;
 }
 
@@ -229,6 +258,10 @@ function submitHunt(form) {
     if (!progress.caught.includes(id)) progress.caught.push(id);
     best(progress.hunt, starsFor(level, round.tests));
     persist();
+    if (daily) {
+      record = recordDaily(record, daily.day, starsFor(level, round.tests));
+      save(DAILY_KEY, record);
+    }
   }
   renderAll();
   if (round.done) $('.victory').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -263,6 +296,8 @@ $('#level').addEventListener('click', (event) => {
     round = newRound();
     renderAll();
     $(`[data-mode="${mode}"]`).focus();
+  } else if ('copy' in button.dataset) {
+    copyResult(button);
   } else if ('replay' in button.dataset) {
     round = newRound();
     renderAll();
@@ -287,9 +322,12 @@ $('#reset').addEventListener('click', () => {
 });
 
 function openFromHash() {
-  const target = findLevel(location.hash.slice(1));
-  if (!target && round) return;
-  level = target ?? LEVELS[0];
+  const name = location.hash.slice(1);
+  const target = findLevel(name);
+  if (!target && name !== DAILY_HASH && round) return;
+  daily = name === DAILY_HASH ? dailyBug(new Date()) : null;
+  if (daily) mode = 'hunt';
+  level = daily?.level ?? target ?? LEVELS[0];
   round = newRound();
   renderAll();
   const current = $$('#levels a').find((link) => link.hasAttribute('aria-current'));
@@ -297,3 +335,4 @@ function openFromHash() {
 }
 window.addEventListener('hashchange', openFromHash);
 openFromHash();
+$('main').dataset.ready = '';

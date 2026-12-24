@@ -6,4 +6,7 @@
 *.jpg  binary
 *.png  binary
 *.webp binary
+*.gif  binary
 *.ttf  binary
+moc-coffee-house/public/js/mutation-suite.js linguist-generated -diff
+moc-coffee-house/public/data/*.json linguist-generated

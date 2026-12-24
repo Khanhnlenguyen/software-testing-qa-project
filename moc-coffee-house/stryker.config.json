@@ -6,6 +6,9 @@
     "src/domain/*.mjs",
     "!src/domain/catalog.mjs",
     "src/domain/bug-hunt/engine.mjs",
+    "src/domain/bug-hunt/daily.mjs",
+    "src/domain/brew/recipe.mjs",
+    "src/domain/network/simulator.mjs",
     "src/orders/*.mjs"
   ],
   "reporters": ["clear-text", "json", "html"],

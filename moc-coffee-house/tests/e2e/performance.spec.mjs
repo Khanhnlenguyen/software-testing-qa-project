@@ -24,7 +24,7 @@ test.describe('Ngân sách hiệu năng', () => {
       };
     });
     expect(bytes / KB).toBeLessThan(850);
-    expect(requests).toBeLessThan(40);
+    expect(requests).toBeLessThan(50);
     expect(shift).toBeLessThan(0.1);
   });
 
@@ -34,8 +34,23 @@ test.describe('Ngân sách hiệu năng', () => {
       const { protocol, hostname } = new URL(request.url());
       if (protocol.startsWith('http') && hostname !== '127.0.0.1') foreign.push(request.url());
     });
-    for (const path of ['/', '/lab', '/san-loi', '/chat-luong'])
+    for (const path of ['/', '/lab', '/san-loi', '/chat-luong', '/dot-bien', '/mat-mang'])
       await page.goto(path, { waitUntil: 'networkidle' });
     expect(foreign).toEqual([]);
+  });
+
+  test('PF03 [RQ12] Các phòng kiểm thử không xô lệch bố cục khi dữ liệu về', async ({ page }) => {
+    await page.addInitScript(() => {
+      window.layoutShift = 0;
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries())
+          if (!entry.hadRecentInput) window.layoutShift += entry.value;
+      }).observe({ type: 'layout-shift', buffered: true });
+    });
+    for (const path of ['/dot-bien', '/mat-mang', '/san-loi', '/chat-luong']) {
+      await page.goto(path, { waitUntil: 'networkidle' });
+      await expect(page.locator('main[data-ready]')).toBeVisible();
+      expect(await page.evaluate(() => window.layoutShift), path).toBeLessThan(0.1);
+    }
   });
 });

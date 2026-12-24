@@ -9,3 +9,5 @@ package-lock.json
 dist
 .netlify
 public/data
+public/js/mutation-suite.js
+public/data/mutation-lab.json

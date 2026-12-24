@@ -181,6 +181,7 @@ const quality = {
   mutation: mutation(),
   endToEnd: endToEnd(),
   load: load(),
+  lighthouse: readJson('results/lighthouse/summary.json'),
 };
 fs.mkdirSync(here('public/data/'), { recursive: true });
 fs.writeFileSync(output, `${JSON.stringify(quality)}\n`);

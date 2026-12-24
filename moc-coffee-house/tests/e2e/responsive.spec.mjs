@@ -40,6 +40,8 @@ test.describe('Bố cục đáp ứng', () => {
     ['RS04', '/san-loi', '#cabinet li'],
     ['RS05', '/chat-luong', '#explorer-rows tr'],
     ['RS06', '/duong-dan-la', 'h1'],
+    ['RS07', '/dot-bien', '#code li'],
+    ['RS08', '/mat-mang', '#keyed .bill'],
   ])
     test(`${id} [RQ12] Trang ${path} không tràn ngang`, async ({ page }) => {
       await page.goto(path);

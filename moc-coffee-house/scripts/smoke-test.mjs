@@ -29,12 +29,14 @@ const place = (body, key) =>
   });
 
 const checks = {
-  'Bốn trang chính mở được': async () => {
+  'Sáu trang chính mở được': async () => {
     for (const [path, text] of [
       ['/', 'Mộc Coffee House'],
       ['/lab', 'TRAFFIC INSIGHTS'],
       ['/san-loi', 'Tủ tiêu bản'],
       ['/chat-luong', 'Bảng điều khiển kiểm thử'],
+      ['/dot-bien', 'Phòng đột biến'],
+      ['/mat-mang', 'Phòng mất mạng'],
     ]) {
       const response = await get(path);
       assert.equal(response.status, 200, path);
@@ -54,6 +56,10 @@ const checks = {
   'Mô-đun, manifest và service worker đúng kiểu nội dung': async () => {
     for (const [path, type] of [
       ['/domain/shop-logic.mjs', /javascript/],
+      ['/domain/brew/recipe.mjs', /javascript/],
+      ['/orders/order-service.mjs', /javascript/],
+      ['/js/mutation-suite.js', /javascript/],
+      ['/data/mutation-lab.json', /json/],
       ['/js/shop.js', /javascript/],
       ['/sw.js', /javascript/],
       ['/manifest.webmanifest', /json/],

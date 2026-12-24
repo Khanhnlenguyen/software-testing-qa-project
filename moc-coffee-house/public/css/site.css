@@ -1,5 +1,6 @@
 /* Khung chung cho các trang của phòng kiểm thử: Săn lỗi và Chất lượng. */
 :root {
+  color-scheme: light;
   --page: #f2f5f0;
   --surface: #ffffff;
   --ink: #16281f;
@@ -7,15 +8,50 @@
   --line: #d3dcd2;
   --deep: #16281f;
   --deep-2: #20382c;
+  --soft: #e6ece4;
+  --field-line: #83958a;
   --accent: #0f6b4c;
+  --accent-hover: #0b553c;
+  --on-accent: #ffffff;
+  --star: #8f5f00;
+  --good-soft: #dcefe2;
+  --bad-soft: #fbe9e4;
+  --warn-soft: #fbf0d6;
+  --on-warn-soft: #5f3f00;
   --good: #1d7a3e;
   --bad: #b3331d;
   --warn: #8a5a00;
   --serif: 'Lora', Georgia, serif;
   --sans: 'Be Vietnam Pro', Arial, sans-serif;
 }
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #101813;
+  --surface: #18231d;
+  --ink: #e8f0e9;
+  --ink-2: #a9bbb0;
+  --line: #2c3b33;
+  --deep: #0a100d;
+  --deep-2: #1d2b24;
+  --soft: #22322a;
+  --field-line: #6b8074;
+  --accent: #5cc797;
+  --accent-hover: #7bd8ae;
+  --on-accent: #08150f;
+  --star: #f0b93e;
+  --good: #6fd59b;
+  --bad: #ff9c84;
+  --warn: #f0b93e;
+  --good-soft: #17402b;
+  --bad-soft: #46221a;
+  --warn-soft: #3d2f10;
+  --on-warn-soft: #ffe3a6;
+}
 * {
   box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
 }
 html {
   scroll-padding-top: 20px;
@@ -102,6 +138,7 @@ button {
 }
 .site-bar nav {
   display: flex;
+  margin-left: auto;
   gap: 4px;
   overflow-x: auto;
 }
@@ -120,7 +157,29 @@ button {
   border-color: #e0a021;
   color: #fff;
 }
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+}
+.theme-toggle svg {
+  width: 22px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+/* Phần do JavaScript vẽ chỉ hiện khi đã đủ, nên trang không bị xô lúc dữ liệu về. */
+main:not([data-ready]) .after-load {
+  display: none;
+}
 main {
+  /* Nội dung do JavaScript vẽ; giữ chỗ để chân trang không nhảy khi dữ liệu về. */
+  min-height: 100vh;
   max-width: 1240px;
   margin: 0 auto;
   padding: 0 24px;
@@ -152,15 +211,15 @@ main {
 .primary {
   border: 1px solid var(--accent);
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 .primary:hover:not(:disabled) {
-  background: #0b553c;
+  background: var(--accent-hover);
 }
 .primary:disabled {
   border-color: var(--line);
-  background: #e4eae3;
-  color: #5d6c63;
+  background: var(--soft);
+  color: var(--ink-2);
   cursor: not-allowed;
 }
 .secondary {
@@ -197,10 +256,13 @@ thead th {
 
 @media (max-width: 760px) {
   .site-bar {
-    flex-direction: column;
-    align-items: stretch;
+    flex-wrap: wrap;
     gap: 0;
     padding: 0 16px;
+  }
+  .site-bar nav {
+    order: 3;
+    width: 100%;
   }
   .site-brand {
     padding: 14px 0 6px;

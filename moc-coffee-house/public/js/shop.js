@@ -1,6 +1,8 @@
 import { normalizePromo, PROMOTIONS } from '/domain/promotions.mjs';
 import { itemKey, mergeOrderItems } from '/domain/shop-logic.mjs';
+import { initBrewBar } from './brew-bar.js';
 import { $, $$, icon, toast } from './dom.js';
+import { flyToCart, withTransition } from './effects.js';
 import './shop-checkout.js';
 import { closeCart, openCart, openDetail } from './shop-dialogs.js';
 import {
@@ -13,6 +15,8 @@ import {
 } from './shop-render.js';
 import { persistCart, persistSaved, productOf, restore, state } from './shop-state.js';
 import { trackOrder } from './shop-tracking.js';
+import { specimen } from './specimen.js';
+import { startSteam } from './steam.js';
 
 const STATIC_ICONS = {
   '#open-search': 'search',
@@ -118,11 +122,14 @@ function reorder(index) {
 
 /** Mỗi dòng gồm bộ chọn và việc cần làm; dòng khớp đầu tiên được thực hiện. */
 const CLICK_ACTIONS = [
-  ['[data-detail]', (node) => openDetail(node.dataset.detail, addItem)],
+  ['[data-detail]', (node) => openDetail(node.dataset.detail, addItem, node)],
   [
     '[data-add]',
-    (node) =>
-      addItem({ id: node.dataset.add, size: 'M', sugar: '50', ice: '100', note: '', qty: 1 }),
+    (node) => {
+      const item = { id: node.dataset.add, size: 'M', sugar: '50', ice: '100', note: '', qty: 1 };
+      if (!addItem(item)) return;
+      flyToCart(node.closest('.product-card').querySelector('img'), productOf(item.id).thumb);
+    },
   ],
   ['[data-save]', (node) => toggleSaved(node.dataset.save)],
   ['[data-delta]', (node) => changeQuantity(node.dataset.key, Number(node.dataset.delta))],
@@ -178,7 +185,7 @@ $('#reset-filter').addEventListener('click', () => {
   $('#menu-search').value = '';
   renderProducts();
 });
-window.addEventListener('hashchange', route);
+window.addEventListener('hashchange', () => withTransition(route));
 
 async function initialize() {
   for (const [selector, name] of Object.entries(STATIC_ICONS)) $(selector).innerHTML = icon(name);
@@ -189,6 +196,7 @@ async function initialize() {
     renderProducts();
     renderCart();
     renderCheckout();
+    initBrewBar({ products: state.products, onAdd: addItem });
   } catch (error) {
     console.warn('[Mộc] Không tải được thực đơn', error.message);
     const message =
@@ -196,6 +204,8 @@ async function initialize() {
     $('#featured-products').innerHTML = message;
     $('#menu-products').innerHTML = message;
   }
+  $('#room-bug').innerHTML = specimen('phi-giao-hang/1');
+  startSteam($('#steam'));
   route();
 }
 initialize();

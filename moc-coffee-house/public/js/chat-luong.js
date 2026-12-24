@@ -11,6 +11,7 @@ import {
   vi,
 } from './charts.js';
 import { $, $$ } from './dom.js';
+import { setupPulse } from './pulse.js';
 
 const LEVELS = ['Unit', 'API', 'E2E'];
 const LEVEL_NOTES = {
@@ -80,7 +81,8 @@ function renderGrowth({ releases }) {
     $('#growth'),
     releases.map(({ version, date, webCases }) => ({
       label: version,
-      note: date ? day(date) : 'Hiện tại',
+      // Khoảng trắng rộng 0 cho phép năm xuống dòng trên màn hình hẹp.
+      note: date ? day(date).replace(/(?=\d{4}$)/, '\u200b') : 'Hiện tại',
       value: webCases,
       tip: `${vi(webCases)} ca|Phiên bản ${version}`,
     })),
@@ -222,6 +224,25 @@ function renderLoad({ load }) {
         vi(level.failed),
         ...[level.meanMs, level.p50Ms, level.p95Ms, level.maxMs].map((ms) => `${vi(ms, 1)} ms`),
         vi(level.perSecond, 1),
+      ]),
+    ),
+  );
+}
+
+function renderLighthouse({ lighthouse }) {
+  const { pages, runs, version, measuredAt, target } = lighthouse;
+  $('#lighthouse-note').textContent =
+    `Trung vị của ${runs} lần chạy Lighthouse ${version} ngày ${day(measuredAt)} trên ${target}. Điểm Hiệu năng dao động theo máy đo.`;
+  $('#lighthouse').replaceChildren(
+    table(
+      ['Trang', 'Thiết bị', 'Hiệu năng', 'Tiếp cận', 'Thực hành tốt', 'SEO', 'LCP', 'TBT', 'CLS'],
+      pages.map((page) => [
+        page.title,
+        page.device === 'mobile' ? 'Điện thoại' : 'Máy tính',
+        ...[page.performance, page.accessibility, page.bestPractices, page.seo].map(String),
+        `${vi(page.lcpMs / 1000, 1)} giây`,
+        `${vi(page.tbtMs)} ms`,
+        vi(page.cls, 3),
       ]),
     ),
   );
@@ -378,6 +399,8 @@ async function initialize() {
   renderCoverage(data);
   renderMutation(data);
   renderLoad(data);
+  renderLighthouse(data);
+  setupPulse();
   renderLibrary(data, false);
   $('#library-table').replaceChildren(
     table(
@@ -397,5 +420,6 @@ async function initialize() {
     });
   renderDefects(data);
   setupExplorer(data);
+  $('main').dataset.ready = '';
 }
 initialize();

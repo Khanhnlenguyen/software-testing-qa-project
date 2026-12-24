@@ -10,12 +10,14 @@ const here = (path) => new URL(`../${path}`, import.meta.url);
 fs.rmSync(here('dist/'), { recursive: true, force: true });
 fs.cpSync(here('public/'), here('dist/'), { recursive: true });
 fs.cpSync(here('src/domain/'), here('dist/domain/'), { recursive: true });
+fs.cpSync(here('src/orders/'), here('dist/orders/'), { recursive: true });
 fs.copyFileSync(here('public/assets/icon-192.png'), here('dist/favicon.ico'));
 
 const rules = {
   '/*': SECURITY_HEADERS,
   '/assets/*': { 'Cache-Control': 'public, max-age=86400' },
   '/domain/*': { 'Content-Type': 'text/javascript; charset=utf-8' },
+  '/orders/*': { 'Content-Type': 'text/javascript; charset=utf-8' },
   '/manifest.webmanifest': { 'Content-Type': 'application/manifest+json; charset=utf-8' },
   '/sw.js': { 'Cache-Control': 'no-cache' },
 };

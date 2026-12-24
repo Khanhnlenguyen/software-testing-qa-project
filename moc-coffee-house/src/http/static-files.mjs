@@ -13,12 +13,15 @@ const PAGES = new Map([
   ['/lab', 'lab.html'],
   ['/san-loi', 'san-loi.html'],
   ['/chat-luong', 'chat-luong.html'],
+  ['/dot-bien', 'dot-bien.html'],
+  ['/mat-mang', 'mat-mang.html'],
 ]);
 const FOLDERS = [
   { pattern: /^\/((?:assets|data)\/[a-z0-9-]+\.(?:webp|png|svg|json|woff2|txt))$/, base: 'public' },
   { pattern: /^\/((?:js|css)\/[a-z0-9-]+\.(?:js|css))$/, base: 'public' },
   { pattern: /^\/(sw\.js|manifest\.webmanifest)$/, base: 'public' },
-  { pattern: /^\/(domain\/(?:bug-hunt\/)?[a-z-]+\.mjs)$/, base: 'src' },
+  { pattern: /^\/(orders\/[a-z-]+\.mjs)$/, base: 'src' },
+  { pattern: /^\/(domain\/(?:(?:bug-hunt|brew|network)\/)?[a-z-]+\.mjs)$/, base: 'src' },
 ];
 
 const MIME = {

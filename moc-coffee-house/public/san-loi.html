@@ -11,10 +11,12 @@
     <title>Săn lỗi · Trò chơi thiết kế ca kiểm thử</title>
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/assets/icon.svg" type="image/svg+xml" />
+    <script src="/js/theme.js"></script>
     <link rel="stylesheet" href="/css/fonts.css" />
     <link rel="stylesheet" href="/css/site.css" />
     <link rel="stylesheet" href="/css/san-loi.css" />
     <script type="module" src="/js/san-loi.js"></script>
+    <script type="module" src="/js/theme-toggle.js"></script>
     <script type="module" src="/js/pwa.js"></script>
   </head>
   <body>
@@ -23,12 +25,15 @@
       <a class="site-brand" href="/">mộc <small>Phòng kiểm thử</small></a>
       <nav aria-label="Các khu vực của dự án">
         <a href="/">Cửa hàng</a>
+        <a href="/dot-bien">Đột biến</a>
+        <a href="/mat-mang">Mất mạng</a>
         <a href="/san-loi" aria-current="page">Săn lỗi</a>
         <a href="/chat-luong">Chất lượng</a>
         <a href="/lab">DevTools Lab</a>
       </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button"></button>
     </header>
-    <main>
+    <main id="content">
       <section class="intro">
         <div>
           <h1>Săn lỗi</h1>
@@ -37,15 +42,15 @@
             nói trước kết quả đúng rồi chạy. Lỗi lộ ra khi chương trình trả lời khác bạn.
           </p>
         </div>
-        <dl class="score" id="score"></dl>
+        <dl class="score after-load" id="score"></dl>
       </section>
-      <div class="game" id="game">
+      <div class="game after-load" id="game">
         <nav class="levels" aria-label="Danh sách màn chơi">
           <ol id="levels"></ol>
         </nav>
         <article class="level" id="level" aria-live="polite"></article>
       </div>
-      <section class="cabinet" aria-labelledby="cabinet-title">
+      <section class="cabinet after-load" aria-labelledby="cabinet-title">
         <div class="cabinet-head">
           <h2 id="cabinet-title">Tủ tiêu bản</h2>
           <p id="cabinet-note"></p>

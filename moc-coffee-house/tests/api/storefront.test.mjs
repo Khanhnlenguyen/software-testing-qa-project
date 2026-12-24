@@ -41,6 +41,8 @@ describe('Trang và tài nguyên tĩnh', () => {
       '/sw.js',
       '/domain/shop-logic.mjs',
       '/domain/bug-hunt/engine.mjs',
+      '/domain/brew/recipe.mjs',
+      '/orders/order-service.mjs',
     ]) {
       const response = await app.get(file);
       assert.equal(response.status, 200, file);
@@ -60,6 +62,8 @@ describe('Trang và tài nguyên tĩnh', () => {
   for (const [id, page, text] of [
     ['AP28', '/san-loi', 'Tủ tiêu bản'],
     ['AP29', '/chat-luong', 'Chất lượng'],
+    ['AP40', '/dot-bien', 'Phòng đột biến'],
+    ['AP41', '/mat-mang', 'Phòng mất mạng'],
   ])
     test(`${id} [RQ01] Trang ${page} được phục vụ`, async () => {
       const response = await app.get(page);
@@ -68,7 +72,15 @@ describe('Trang và tài nguyên tĩnh', () => {
     });
   test('AP30 [RQ01] Mọi liên kết và tài nguyên trong các trang đều tồn tại', async () => {
     const seen = new Set();
-    for (const page of ['/', '/lab', '/san-loi', '/chat-luong', '/khong-co']) {
+    for (const page of [
+      '/',
+      '/lab',
+      '/san-loi',
+      '/chat-luong',
+      '/dot-bien',
+      '/mat-mang',
+      '/khong-co',
+    ]) {
       const html = await (await app.get(page)).text();
       for (const [, link] of html.matchAll(/(?:href|src|srcset)="(\/[^"#]*)/g)) seen.add(link);
     }
@@ -76,7 +88,16 @@ describe('Trang và tài nguyên tĩnh', () => {
     for (const link of seen) assert.equal((await app.get(link)).status, 200, link);
   });
   test('AP31 [RQ01] Mọi mô-đun được import trong trình duyệt đều tải được', async () => {
-    const queue = ['/js/shop.js', '/js/san-loi.js', '/js/chat-luong.js', '/js/pwa.js'];
+    const queue = [
+      '/js/shop.js',
+      '/js/san-loi.js',
+      '/js/chat-luong.js',
+      '/js/dot-bien.js',
+      '/js/mat-mang.js',
+      '/js/theme.js',
+      '/js/theme-toggle.js',
+      '/js/pwa.js',
+    ];
     const seen = new Set();
     while (queue.length) {
       const file = queue.pop();
@@ -84,7 +105,7 @@ describe('Trang và tài nguyên tĩnh', () => {
       seen.add(file);
       const response = await app.get(file);
       assert.equal(response.status, 200, file);
-      const imports = (await response.text()).matchAll(/from '([^']+)'|import '([^']+)'/g);
+      const imports = (await response.text()).matchAll(/from '([^']+)'|import\(?\s*'([^']+)'/g);
       for (const [, first, second] of imports)
         queue.push(new URL(first ?? second, `http://x${file}`).pathname);
     }
@@ -132,7 +153,7 @@ describe('Ứng dụng web cài được', () => {
       assert.ok(shell.has(file), `Service worker thiếu ${file}`);
       if (file.endsWith('.css')) continue;
       const source = await (await app.get(file)).text();
-      for (const [, first, second] of source.matchAll(/from '([^']+)'|import '([^']+)'/g))
+      for (const [, first, second] of source.matchAll(/from '([^']+)'|import\(?\s*'([^']+)'/g))
         queue.push(new URL(first ?? second, `http://x${file}`).pathname);
     }
   });
