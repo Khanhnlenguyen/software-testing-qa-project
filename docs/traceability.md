@@ -2,28 +2,32 @@
 
 > Tệp này do `npm run docs:catalog` sinh ra từ kết quả chạy thật. Không sửa tay.
 
-Tổng cộng **329 ca** phủ **17 yêu cầu**. Danh sách chi tiết nằm trong [test-catalog.csv](test-catalog.csv).
+Tổng cộng **441 ca** phủ **21 yêu cầu**. Danh sách chi tiết nằm trong [test-catalog.csv](test-catalog.csv).
 
 | Yêu cầu | Nội dung | Unit | API | E2E | Tổng |
 | --- | --- | :---: | :---: | :---: | :---: |
-| RQ01 | Danh mục 6 món, tìm kiếm không dấu, lọc, sắp xếp và tài nguyên tải đúng | 6 | 11 | 2 | 19 |
+| RQ01 | Danh mục 6 món, tìm kiếm không dấu, lọc, sắp xếp và tài nguyên tải đúng | 6 | 13 | 2 | 21 |
 | RQ02 | Giá theo size, tùy chọn hợp lệ, mỗi tùy chọn 1–10 ly, tối đa 50 dòng | 20 | 1 | 2 | 23 |
 | RQ03 | Ba mã ưu đãi MOC10, CHIEU20, FREESHIP đúng điều kiện; phí giao 15.000 đồng, miễn từ 200.000 đồng | 42 | 1 | 7 | 50 |
 | RQ04 | Xác thực thông tin khách và nội dung JSON | 22 | 8 | 1 | 31 |
 | RQ05 | Tạo đơn, chống tạo trùng, giao hàng hoặc nhận tại quầy | 18 | 12 | 3 | 33 |
 | RQ06 | Lịch sử đơn, đặt lại và khôi phục giỏ từ trình duyệt | 11 | – | 3 | 14 |
-| RQ07 | Thực nghiệm tải ở mức 1, 10, 30 luồng và lưu kết quả đúng cấu trúc | – | 4 | – | 4 |
+| RQ07 | Thực nghiệm tải ở mức 1, 10, 30 luồng và lưu kết quả đúng cấu trúc | – | 6 | – | 6 |
 | RQ08 | Máy chủ không sập trước yêu cầu sai và trả mã trạng thái đúng nghĩa | 1 | 11 | 2 | 14 |
 | RQ09 | Phản hồi API khớp đặc tả OpenAPI | – | 9 | – | 9 |
 | RQ10 | Bảo mật cơ bản: tiêu đề HTTP, chống chèn mã, không lộ tệp và thông tin cá nhân | 3 | 3 | 1 | 7 |
-| RQ11 | Khả năng tiếp cận theo WCAG 2.2 mức AA và dùng được bằng bàn phím | – | – | 14 | 14 |
-| RQ12 | Bố cục dùng được từ 320 px đến màn hình máy tính | – | – | 8 | 8 |
-| RQ13 | Theo dõi đơn theo mã, hành trình tự chuyển trạng thái, hủy được trước khi pha chế | 34 | 5 | 6 | 45 |
+| RQ11 | Khả năng tiếp cận theo WCAG 2.2 mức AA và dùng được bằng bàn phím | – | – | 17 | 17 |
+| RQ12 | Bố cục dùng được từ 320 px đến màn hình máy tính | – | – | 11 | 11 |
+| RQ13 | Theo dõi đơn theo mã, hành trình tự chuyển trạng thái, hủy được trước khi pha chế | 34 | 6 | 6 | 46 |
 | RQ14 | Cài như ứng dụng, xem thực đơn và giỏ hàng khi mất mạng | – | 2 | 4 | 6 |
-| RQ15 | Trò chơi Săn lỗi: mọi màn đều giải được, chấm điểm đúng luật, giữ tiến độ | 32 | – | 7 | 39 |
-| RQ16 | Trang Chất lượng hiển thị đúng số liệu đo thật và tra cứu được mọi ca kiểm thử | – | – | 6 | 6 |
+| RQ15 | Trò chơi Săn lỗi: mọi màn đều giải được, chấm điểm đúng luật, giữ tiến độ | 41 | – | 8 | 49 |
+| RQ16 | Trang Chất lượng hiển thị đúng số liệu đo thật và tra cứu được mọi ca kiểm thử | 5 | – | 6 | 11 |
 | RQ17 | Bản đám mây hoạt động giống máy chủ cục bộ và không mở tuyến đo tải | – | 7 | – | 7 |
-| **Tổng** |  | **189** | **74** | **66** | **329** |
+| RQ18 | Quầy pha: ly nước 3D phản ánh đúng size, độ ngọt, lượng đá theo vật lý; thiếu WebGL vẫn đặt được món | 32 | – | 8 | 40 |
+| RQ19 | Phòng đột biến: chạy bộ kiểm thử thật trong trình duyệt và khớp kết quả Stryker | 5 | 3 | 6 | 14 |
+| RQ20 | Phòng mất mạng: mô phỏng đúng xác suất, giữ khóa chống trùng thì không bao giờ quá một đơn | 18 | – | 4 | 22 |
+| RQ21 | Giao diện sáng và tối, tôn trọng thiết lập hệ thống và chế độ giảm chuyển động | – | – | 10 | 10 |
+| **Tổng** |  | **258** | **82** | **101** | **441** |
 
 ## Ca kiểm thử theo yêu cầu
 
@@ -35,6 +39,8 @@ Tổng cộng **329 ca** phủ **17 yêu cầu**. Danh sách chi tiết nằm tr
 - `AP29` API: Trang /chat-luong được phục vụ
 - `AP30` API: Mọi liên kết và tài nguyên trong các trang đều tồn tại
 - `AP31` API: Mọi mô-đun được import trong trình duyệt đều tải được
+- `AP40` API: Trang /dot-bien được phục vụ
+- `AP41` API: Trang /mat-mang được phục vụ
 - `API01` API: Trang chủ được phục vụ
 - `API02` API: Danh mục có 6 sản phẩm
 - `API03` API: Mọi ảnh trong danh mục tải được
@@ -220,6 +226,8 @@ Tổng cộng **329 ca** phủ **17 yêu cầu**. Danh sách chi tiết nằm tr
 - `AP19` API: Chưa chạy kịch bản nào thì trạng thái là idle
 - `AP20` API: Từ chối mức đồng thời ngoài 1, 10, 30
 - `AP21` API: Chạy 10 luồng, chặn kịch bản thứ hai và lưu kết quả
+- `AP42` API: Lệnh npm run load chạy trọn 9 lượt và ghi tệp tổng hợp
+- `AP43` API: Lượt mới bắt đầu ngay khi lượt trước vừa xong vẫn hoàn tất
 - `BN29` API: Danh sách kết quả bỏ qua tệp tổng hợp
 
 ### RQ08. Máy chủ không sập trước yêu cầu sai và trả mã trạng thái đúng nghĩa
@@ -277,17 +285,23 @@ Tổng cộng **329 ca** phủ **17 yêu cầu**. Danh sách chi tiết nằm tr
 - `AX12` E2E: Trò chơi Săn lỗi không có vi phạm ở cả hai chế độ
 - `AX13` E2E: Trang Chất lượng không có vi phạm
 - `AX14` E2E: Trang theo dõi có đơn không có vi phạm
+- `AX15` E2E: Quầy pha không có vi phạm với món phông sáng lẫn phông tối
+- `AX16` E2E: Phòng đột biến không có vi phạm trước và sau khi cấy lỗi
+- `AX17` E2E: Phòng mất mạng không có vi phạm
 
 ### RQ12. Bố cục dùng được từ 320 px đến màn hình máy tính
 
 - `PF01` E2E: Trang chủ tải dưới 850 KB và không xô lệch bố cục
 - `PF02` E2E: Không trang nào tải tài nguyên từ máy chủ bên ngoài
+- `PF03` E2E: Các phòng kiểm thử không xô lệch bố cục khi dữ liệu về
 - `RS01` E2E: Không trang nào tràn ngang
 - `RS02` E2E: Điều hướng tới Ưu đãi được trên mọi khổ màn hình
 - `RS03` E2E: Trang /lab không tràn ngang
 - `RS04` E2E: Trang /san-loi không tràn ngang
 - `RS05` E2E: Trang /chat-luong không tràn ngang
 - `RS06` E2E: Trang /duong-dan-la không tràn ngang
+- `RS07` E2E: Trang /dot-bien không tràn ngang
+- `RS08` E2E: Trang /mat-mang không tràn ngang
 
 ### RQ13. Theo dõi đơn theo mã, hành trình tự chuyển trạng thái, hủy được trước khi pha chế
 
@@ -304,6 +318,7 @@ Tổng cộng **329 ca** phủ **17 yêu cầu**. Danh sách chi tiết nằm tr
 - `E221` E2E: Mã sai dạng và mã không tồn tại được báo khác nhau
 - `KV04` Unit: Kho bộ nhớ giữ thời điểm hủy đầu tiên
 - `KV14` Unit: Kho Netlify Blobs giữ thời điểm hủy đầu tiên
+- `MB01` API: Mọi chuỗi đặt, gửi lại, hủy, tra cứu và chờ đều khớp mô hình
 - `OI01` Unit: Cùng khóa luôn cho cùng mã, khác khóa cho mã khác
 - `OI02` Unit: Mã dùng đều cả 32 ký tự của bảng chữ cái
 - `OI03` Unit: Hiểu mã gõ tay "MOC-8SPK6-1MYBQ"
@@ -380,6 +395,15 @@ Tổng cộng **329 ca** phủ **17 yêu cầu**. Danh sách chi tiết nằm tr
 - `BH30` Unit: Cấp bậc đổi đúng tại từng mốc sao
 - `BH31` Unit: Giá trị ở đúng hai mép của ô nhập được chấp nhận, khoảng trắng bị bỏ
 - `BH32` Unit: Kết luận của ca trùng với tên lớp hiển thị trên giao diện
+- `BH33` Unit: Ngày đổi lúc nửa đêm giờ Việt Nam
+- `BH34` Unit: Cùng ngày thì ai cũng gặp cùng màn và cùng biến thể
+- `BH35` Unit: Mười ngày liên tiếp đi qua đủ mười màn, kể cả ngày trước mốc đầu
+- `BH36` Unit: Biến thể luôn tồn tại và trong một năm mọi biến thể đều được dùng
+- `BH37` Unit: Chơi ngày kế tiếp thì chuỗi tăng, bỏ một ngày thì tính lại từ 1
+- `BH38` Unit: Chơi lại trong ngày chỉ giữ số sao cao nhất
+- `BH39` Unit: Chuỗi còn sống tới hết ngày hôm sau
+- `BH40` Unit: Dữ liệu hỏng trong trình duyệt trở về trạng thái trống
+- `BH41` Unit: Lịch 30 ngày đầu cố định, bản cập nhật không được đổi lỗi giữa ngày
 - `GM01` E2E: Tìm ra lỗi nhận 11 ly, được ba sao và ghim tiêu bản
 - `GM02` E2E: Đoán sai kết quả mong đợi thì không được tính và mất một sao
 - `GM03` E2E: Chế độ thiết kế chấm điểm như kiểm thử đột biến
@@ -387,6 +411,7 @@ Tổng cộng **329 ca** phủ **17 yêu cầu**. Danh sách chi tiết nằm tr
 - `GM05` E2E: Nhập thiếu hoặc ngoài miền được nhắc và không tốn lượt
 - `GM06` E2E: Chơi trọn một màn chỉ bằng bàn phím
 - `GM07` E2E: Chuyển màn bằng danh sách và nút màn tiếp theo
+- `GM08` E2E: Lỗi của ngày: ai cũng gặp cùng một lỗi, bắt được thì tính chuỗi ngày
 
 ### RQ16. Trang Chất lượng hiển thị đúng số liệu đo thật và tra cứu được mọi ca kiểm thử
 
@@ -396,6 +421,11 @@ Tổng cộng **329 ca** phủ **17 yêu cầu**. Danh sách chi tiết nằm tr
 - `QD04` E2E: Nhấn một ô truy vết thì danh sách lọc đúng ô đó
 - `QD05` E2E: Chuyển giữa thư viện gốc và bản sửa
 - `QD06` E2E: Đưa chuột hoặc bàn phím vào cột đều thấy số liệu
+- `SS01` Unit: P95 của 100 mẫu là mẫu nhỏ thứ 95, không phụ thuộc thứ tự đo
+- `SS02` Unit: Không làm đổi thứ tự mảng đầu vào
+- `SS03` Unit: So sánh theo giá trị số, không theo chữ
+- `SS04` Unit: Ít nhất tỉ lệ yêu cầu số mẫu không vượt quá phân vị
+- `SS05` Unit: Từ chối mảng rỗng và phân vị ngoài khoảng
 
 ### RQ17. Bản đám mây hoạt động giống máy chủ cục bộ và không mở tuyến đo tải
 
@@ -406,3 +436,101 @@ Tổng cộng **329 ca** phủ **17 yêu cầu**. Danh sách chi tiết nằm tr
 - `CL05` API: Health báo đúng môi trường và khớp đặc tả
 - `CL06` API: Đám mây và máy chủ cục bộ trả lời giống nhau với cùng yêu cầu
 - `CL07` API: Yêu cầu không có nội dung được trả lời 400 thay vì lỗi 500
+
+### RQ18. Quầy pha: ly nước 3D phản ánh đúng size, độ ngọt, lượng đá theo vật lý; thiếu WebGL vẫn đặt được món
+
+- `BR01` Unit: Thể tích theo công thức khớp phép cộng từng lát mỏng
+- `BR02` Unit: Mực nước là hàm ngược của thể tích
+- `BR03` Unit: Đá làm nước dâng đúng bằng 91,7% thể tích của nó
+- `BR04` Unit: Không lựa chọn nào làm tràn ly
+- `BR05` Unit: Số viên đá và lượng nước đúng theo cỡ ly
+- `BR06` Unit: Espresso nóng dùng ly nhỏ, có đá thì đổi ly và hết nóng
+- `BR07` Unit: Độ ngọt quy về khoảng 0 tới 1
+- `BR08` Unit: Từ chối size không có trên thực đơn
+- `BR09` Unit: Từ chối sugar không có trên thực đơn
+- `BR10` Unit: Từ chối ice không có trên thực đơn
+- `BR11` Unit: Phần chìm bằng 0 khi ở trên mặt nước, một nửa khi tâm ngang mặt, 1 khi ngập
+- `BR12` Unit: Một viên đá thả tự do nổi với đúng 91,7% thể tích chìm
+- `BR13` Unit: Cùng hạt giống cho cùng chuyển động, khác hạt giống thì khác
+- `BR14` Unit: Đá không bao giờ xuyên thành ly hay đáy ly, kể cả khi khuấy mạnh
+- `BR15` Unit: Hệ tự lắng xuống và các viên không chồng lên nhau
+- `BR16` Unit: Khuấy làm đá quay quanh trục theo đúng chiều
+- `BR17` Unit: Ly không đá không gây lỗi
+- `BW01` E2E: Đổi tùy chọn thì giá, lượng nước và mực nước đổi theo
+- `BW02` E2E: Món thêm từ quầy pha giữ đúng mọi tùy chọn trong giỏ
+- `BW03` E2E: Món gợi ý và lời chào theo giờ Việt Nam
+- `BW04` E2E: Không có WebGL thì hiện ảnh món và vẫn đặt được
+- `BW05` E2E: Chọn món, tùy chọn và khuấy được chỉ bằng bàn phím
+- `BW06` E2E: Worker vẽ ly không mở được thì chuyển về luồng chính
+- `DP01` Unit: 00:00 gợi ý món của buổi late
+- `DP02` Unit: 04:59 gợi ý món của buổi late
+- `DP03` Unit: 05:00 gợi ý món của buổi morning
+- `DP04` Unit: 10:59 gợi ý món của buổi morning
+- `DP05` Unit: 11:00 gợi ý món của buổi noon
+- `DP06` Unit: 13:59 gợi ý món của buổi noon
+- `DP07` Unit: 14:00 gợi ý món của buổi afternoon
+- `DP08` Unit: 16:59 gợi ý món của buổi afternoon
+- `DP09` Unit: 17:00 gợi ý món của buổi evening
+- `DP10` Unit: 21:59 gợi ý món của buổi evening
+- `DP11` Unit: 22:00 gợi ý món của buổi late
+- `DP12` Unit: 23:59 gợi ý món của buổi late
+- `DP13` Unit: Lời chào nhắc CHIEU20 đúng vào lúc mã dùng được
+- `DP14` Unit: Món gợi ý luôn có trên thực đơn và buổi nào cũng có lời chào
+- `DP15` Unit: Khuya không gợi ý món có cà phê
+- `GL01` E2E: Mỗi món có màu nước riêng và khác với phông phía sau
+- `GL02` E2E: Nhiều đường hơn thì lớp sữa dâng cao hơn
+
+### RQ19. Phòng đột biến: chạy bộ kiểm thử thật trong trình duyệt và khớp kết quả Stryker
+
+- `ML01` Unit: So sánh sâu cho cùng kết luận trên 3.000 cặp ngẫu nhiên
+- `ML02` Unit: Các kiểu đặc biệt cũng được so sánh đúng
+- `ML03` Unit: throws nhận lớp lỗi, biểu thức và đối tượng mô tả như bản gốc
+- `ML04` Unit: rejects chấp nhận cả promise lẫn hàm bất đồng bộ
+- `ML05` Unit: ok, match và doesNotThrow giữ nguyên ý nghĩa
+- `ML06` API: Mã hiển thị trên trang trùng từng ký tự với mã máy chủ đang phát
+- `ML07` API: Mọi ca đều đạt trên mã gốc và mọi đột biến đều có ca đi qua
+- `ML08` API: Chạy đủ mọi đột biến cho kết quả khớp Stryker theo từng tệp
+- `MT01` E2E: Bộ kiểm thử thật chạy xong trong trình duyệt và đạt hết
+- `MT02` E2E: Cấy lỗi ở ngưỡng miễn phí giao hàng thì đúng ca giá trị biên báo động
+- `MT03` E2E: Chạy lại trên mã gốc xóa hết dấu vết của lỗi vừa cấy
+- `MT04` E2E: Cấy tất cả cho kết quả khớp Stryker và giải thích từng chỗ sống sót
+- `MT05` E2E: Dừng giữa chừng được và chạy tiếp được
+- `MT06` E2E: Mở một dòng bằng bàn phím và chọn đột biến trong đó
+
+### RQ20. Phòng mất mạng: mô phỏng đúng xác suất, giữ khóa chống trùng thì không bao giờ quá một đơn
+
+- `MN01` E2E: Rớt câu trả lời: giữ khóa một đơn, không giữ khóa hai đơn
+- `MN02` E2E: Rớt yêu cầu thì cả hai cách đều chỉ có một đơn
+- `MN03` E2E: Một nghìn khách: giữ khóa không trùng đơn nào, tổng số khách luôn đủ
+- `MN04` E2E: Dự báo lý thuyết đổi theo thanh trượt
+- `NW01` Unit: Mạng tốt: một lần gửi, một đơn, có xác nhận
+- `NW02` Unit: Rớt yêu cầu: máy chủ chưa ghi gì, lần sau mới ghi
+- `NW03` Unit: Rớt câu trả lời: giữ khóa thì lần gửi lại nhận về đơn cũ
+- `NW04` Unit: Rớt câu trả lời: đổi khóa mỗi lần gửi thì sinh đơn trùng
+- `NW05` Unit: Hết lượt gửi mà chưa có xác nhận thì dừng và báo chưa xác nhận
+- `NW06` Unit: Với dịch vụ đơn hàng thật, giữ khóa thì không bao giờ quá một đơn
+- `NW07` Unit: Mốc thời gian không bao giờ lùi và mọi gói đều tới sau khi gửi
+- `NW08` Unit: Phân phối lý thuyết khớp phép liệt kê mọi khả năng
+- `NW09` Unit: Mô phỏng 20.000 khách lệch lý thuyết không quá 4 độ lệch chuẩn
+- `NW10` Unit: Vận mạng đủ số lần gửi và thời gian đi nằm trong khoảng cho phép
+- `NW11` Unit: Từ chối tỉ lệ rớt âm
+- `NW12` Unit: Từ chối tỉ lệ rớt bằng 1
+- `NW13` Unit: Từ chối tỉ lệ rớt không phải số
+- `NW14` Unit: Từ chối số lần gửi lại âm
+- `NW15` Unit: Từ chối số lần gửi lại vượt 5
+- `NW16` Unit: Từ chối số lần gửi lại lẻ
+- `NW17` Unit: Nhận cả hai đầu của khoảng cho phép
+- `NW18` Unit: Bảng đếm giữ chỗ cho giá trị không xuất hiện
+
+### RQ21. Giao diện sáng và tối, tôn trọng thiết lập hệ thống và chế độ giảm chuyển động
+
+- `AX18` E2E: Giao diện tối không có vi phạm trên mọi trang của cửa hàng
+- `AX19` E2E: Giao diện tối không có vi phạm trong các phòng kiểm thử
+- `MV01` E2E: Thêm món thì ảnh bay vào giỏ rồi tự dọn khỏi trang
+- `MV02` E2E: Số tiền chạy tới đúng giá cuối cùng
+- `MV03` E2E: Mở chi tiết bằng chuyển cảnh vẫn ra đúng món và đóng được
+- `MV04` E2E: Sơ đồ gói tin phát hết thì hiện kết luận
+- `TH01` E2E: Lần đầu mở theo đúng thiết lập của hệ thống
+- `TH02` E2E: Lựa chọn tay được nhớ qua lần tải lại và giữa các trang
+- `TH03` E2E: Giao diện được chọn trước khi trang vẽ khung hình đầu
+- `TH04` E2E: Trình duyệt chặn bộ nhớ thì nút đổi giao diện vẫn chạy

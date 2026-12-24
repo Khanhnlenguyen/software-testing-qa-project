@@ -34,6 +34,10 @@ jobs:
       - run: npm run test:coverage
       - name: Số liệu trên trang Chất lượng khớp tài liệu
         run: npm run quality:check
+      - name: Dữ liệu Phòng đột biến khớp mã nguồn và bộ kiểm thử
+        run: npm run mutation-lab:check
+      - name: Biểu đồ trong README khớp số liệu
+        run: npm run readme:check
       - name: Dựng được bản triển khai
         run: npm run build
 

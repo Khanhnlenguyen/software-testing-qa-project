@@ -1,7 +1,20 @@
 {
   "releases": [
-    { "version": "1.0", "date": "2026-10-30", "webCases": 70 },
-    { "version": "2.0", "date": "2026-12-23", "webCases": 168 }
+    {
+      "version": "1.0",
+      "date": "2026-10-30",
+      "webCases": 70
+    },
+    {
+      "version": "2.0",
+      "date": "2026-12-23",
+      "webCases": 168
+    },
+    {
+      "version": "3.0",
+      "date": "2026-12-24",
+      "webCases": 329
+    }
   ],
   "defects": [
     {
@@ -84,6 +97,33 @@
       "found": "2.0",
       "fixed": "3.0",
       "guards": ["SY03"]
+    },
+    {
+      "id": "BUG-10",
+      "severity": "Trung bình",
+      "title": "Trang Săn lỗi và Chất lượng xô lệch khi dữ liệu về",
+      "technique": "Đo hiệu năng",
+      "found": "3.0",
+      "fixed": "4.0",
+      "guards": ["PF03"]
+    },
+    {
+      "id": "BUG-11",
+      "severity": "Thấp",
+      "title": "Lệnh npm run load không khởi động được",
+      "technique": "Chạy lại theo tài liệu",
+      "found": "3.0",
+      "fixed": "4.0",
+      "guards": ["AP42"]
+    },
+    {
+      "id": "BUG-12",
+      "severity": "Trung bình",
+      "title": "Lượt đo tải mới bị báo lỗi khi bắt đầu ngay sau lượt trước",
+      "technique": "Chạy kèm đo độ phủ",
+      "found": "3.0",
+      "fixed": "4.0",
+      "guards": ["AP43"]
     }
   ],
   "library": {

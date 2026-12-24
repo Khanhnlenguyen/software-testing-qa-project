@@ -2,7 +2,7 @@
 
 ## Mộc Coffee House
 
-Các lỗi BUG-02 đến BUG-08 được tái hiện trên phiên bản 1.0 và đã sửa ở phiên bản 2.0. Bộ 70 ca của phiên bản 1.0 không phát hiện lỗi nào trong số này. BUG-09 nằm trong chính bộ test của phiên bản 2.0.
+Các lỗi BUG-02 đến BUG-08 được tái hiện trên phiên bản 1.0 và đã sửa ở phiên bản 2.0. Bộ 70 ca của phiên bản 1.0 không phát hiện lỗi nào trong số này. BUG-09 nằm trong chính bộ test của phiên bản 2.0. Ba lỗi BUG-10 đến BUG-12 đã có mặt trên phiên bản 3.0 và được sửa ở phiên bản 4.0.
 
 Bảng dưới cũng có ở dạng dữ liệu trong [defects.json](defects.json). Lệnh `npm run quality` báo lỗi nếu một ca chặn không còn tồn tại.
 
@@ -17,6 +17,9 @@ Bảng dưới cũng có ở dạng dữ liệu trong [defects.json](defects.jso
 | BUG-07 | Thấp | Thiếu tiêu đề bảo mật, nhận sai phương thức và Content-Type | `AP13`, `AP14`, `AP17` |
 | BUG-08 | Thấp | `/api/load` đọc nội dung không giới hạn | `AP22` |
 | BUG-09 | Trung bình | Ca C# `SY03` luôn đạt mà không kiểm tra gì | `SY03` |
+| BUG-10 | Trung bình | Trang Săn lỗi và Chất lượng xô lệch khi dữ liệu về | `PF03` |
+| BUG-11 | Thấp | Lệnh `npm run load` không khởi động được | `AP42` |
+| BUG-12 | Trung bình | Lượt đo tải mới bị báo lỗi khi bắt đầu ngay sau lượt trước | `AP43` |
 
 ### BUG-01. Lab hiển thị `undefined / undefined`
 
@@ -69,6 +72,24 @@ Bảng dưới cũng có ở dạng dữ liệu trong [defects.json](defects.jso
 - **Nguyên nhân:** Phần mô tả kỹ thuật có dấu phẩy, `Ví dụ trong đề bài, độ dài lẻ`. Bộ đọc CSV tách thành hai cột, cột mã lỗi nhận nhầm một đoạn chữ. Ca bị coi là "lỗi đã biết", mà ca loại này đạt khi kết quả khác mong đợi.
 - **Cách phát hiện:** Chạy cùng dữ liệu trên bản thư viện viết lại. Bản đúng đặc tả mà vẫn trượt `SY03` thì dữ liệu của ca đó sai.
 - **Cách sửa:** Sửa dòng dữ liệu và cho bộ đọc CSV từ chối mọi dòng thừa cột hoặc có mã lỗi không theo mẫu `LIB-xx`.
+
+### BUG-10. Trang xô lệch khi dữ liệu về
+
+- **Hiện tượng:** Trên bản 3.0 đang chạy công khai, Lighthouse đo độ xô lệch bố cục (CLS) 0,90 ở trang Săn lỗi và 0,40 đến 0,54 ở trang Chất lượng, trong khi ngưỡng tốt là 0,1. Người đọc thấy nội dung nhảy xuống đúng lúc định bấm.
+- **Nguyên nhân:** Khung trống hiện ra trước, rồi bị phần dữ liệu tải sau ở phía trên đẩy xuống. Ca `PF01` đã đo chỉ số này nhưng chỉ trên trang chủ.
+- **Cách sửa:** Phần nội dung do JavaScript vẽ chỉ hiện khi đã đủ. Ca `PF03` đo cả bốn trang của phòng kiểm thử.
+
+### BUG-11. Lệnh đo tải không khởi động được
+
+- **Tái hiện:** Chạy `npm run load` trên phiên bản 3.0. Node.js báo `ERR_MODULE_NOT_FOUND`.
+- **Nguyên nhân:** Thư mục `src/load` được đổi tên thành `src/lab` khi tách mã, còn kịch bản đo tải vẫn trỏ tới tên cũ. Không ca nào chạy kịch bản này.
+- **Cách sửa:** Sửa đường dẫn. Ca `AP42` chạy trọn kịch bản với 5 yêu cầu mỗi lượt.
+
+### BUG-12. Lượt đo tải bị lượt trước làm hỏng
+
+- **Hiện tượng:** Bắt đầu lượt mới ngay khi lượt trước báo xong thì lượt mới chuyển sang trạng thái lỗi dù vẫn đang chạy. Lỗi lộ ra khi `AP42` chạy kèm công cụ đo độ phủ, vì tiến trình con lúc đó thoát chậm hơn.
+- **Nguyên nhân:** Tiến trình con gửi kết quả trước, thoát sau. Sự kiện thoát tới muộn được gán nhầm cho lượt đang chạy.
+- **Cách sửa:** Mỗi lượt chỉ xử lý sự kiện thoát của chính nó. `AP43` bắt đầu ba lượt nối nhau không nghỉ nên tái hiện được lỗi ở mọi lần chạy.
 
 ## Thư viện MethodLibrary
 

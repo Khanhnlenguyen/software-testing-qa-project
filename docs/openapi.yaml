@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Mộc Coffee House API
-  version: 3.0.0
+  version: 4.0.0
   description: >
     API của website đặt đồ uống mô phỏng. Không thu tiền, không giao hàng. Tên, điện thoại và
     địa chỉ chỉ được kiểm tra định dạng, không được lưu; phần còn lại của đơn bị xóa sau 24 giờ.

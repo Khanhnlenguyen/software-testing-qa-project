@@ -1,5 +1,32 @@
 # Nhật ký thay đổi
 
+## 4.0.0 – 24/12/2026
+
+### Thêm
+
+- Quầy pha trên trang chủ: ly nước 3D vẽ bằng WebGL, đổi theo món, cỡ ly, độ ngọt và lượng đá; rót, khuấy và có âm thanh tự tổng hợp. Phần vẽ chạy trong Web Worker
+- Phòng đột biến: cấy 506 lỗi vào mã nguồn thật và chạy 150 ca unit test ngay trong trình duyệt, đối chiếu với Stryker
+- Phòng mất mạng: sơ đồ gói tin, so sánh có và không có khóa chống trùng, mô phỏng 1.000 khách và đối chiếu lý thuyết
+- Lỗi của ngày trong trò Săn lỗi, kèm chuỗi ngày và kết quả để chia sẻ
+- Giao diện tối cho cửa hàng và các phòng kiểm thử
+- Món gợi ý theo buổi trong ngày, nhắc đúng khung giờ của mã `CHIEU20`
+- Trang Chất lượng: đo máy chủ ngay lúc xem và điểm Lighthouse của từng trang
+- Kiểm thử dựa trên mô hình, kiểm thử thống kê, kiểm tra màu của ly nước đã vẽ
+
+### Thay đổi
+
+- Bộ kiểm thử web tăng từ 329 lên 441 ca, phủ 21 yêu cầu
+- Trang chủ, trang điều hướng và toàn bộ màu sắc được làm lại theo một bộ biến chung
+- Ảnh món nở ra thành trang chi tiết, món vừa thêm bay vào giỏ; người bật giảm chuyển động không thấy các hiệu ứng này
+- Đo tải được chạy lại trên phiên bản 4.0
+- README có thêm 13 biểu đồ sinh từ số liệu và từ chính mã nguồn, mỗi hình một bản sáng và một bản tối; CI báo lỗi khi hình cũ hơn số liệu
+
+### Sửa
+
+- BUG-10: trang Săn lỗi và Chất lượng xô lệch mạnh khi dữ liệu về
+- BUG-11: lệnh `npm run load` không khởi động được từ phiên bản 3.0
+- BUG-12: lượt đo tải mới bị báo lỗi khi bắt đầu ngay sau lượt trước
+
 ## 3.0.0 – 24/12/2026
 
 ### Thêm

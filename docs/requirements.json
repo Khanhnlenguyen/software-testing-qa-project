@@ -15,5 +15,9 @@
   "RQ14": "Cài như ứng dụng, xem thực đơn và giỏ hàng khi mất mạng",
   "RQ15": "Trò chơi Săn lỗi: mọi màn đều giải được, chấm điểm đúng luật, giữ tiến độ",
   "RQ16": "Trang Chất lượng hiển thị đúng số liệu đo thật và tra cứu được mọi ca kiểm thử",
-  "RQ17": "Bản đám mây hoạt động giống máy chủ cục bộ và không mở tuyến đo tải"
+  "RQ17": "Bản đám mây hoạt động giống máy chủ cục bộ và không mở tuyến đo tải",
+  "RQ18": "Quầy pha: ly nước 3D phản ánh đúng size, độ ngọt, lượng đá theo vật lý; thiếu WebGL vẫn đặt được món",
+  "RQ19": "Phòng đột biến: chạy bộ kiểm thử thật trong trình duyệt và khớp kết quả Stryker",
+  "RQ20": "Phòng mất mạng: mô phỏng đúng xác suất, giữ khóa chống trùng thì không bao giờ quá một đơn",
+  "RQ21": "Giao diện sáng và tối, tôn trọng thiết lập hệ thống và chế độ giảm chuyển động"
 }
