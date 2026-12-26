@@ -2,8 +2,8 @@
 .offline-banner {
   margin: 0;
   padding: 11px 20px;
-  background: var(--accent);
-  color: var(--on-dark);
+  background: #fff2cc;
+  color: #1a1a1a;
   font-size: 14px;
   text-align: center;
 }
@@ -15,11 +15,11 @@
   gap: 14px;
   margin: 0 0 16px;
   padding: 11px 14px;
-  background: var(--sage);
-  border-radius: 6px;
+  background: var(--green);
+  border-radius: 4px;
   font-size: 13px;
   line-height: 1.5;
-  color: var(--olive);
+  color: var(--good);
 }
 .promo-suggestion button {
   flex: none;
@@ -43,7 +43,7 @@
   padding: 32px;
 }
 .promotion-cards h2 {
-  font-size: 30px;
+  font-size: 22px;
   margin: 20px 0 0;
 }
 .promotion-cards .voucher-code {
@@ -54,19 +54,18 @@
 }
 .promotion-cards .voucher-code strong {
   font-size: 22px;
-  letter-spacing: 2px;
 }
 .voucher-status {
   align-self: flex-start;
   padding: 5px 12px;
-  border-radius: 30px;
-  background: var(--sand-2);
-  color: var(--brown-2);
+  border-radius: 4px;
+  background: var(--blue);
+  color: var(--ink);
   font-size: 13px;
 }
 .voucher-status.open {
-  background: var(--sage);
-  color: var(--olive);
+  background: var(--green);
+  color: var(--good);
 }
 
 .track-section {
@@ -75,7 +74,7 @@
 .track-form label {
   display: block;
   margin-bottom: 10px;
-  font-weight: 500;
+  font-weight: 400;
 }
 .track-form > div {
   display: flex;
@@ -86,16 +85,15 @@
   min-width: 0;
   padding: 13px 16px;
   border: 1px solid var(--line-3);
-  border-radius: 5px;
+  border-radius: 4px;
   background: var(--paper);
   font-size: 17px;
-  letter-spacing: 1px;
 }
 .track-form small {
   display: block;
   min-height: 24px;
   margin-top: 8px;
-  color: var(--accent-2);
+  color: var(--error);
   font-size: 14px;
 }
 .track-card {
@@ -103,7 +101,7 @@
   padding: 36px;
   background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 4px;
 }
 .track-card header {
   display: flex;
@@ -113,7 +111,7 @@
 }
 .track-card h2 {
   margin-top: 8px;
-  font-size: 34px;
+  font-size: 25px;
 }
 .track-hint {
   margin: 12px 0 34px;
@@ -143,10 +141,10 @@
   right: calc(50% + 34px);
   width: calc(100% - 68px);
   height: 2px;
-  background: var(--sand-2);
+  background: var(--blue);
 }
 .timeline li.done + li.done::before {
-  background: var(--olive-fill);
+  background: var(--good-fill);
 }
 .stage-icon {
   display: grid;
@@ -155,28 +153,28 @@
   height: 52px;
   margin-bottom: 8px;
   border-radius: 50%;
-  background: var(--sand);
+  background: var(--soft);
   color: var(--muted);
 }
 .timeline .done .stage-icon {
-  background: var(--olive-fill);
-  color: var(--on-dark);
+  background: var(--good-fill);
+  color: var(--on-accent);
 }
 .timeline .current .stage-icon {
-  box-shadow: 0 0 0 5px #5d7a4a2e;
+  box-shadow: 0 0 0 4px var(--green);
 }
 .timeline .current strong {
   color: var(--ink);
 }
 .timeline.cancelled li:last-child .stage-icon {
-  background: var(--accent);
+  background: var(--error);
 }
 .timeline.cancelled li.done + li.done::before {
-  background: var(--accent);
+  background: var(--error);
 }
 .timeline strong {
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 400;
 }
 .timeline small {
   font-size: 13px;
@@ -211,19 +209,19 @@
 }
 .track-summary strong {
   font-size: 23px;
-  color: var(--brown);
+  color: var(--ink-2);
 }
 
 .order-badge.cancelled {
-  background: var(--blush);
-  color: var(--accent-2);
+  background: var(--red);
+  color: var(--error);
 }
 .order-badge.received,
 .order-badge.preparing,
 .order-badge.delivering,
 .order-badge.ready {
-  background: var(--sand);
-  color: var(--brown-2);
+  background: var(--soft);
+  color: var(--ink);
 }
 .history-actions,
 .success-actions {
@@ -245,7 +243,7 @@
 }
 .footer-demo {
   font-size: 13px;
-  color: var(--brown);
+  color: var(--ink-2);
 }
 
 @media (max-width: 1100px) {

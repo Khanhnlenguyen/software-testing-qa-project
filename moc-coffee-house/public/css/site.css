@@ -1,51 +1,68 @@
-/* Khung chung cho các trang của phòng kiểm thử: Săn lỗi và Chất lượng. */
+/* Khung chung cho các phòng kiểm thử. Hộp và thanh tiêu đề dùng màu của sơ đồ trong tài liệu dự án. */
 :root {
   color-scheme: light;
-  --page: #f2f5f0;
+  --page: #ffffff;
   --surface: #ffffff;
-  --ink: #16281f;
-  --ink-2: #4d5f55;
-  --line: #d3dcd2;
-  --deep: #16281f;
-  --deep-2: #20382c;
-  --soft: #e6ece4;
-  --field-line: #83958a;
-  --accent: #0f6b4c;
-  --accent-hover: #0b553c;
+  --soft: #f5f5f5;
+  --ink: #1a1a1a;
+  --ink-2: #555555;
+  --line: #d0d0d0;
+  --field-line: #808080;
+  --accent: #1f77b4;
+  --accent-hover: #175a88;
   --on-accent: #ffffff;
-  --star: #8f5f00;
-  --good-soft: #dcefe2;
-  --bad-soft: #fbe9e4;
-  --warn-soft: #fbf0d6;
-  --on-warn-soft: #5f3f00;
-  --good: #1d7a3e;
-  --bad: #b3331d;
+  --blue: #dae8fc;
+  --blue-line: #6c8ebf;
+  --green: #d5e8d4;
+  --green-line: #82b366;
+  --yellow: #fff2cc;
+  --yellow-line: #d6b656;
+  --orange: #ffe6cc;
+  --orange-line: #d79b00;
+  --red: #f8cecc;
+  --red-line: #b85450;
+  --good: #2b662b;
+  --bad: #b3261e;
   --warn: #8a5a00;
-  --serif: 'Lora', Georgia, serif;
-  --sans: 'Be Vietnam Pro', Arial, sans-serif;
+  --star: #9a4a00;
+  --tab-blue: #1f77b4;
+  --tab-orange: #ff7f0e;
+  --tab-green: #2ca02c;
+  --tab-red: #d62728;
+  --tip: #333333;
+  --sans: Arial, 'Helvetica Neue', Helvetica, sans-serif;
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --page: #101813;
-  --surface: #18231d;
-  --ink: #e8f0e9;
-  --ink-2: #a9bbb0;
-  --line: #2c3b33;
-  --deep: #0a100d;
-  --deep-2: #1d2b24;
-  --soft: #22322a;
-  --field-line: #6b8074;
-  --accent: #5cc797;
-  --accent-hover: #7bd8ae;
-  --on-accent: #08150f;
-  --star: #f0b93e;
-  --good: #6fd59b;
-  --bad: #ff9c84;
-  --warn: #f0b93e;
-  --good-soft: #17402b;
-  --bad-soft: #46221a;
-  --warn-soft: #3d2f10;
-  --on-warn-soft: #ffe3a6;
+  --page: #121212;
+  --surface: #1a1a1a;
+  --soft: #242424;
+  --ink: #f0f0f0;
+  --ink-2: #b0b0b0;
+  --line: #3a3a3a;
+  --field-line: #7d7d7d;
+  --accent: #6baed6;
+  --accent-hover: #8cc2e2;
+  --on-accent: #0d0d0d;
+  --blue: #1d293b;
+  --blue-line: #5c79a3;
+  --green: #1f3320;
+  --green-line: #4f7a45;
+  --yellow: #3a3116;
+  --yellow-line: #8a742f;
+  --orange: #3d2a15;
+  --orange-line: #94691b;
+  --red: #46211f;
+  --red-line: #a35a56;
+  --good: #9fd69f;
+  --bad: #ff9a90;
+  --warn: #f0c060;
+  --star: #ffb060;
+  --tab-blue: #4a9bd1;
+  --tab-orange: #ff9a45;
+  --tab-green: #4fb74f;
+  --tab-red: #e05555;
+  --tip: #e6e6e6;
 }
 * {
   box-sizing: border-box;
@@ -75,11 +92,14 @@ ol {
 }
 h1,
 h2 {
-  font-family: var(--serif);
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
+  font-weight: 700;
+  line-height: 1.25;
+}
+h1 {
+  font-size: clamp(28px, 3.2vw, 38px);
+}
+h2 {
+  font-size: 22px;
 }
 a {
   color: inherit;
@@ -93,7 +113,7 @@ button {
   cursor: pointer;
 }
 :focus-visible {
-  outline: 3px solid #e0a021;
+  outline: 3px solid var(--tab-orange);
   outline-offset: 2px;
 }
 .sr {
@@ -121,20 +141,20 @@ button {
   justify-content: space-between;
   gap: 24px;
   padding: 0 max(24px, calc((100vw - 1240px) / 2));
-  background: var(--deep);
-  color: #edf3ec;
+  border-bottom: 1px solid var(--blue-line);
+  background: var(--blue);
 }
 .site-brand {
   display: flex;
   align-items: baseline;
-  gap: 12px;
+  gap: 10px;
   padding: 14px 0;
-  font: 500 30px/1 var(--serif);
+  font: 700 24px/1 var(--sans);
   text-decoration: none;
 }
 .site-brand small {
   font: 400 14px/1 var(--sans);
-  color: #b9cbbf;
+  color: var(--ink-2);
 }
 .site-bar nav {
   display: flex;
@@ -148,14 +168,14 @@ button {
   border-bottom: 3px solid transparent;
   font-size: 15px;
   text-decoration: none;
-  color: #cfdcd2;
 }
 .site-bar nav a:hover {
-  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .site-bar nav a[aria-current] {
-  border-color: #e0a021;
-  color: #fff;
+  border-color: var(--accent);
+  font-weight: 700;
 }
 .theme-toggle {
   display: grid;
@@ -204,8 +224,8 @@ main {
   justify-content: center;
   min-height: 46px;
   padding: 10px 22px;
-  border-radius: 6px;
-  font-weight: 500;
+  border-radius: 4px;
+  font-weight: 700;
   text-decoration: none;
 }
 .primary {
@@ -249,9 +269,8 @@ td {
   vertical-align: top;
 }
 thead th {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 700;
 }
 
 @media (max-width: 760px) {

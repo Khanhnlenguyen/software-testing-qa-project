@@ -138,12 +138,12 @@ async function showResults() {
       track.className = 'chart-track';
       const fill = document.createElement('div');
       fill.className = 'chart-fill';
-      fill.style.width = (row.p95Ms / maximum) * 100 + '%';
-      track.append(fill);
+      fill.style.width = (row.p95Ms / maximum) * 68 + '%';
       const value = document.createElement('span');
       value.className = 'chart-value';
       value.textContent = row.p95Ms.toFixed(1) + ' ms';
-      outer.append(label, track, value);
+      track.append(fill, value);
+      outer.append(label, track);
       return outer;
     }),
   );
@@ -236,7 +236,7 @@ async function initialize() {
     () => ({ runtime: 'offline' }),
   );
   document.querySelector('#environment').textContent =
-    { node: 'MÁY CỤC BỘ', netlify: 'WEB CÔNG KHAI' }[health.runtime] ?? 'NGOẠI TUYẾN';
+    { node: 'Máy cục bộ', netlify: 'Web công khai' }[health.runtime] ?? 'Ngoại tuyến';
   if (health.runtime !== 'node') usePublicMode();
   await showResults();
   console.info('[DevTools Lab] Ứng dụng sẵn sàng', health);

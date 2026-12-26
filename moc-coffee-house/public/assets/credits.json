@@ -14,10 +14,5 @@
     "date": "2026-10-30",
     "original": "exec-bab26bb2-dca7-4823-8553-bce0047f0e70.png",
     "use": "AI marketing illustration, not test evidence"
-  },
-  "fonts": {
-    "source": "https://github.com/google/fonts",
-    "families": ["Be Vietnam Pro", "Lora"],
-    "licenseFiles": ["be-vietnam-license.txt", "lora-license.txt"]
   }
 }

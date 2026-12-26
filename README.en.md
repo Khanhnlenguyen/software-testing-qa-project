@@ -67,7 +67,7 @@ The same experiment with 1,000 customers at each point, run through the shop's o
 | Mutation testing | **99.5%** of mutants detected (1091/1096) |
 | C# unit tests | **278/278 pass**, same data against the original library and a corrected one |
 
-Measured on 24 December 2026. The [Vietnamese README](README.md) has the full set of charts, drawn with Matplotlib in [this notebook](docs/bieu-do/bieu-do.ipynb).
+Measured on 24 December 2026. The live site is one version behind this repository and still shows the previous fonts and colors, because the hosting plan limits deployments per month; the pictures here come from the current version. The [Vietnamese README](README.md) has the full set of charts, drawn with Matplotlib in [this notebook](docs/bieu-do/bieu-do.ipynb).
 
 ## Worth a look
 

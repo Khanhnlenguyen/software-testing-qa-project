@@ -1,56 +1,48 @@
+/* Màu: nền trắng, xanh dương của biểu đồ làm màu nhấn, các màu nhạt lấy theo khung trong sơ đồ. */
 :root {
   color-scheme: light;
-  --cream: #faf7f1;
-  --paper: #fffdf9;
-  --sand: #f0e8da;
-  --sand-2: #e4d4ba;
-  --sage: #e6eadd;
-  --blush: #f5e0d6;
-  --ink: #30281f;
-  --brown: #6b513a;
-  --brown-2: #5a432c;
-  --muted: #72624f;
-  --line: #dfd6c9;
-  --line-2: #cbb99f;
-  --line-3: #a08663;
-  --accent: #a1492a;
-  --accent-2: #8a2f10;
-  --gold: #d9b787;
-  --gold-fill: #967145;
-  --olive: #51653d;
-  --olive-fill: #5d7a4a;
-  --olive-deep: #48513e;
-  --dark: #342b23;
-  --on-dark: #fffaf0;
-  --shade: 46 32 23;
-  --serif: 'Lora', Georgia, serif;
-  --sans: 'Be Vietnam Pro', Arial, sans-serif;
+  --page: #ffffff;
+  --paper: #ffffff;
+  --soft: #f5f5f5;
+  --blue: #dae8fc;
+  --green: #d5e8d4;
+  --red: #f8cecc;
+  --ink: #1a1a1a;
+  --ink-2: #404040;
+  --muted: #595959;
+  --line: #d9d9d9;
+  --line-2: #b3b3b3;
+  --line-3: #6c8ebf;
+  --accent: #1f77b4;
+  --accent-hover: #175a88;
+  --on-accent: #ffffff;
+  --error: #b3261e;
+  --good: #2b662b;
+  --good-fill: #2ca02c;
+  --tip: #333333;
+  --sans: Arial, 'Helvetica Neue', Helvetica, sans-serif;
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --cream: #17120f;
-  --paper: #201915;
-  --sand: #2a211b;
-  --sand-2: #3a2e25;
-  --sage: #252a20;
-  --blush: #3d251c;
-  --ink: #f5ecdf;
-  --brown: #d9c4a8;
-  --brown-2: #e6d5bd;
-  --muted: #b8a893;
-  --line: #3a3029;
-  --line-2: #55463a;
-  --line-3: #7d6853;
-  --accent: #f0a27c;
-  --accent-2: #ffbd9d;
-  --gold: #d9b787;
-  --gold-fill: #c79a62;
-  --olive: #b7cc9c;
-  --olive-fill: #8fae76;
-  --olive-deep: #d3dfc3;
-  --dark: #eedcc0;
-  --on-dark: #241a13;
-  --shade: 0 0 0;
+  --page: #121212;
+  --paper: #1c1c1c;
+  --soft: #212121;
+  --blue: #1d293b;
+  --green: #1f3320;
+  --red: #46211f;
+  --ink: #f2f2f2;
+  --ink-2: #d4d4d4;
+  --muted: #ababab;
+  --line: #363636;
+  --line-2: #555555;
+  --line-3: #5c79a3;
+  --accent: #6baed6;
+  --accent-hover: #8cc2e2;
+  --on-accent: #0d0d0d;
+  --error: #ff9a90;
+  --good: #9fd69f;
+  --good-fill: #4caf50;
+  --tip: #e6e6e6;
 }
 * {
   box-sizing: border-box;
@@ -64,7 +56,7 @@ html {
 }
 body {
   margin: 0;
-  background: var(--cream);
+  background: var(--page);
   color: var(--ink);
   font: 400 16px/1.7 var(--sans);
   -webkit-font-smoothing: antialiased;
@@ -109,7 +101,7 @@ input:focus,
 textarea:focus,
 select:focus {
   border-color: var(--accent) !important;
-  box-shadow: 0 0 0 3px #a7503014;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
 }
 h1,
 h2,
@@ -119,15 +111,8 @@ p {
 }
 h1,
 h2 {
-  font-family: var(--serif);
-  font-weight: 400;
-  line-height: 1.22;
-  letter-spacing: -0.035em;
-}
-h1 em,
-h2 em {
-  color: var(--accent);
-  font-weight: 400;
+  font-weight: 700;
+  line-height: 1.25;
 }
 svg {
   display: block;
@@ -160,16 +145,14 @@ svg {
   align-items: center;
   gap: 20px;
   font-size: 14px;
-  background: #342b23;
-  color: #fffaf0;
-}
-.announcement span {
-  color: var(--gold);
+  background: var(--soft);
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--line);
 }
 .site-header {
-  height: 88px;
+  height: 76px;
   padding: 0 max(4%, 24px);
-  background: var(--cream);
+  background: var(--page);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -180,19 +163,16 @@ svg {
   gap: 28px;
 }
 .logo {
-  font-family: var(--serif);
-  font-size: 53px;
+  font-size: 34px;
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: -3px;
   display: inline-block;
 }
 .logo > span {
-  font-family: var(--sans);
   display: block;
-  font-size: 10px;
-  letter-spacing: 2.2px;
-  font-weight: 600;
-  margin: 7px 0 0 3px;
+  font-size: 11px;
+  font-weight: 400;
+  margin-top: 4px;
   line-height: 1.3;
 }
 .site-header nav {
@@ -202,8 +182,8 @@ svg {
 }
 .site-header nav a {
   font-size: 15px;
-  font-weight: 500;
-  color: var(--brown);
+  font-weight: 400;
+  color: var(--ink-2);
   position: relative;
   padding: 12px 0;
 }
@@ -248,11 +228,11 @@ svg {
   height: 24px;
   min-width: 24px;
   border-radius: 50%;
-  background: var(--sand);
+  background: var(--soft);
   font-size: 12px;
   display: grid;
   place-items: center;
-  font-weight: 500;
+  font-weight: 400;
 }
 .mobile-only {
   display: none;
@@ -261,10 +241,8 @@ svg {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font: 500 12px/1.6 var(--sans);
-  letter-spacing: 1.8px;
-  color: var(--accent);
-  text-transform: uppercase;
+  font: 400 14px/1.6 var(--sans);
+  color: var(--muted);
 }
 .eyebrow i {
   width: 6px;
@@ -280,22 +258,19 @@ svg {
   justify-content: center;
   gap: 28px;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 700;
   min-height: 50px;
   padding: 13px 23px;
   transition:
     background 0.2s,
     transform 0.2s;
 }
-.button:hover {
-  transform: translateY(-2px);
-}
 .button-dark {
-  background: var(--dark);
-  color: var(--on-dark);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 .button-dark:hover {
-  background: var(--dark);
+  background: var(--accent-hover);
 }
 .button-outline {
   border-color: var(--line-2);
@@ -303,7 +278,7 @@ svg {
   color: var(--ink);
 }
 .button-outline:hover {
-  background: var(--sand);
+  background: var(--soft);
 }
 .underlined-link,
 .text-link {
@@ -313,7 +288,7 @@ svg {
   font-size: 14px;
   border-bottom: 1px solid var(--line-3);
   padding: 6px 0;
-  color: var(--brown);
+  color: var(--ink-2);
 }
 .section {
   width: min(1320px, calc(100% - 96px));
@@ -328,7 +303,7 @@ svg {
   margin-bottom: 38px;
 }
 .section-title h2 {
-  font-size: 43px;
+  font-size: 32px;
   margin-top: 14px;
 }
 .section-title-right {
@@ -356,10 +331,10 @@ svg {
 }
 .product-photo {
   position: relative;
-  background: var(--sand);
+  background: var(--soft);
   aspect-ratio: 4/5;
   overflow: hidden;
-  border-radius: 5px;
+  border-radius: 4px;
 }
 .product-photo > button:first-child {
   border: 0;
@@ -386,8 +361,8 @@ svg {
   background: color-mix(in srgb, var(--paper) 94%, transparent);
   padding: 5px 9px;
   font-size: 11px;
-  font-weight: 500;
-  color: var(--brown);
+  font-weight: 400;
+  color: var(--ink-2);
   border-radius: 2px;
   pointer-events: none;
 }
@@ -402,17 +377,17 @@ svg {
   border: 0;
   background: color-mix(in srgb, var(--paper) 94%, transparent);
   border-radius: 50%;
-  color: var(--brown);
+  color: var(--ink-2);
 }
 .save-product svg {
   width: 19px;
   height: 19px;
 }
 .save-product.saved {
-  color: var(--accent);
+  color: var(--error);
 }
 .save-product.saved svg {
-  fill: #a1492a26;
+  fill: currentcolor;
 }
 .product-info {
   padding: 18px 1px 0;
@@ -420,16 +395,13 @@ svg {
 .product-type {
   display: block;
   font-size: 12px;
-  letter-spacing: 0.6px;
-  color: var(--brown);
+  color: var(--ink-2);
   margin-bottom: 6px;
 }
 .product-info h3 {
-  font-family: var(--serif);
-  font-size: 25px;
-  font-weight: 400;
+  font-size: 18px;
+  font-weight: 700;
   line-height: 1.35;
-  letter-spacing: -0.025em;
 }
 .product-name-button {
   border: 0;
@@ -452,8 +424,8 @@ svg {
 }
 .product-price {
   font-size: 17px;
-  font-weight: 600;
-  color: var(--accent-2);
+  font-weight: 700;
+  color: var(--ink);
 }
 .product-price small {
   font-size: 13px;
@@ -466,19 +438,19 @@ svg {
   border-radius: 50%;
   border: 1px solid var(--line-2);
   background: transparent;
-  color: var(--brown);
+  color: var(--ink-2);
   font-size: 24px;
   line-height: 1;
 }
 .quick-add:hover {
-  background: var(--dark);
-  color: white;
-  border-color: var(--dark);
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
 }
 .site-footer {
-  background: var(--sand);
+  background: var(--soft);
   padding: 56px max(4%, 24px) 0;
-  color: var(--brown);
+  color: var(--ink-2);
 }
 .footer-top {
   max-width: 1320px;
@@ -489,20 +461,19 @@ svg {
   padding-bottom: 44px;
 }
 .site-footer .logo {
-  color: var(--brown-2);
-  font-size: 48px;
+  color: var(--ink);
+  font-size: 30px;
 }
 .footer-brand p {
-  font-family: var(--serif);
-  font-size: 22px;
+  font-size: 16px;
   line-height: 1.5;
-  color: var(--brown);
+  color: var(--ink-2);
   margin-top: 23px;
 }
 .site-footer h3 {
   font-size: 14px;
   font-weight: 600;
-  color: var(--brown-2);
+  color: var(--ink);
   margin-bottom: 18px;
 }
 .site-footer a:not(.logo),
@@ -510,7 +481,7 @@ svg {
   display: block;
   margin-bottom: 11px;
   font-size: 14px;
-  color: var(--brown);
+  color: var(--ink-2);
   text-align: left;
 }
 .site-footer button {
@@ -532,7 +503,7 @@ svg {
   justify-content: space-between;
   gap: 20px;
   font-size: 12px;
-  color: var(--brown);
+  color: var(--ink-2);
 }
 .footer-bottom i {
   font-style: normal;
@@ -541,11 +512,11 @@ svg {
 .page-intro {
   padding: 60px 24px 50px;
   text-align: center;
-  background: var(--sand);
+  background: var(--soft);
   border-bottom: 1px solid var(--line);
 }
 .page-intro h1 {
-  font-size: 55px;
+  font-size: 41px;
   margin: 17px 0;
 }
 .page-intro > p {
@@ -576,26 +547,25 @@ svg {
   border: 1px solid var(--line-2);
   padding: 10px 17px;
   border-radius: 4px;
-  color: var(--brown);
+  color: var(--ink-2);
   font-size: 14px;
   min-height: 44px;
 }
 .filter-tabs button.active {
-  background: var(--dark);
-  color: var(--on-dark);
-  border-color: var(--dark);
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
 }
 .filter-tabs span {
   font-size: 11px;
   margin-left: 6px;
-  opacity: 0.85;
 }
 .sort-label {
   display: flex;
   align-items: center;
   gap: 12px;
   font-size: 13px;
-  color: var(--brown);
+  color: var(--ink-2);
   white-space: nowrap;
 }
 .sort-label select {
@@ -603,7 +573,7 @@ svg {
   padding: 10px;
   border: 1px solid var(--line-2);
   background: var(--paper);
-  color: var(--brown);
+  color: var(--ink-2);
   border-radius: 4px;
   min-height: 44px;
 }
@@ -626,7 +596,7 @@ svg {
   min-width: 0;
   font-size: 16px;
   padding: 13px 0;
-  color: var(--brown-2);
+  color: var(--ink);
 }
 .menu-search input::placeholder {
   color: var(--muted);
@@ -647,9 +617,8 @@ svg {
   font-size: 43px;
 }
 .empty-state h3 {
-  font-family: var(--serif);
-  font-size: 29px;
-  font-weight: 400;
+  font-size: 21px;
+  font-weight: 700;
   margin: 20px 0 12px;
 }
 .empty-state p {
@@ -666,7 +635,7 @@ svg {
 .story-detail > div {
   height: 540px;
   overflow: hidden;
-  border-radius: 5px;
+  border-radius: 4px;
 }
 .story-detail img {
   height: 100%;
@@ -675,7 +644,7 @@ svg {
   object-position: 70% center;
 }
 .story-detail h2 {
-  font-size: 43px;
+  font-size: 32px;
   margin: 20px 0 25px;
 }
 .story-detail article > p {
@@ -694,17 +663,17 @@ svg {
 }
 .contact-card {
   padding: 38px;
-  background: var(--sand);
-  border-radius: 5px;
+  background: var(--soft);
+  border-radius: 4px;
   align-self: start;
 }
 .contact-card h2 {
-  font-size: 40px;
+  font-size: 30px;
   margin: 20px 0;
 }
 .contact-card p {
   font-size: 16px;
-  color: var(--brown);
+  color: var(--ink-2);
   margin-bottom: 25px;
   line-height: 1.9;
 }
@@ -715,8 +684,8 @@ svg {
 .faq-list summary {
   cursor: pointer;
   font-size: 17px;
-  font-weight: 500;
-  color: var(--brown);
+  font-weight: 400;
+  color: var(--ink-2);
 }
 .faq-list p {
   font-size: 15px;
@@ -727,8 +696,7 @@ svg {
 .overlay {
   position: fixed;
   inset: 0;
-  background: #30211466;
-  backdrop-filter: blur(3px);
+  background: rgb(0 0 0 / 0.45);
   z-index: 49;
 }
 .cart-drawer {
@@ -738,11 +706,11 @@ svg {
   bottom: 0;
   width: 520px;
   max-width: 100%;
-  background: var(--cream);
+  background: var(--page);
   z-index: 50;
   display: flex;
   flex-direction: column;
-  box-shadow: -10px 0 70px #2d1e1b17;
+  border-left: 1px solid var(--line-2);
   animation: slideIn 0.25s ease;
 }
 .drawer-header {
@@ -753,11 +721,10 @@ svg {
   border-bottom: 1px solid var(--line);
 }
 .drawer-header h2 {
-  font-size: 29px;
+  font-size: 21px;
   margin-top: 8px;
 }
 .drawer-header h2 > b {
-  font-family: var(--sans);
   font-size: 14px;
   font-weight: 400;
   border-radius: 50%;
@@ -765,8 +732,8 @@ svg {
   place-items: center;
   width: 28px;
   height: 28px;
-  background: var(--sand-2);
-  color: var(--brown);
+  background: var(--blue);
+  color: var(--ink-2);
   vertical-align: middle;
   margin-left: 7px;
 }
@@ -789,7 +756,7 @@ svg {
   height: 106px;
   object-fit: cover;
   border-radius: 4px;
-  background: var(--sand);
+  background: var(--soft);
 }
 .cart-item-head {
   display: flex;
@@ -797,23 +764,21 @@ svg {
   gap: 10px;
 }
 .cart-item-head h3 {
-  font-family: var(--serif);
-  font-size: 22px;
-  font-weight: 400;
+  font-size: 16px;
+  font-weight: 700;
   line-height: 1.4;
-  letter-spacing: -0.02em;
 }
 .remove-item {
   border: 0;
   background: none;
   padding: 0;
-  color: var(--brown);
+  color: var(--ink-2);
   font-size: 13px;
   min-height: 30px;
 }
 .cart-options {
   font-size: 12px;
-  color: var(--brown);
+  color: var(--ink-2);
   margin: 7px 0 12px;
   overflow-wrap: anywhere;
 }
@@ -825,8 +790,8 @@ svg {
 }
 .cart-item-bottom > span {
   font-size: 15px;
-  color: var(--brown);
-  font-weight: 500;
+  color: var(--ink-2);
+  font-weight: 400;
 }
 .quantity-control {
   display: flex;
@@ -840,14 +805,14 @@ svg {
   width: 36px;
   border: 0;
   background: none;
-  color: var(--brown);
+  color: var(--ink-2);
   font-size: 20px;
 }
 .quantity-control output {
   width: 30px;
   text-align: center;
   font-size: 14px;
-  color: var(--brown);
+  color: var(--ink-2);
 }
 .cart-empty {
   text-align: center;
@@ -860,9 +825,8 @@ svg {
   color: var(--muted);
 }
 .cart-empty h3 {
-  font-family: var(--serif);
-  font-size: 28px;
-  font-weight: 400;
+  font-size: 21px;
+  font-weight: 700;
   line-height: 1.4;
   margin: 22px 0 12px;
 }
@@ -874,7 +838,7 @@ svg {
 .cart-bottom {
   padding: 20px 28px 24px;
   border-top: 1px solid var(--line);
-  background: var(--sand);
+  background: var(--soft);
   max-height: 55vh;
   overflow: auto;
 }
@@ -890,7 +854,7 @@ svg {
   border: 1px solid var(--line-2);
   border-radius: 4px;
   font-size: 14px;
-  color: var(--brown);
+  color: var(--ink-2);
 }
 .promo-row button {
   font-size: 13px;
@@ -898,7 +862,7 @@ svg {
   background: none;
   border-radius: 4px;
   padding: 10px 15px;
-  color: var(--brown);
+  color: var(--ink-2);
 }
 .promo-message {
   font-size: 12px;
@@ -911,69 +875,65 @@ svg {
   justify-content: space-between;
   gap: 18px;
   font-size: 14px;
-  color: var(--brown);
+  color: var(--ink-2);
   margin: 9px 0;
 }
 .summary-line.discount {
-  color: var(--olive);
+  color: var(--good);
 }
 .summary-line.grand-total {
   font-size: 16px;
   border-top: 1px solid var(--line-2);
   padding-top: 17px;
   margin-top: 16px;
-  color: var(--brown-2);
+  color: var(--ink);
   align-items: center;
 }
 .summary-line.grand-total strong {
-  font-family: var(--serif);
-  font-size: 29px;
-  font-weight: 500;
-  letter-spacing: -0.03em;
+  font-size: 21px;
+  font-weight: 700;
   line-height: 1.3;
   white-space: nowrap;
 }
 .wide {
   display: flex;
   width: 100%;
-  justify-content: space-between;
   margin-top: 20px;
 }
 .cart-safe-note {
   font-size: 12px;
-  color: var(--brown);
+  color: var(--ink-2);
   text-align: center;
   margin-top: 12px;
 }
 .free-shipping {
   font-size: 13px;
-  color: var(--brown);
+  color: var(--ink-2);
   padding: 16px 0 5px;
 }
 .free-track {
   height: 4px;
-  border-radius: 5px;
-  background: var(--sand-2);
+  border-radius: 4px;
+  background: var(--blue);
   margin-top: 10px;
   overflow: hidden;
 }
 .free-track > span {
   display: block;
   height: 100%;
-  background: var(--gold-fill);
+  background: var(--accent);
   max-width: 100%;
 }
 dialog {
   border: 0;
   padding: 0;
-  background: var(--cream);
+  background: var(--page);
   color: var(--ink);
-  box-shadow: 0 15px 100px #2e20173b;
-  border-radius: 7px;
+  box-shadow: 0 8px 40px rgb(0 0 0 / 0.25);
+  border-radius: 4px;
 }
 dialog::backdrop {
-  background: #34261d70;
-  backdrop-filter: blur(4px);
+  background: rgb(0 0 0 / 0.45);
 }
 .product-dialog {
   width: min(980px, 94vw);
@@ -990,7 +950,7 @@ dialog::backdrop {
   border-radius: 50%;
   width: 44px;
   height: 44px;
-  color: var(--brown);
+  color: var(--ink-2);
 }
 .dialog-close svg {
   width: 22px;
@@ -1005,7 +965,7 @@ dialog::backdrop {
   height: 100%;
   overflow: hidden;
   position: relative;
-  background: var(--sand);
+  background: var(--soft);
 }
 .detail-image img {
   height: 100%;
@@ -1018,7 +978,7 @@ dialog::backdrop {
   padding: 40px 35px 32px;
 }
 .detail-body h2 {
-  font-size: 36px;
+  font-size: 27px;
   line-height: 1.3;
   margin: 13px 0;
 }
@@ -1028,7 +988,8 @@ dialog::backdrop {
 }
 .detail-price {
   font-size: 22px;
-  color: var(--accent);
+  color: var(--ink);
+  font-weight: 700;
   display: block;
   margin: 8px 0 15px;
 }
@@ -1046,10 +1007,10 @@ dialog::backdrop {
 }
 .flavor-notes span {
   font-size: 12px;
-  background: var(--sand);
+  background: var(--soft);
   border-radius: 3px;
   padding: 4px 9px;
-  color: var(--brown);
+  color: var(--ink-2);
 }
 .option-group {
   border: 0;
@@ -1058,8 +1019,8 @@ dialog::backdrop {
 }
 .option-group legend {
   font-size: 14px;
-  font-weight: 500;
-  color: var(--brown);
+  font-weight: 400;
+  color: var(--ink-2);
   margin-bottom: 10px;
 }
 .option-group > div {
@@ -1084,13 +1045,13 @@ dialog::backdrop {
   border: 1px solid var(--line-2);
   padding: 8px 12px;
   border-radius: 4px;
-  color: var(--brown);
+  color: var(--ink-2);
   min-height: 40px;
 }
 .option-group input:checked + span {
   border-color: var(--line-3);
-  background: var(--sand);
-  color: var(--brown-2);
+  background: var(--blue);
+  color: var(--ink);
 }
 .option-group input:focus-visible + span {
   outline: 2px solid var(--accent);
@@ -1103,7 +1064,7 @@ dialog::backdrop {
   resize: vertical;
   padding: 10px 12px;
   font-size: 14px;
-  color: var(--brown);
+  color: var(--ink-2);
   border-radius: 4px;
 }
 .detail-note::placeholder {
@@ -1138,7 +1099,7 @@ dialog::backdrop {
   align-items: center;
 }
 .search-dialog h2 {
-  font-size: 35px;
+  font-size: 26px;
   margin: 22px 0;
 }
 .search-input-wrap {
@@ -1157,7 +1118,7 @@ dialog::backdrop {
   flex: 1;
   min-width: 0;
   font-size: 16px;
-  color: var(--brown);
+  color: var(--ink-2);
 }
 .search-input-wrap input:focus {
   box-shadow: none;
@@ -1184,9 +1145,8 @@ dialog::backdrop {
   border-radius: 4px;
 }
 .search-result strong {
-  font-family: var(--serif);
-  font-size: 23px;
-  font-weight: 400;
+  font-size: 17px;
+  font-weight: 700;
   display: block;
   line-height: 1.4;
 }
@@ -1195,10 +1155,6 @@ dialog::backdrop {
   color: var(--muted);
   display: block;
   margin-top: 5px;
-}
-.search-result > span:last-child {
-  margin-left: auto;
-  color: var(--muted);
 }
 .search-empty {
   font-size: 15px;
@@ -1218,18 +1174,14 @@ dialog::backdrop {
   gap: 14px;
   margin-bottom: 27px;
 }
-.form-heading > span {
-  font-size: 13px;
-  color: var(--muted);
-}
 .form-heading h2 {
-  font-size: 30px;
+  font-size: 22px;
 }
 .checkout-layout label {
   display: block;
   font-size: 14px;
-  font-weight: 500;
-  color: var(--brown);
+  font-weight: 400;
+  color: var(--ink-2);
   margin-bottom: 20px;
 }
 .form-row {
@@ -1243,7 +1195,7 @@ dialog::backdrop {
   width: 100%;
   font-size: 15px;
   background: var(--paper);
-  color: var(--brown-2);
+  color: var(--ink);
   border: 1px solid var(--line-2);
   border-radius: 4px;
   margin-top: 9px;
@@ -1256,13 +1208,13 @@ dialog::backdrop {
 .checkout-layout [data-error] {
   display: block;
   font-size: 12px;
-  color: var(--accent);
+  color: var(--error);
   min-height: 18px;
   margin-top: 4px;
   font-weight: 400;
 }
 .checkout-layout .invalid {
-  border-color: var(--accent);
+  border-color: var(--error);
 }
 .payment-heading {
   margin-top: 30px;
@@ -1274,16 +1226,16 @@ dialog::backdrop {
   padding: 18px;
   border: 1px solid var(--line-2);
   border-radius: 4px;
-  background: var(--sand);
+  background: var(--soft);
 }
 .payment-option strong {
   font-size: 14px;
-  font-weight: 500;
-  color: var(--brown-2);
+  font-weight: 400;
+  color: var(--ink);
 }
 .payment-option p {
   font-size: 12px;
-  color: var(--brown);
+  color: var(--ink-2);
   margin-top: 4px;
 }
 .payment-option > span:last-child {
@@ -1303,7 +1255,7 @@ dialog::backdrop {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--gold-fill);
+  background: var(--accent);
 }
 .checkout-disclosure {
   font-size: 13px;
@@ -1313,18 +1265,18 @@ dialog::backdrop {
 }
 .form-global-error {
   font-size: 14px;
-  color: var(--accent);
+  color: var(--error);
   line-height: 1.8;
   margin-top: 12px;
 }
 .checkout-summary {
   padding: 30px;
-  background: var(--sand);
+  background: var(--soft);
   border: 1px solid var(--line-2);
-  border-radius: 5px;
+  border-radius: 4px;
 }
 .checkout-summary > h2 {
-  font-size: 30px;
+  font-size: 22px;
   margin-bottom: 7px;
 }
 .checkout-summary .cart-item {
@@ -1336,14 +1288,14 @@ dialog::backdrop {
   height: 84px;
 }
 .checkout-summary .cart-item-head h3 {
-  font-size: 21px;
+  font-size: 16px;
 }
 .checkout-summary .cart-item-bottom {
   font-size: 13px;
-  color: var(--brown);
+  color: var(--ink-2);
 }
 .checkout-item-price {
-  font-weight: 500;
+  font-weight: 400;
 }
 .checkout-empty {
   font-size: 15px;
@@ -1357,8 +1309,8 @@ dialog::backdrop {
 .success-check {
   width: 64px;
   height: 64px;
-  background: var(--sage);
-  color: var(--olive);
+  background: var(--green);
+  color: var(--good);
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -1366,7 +1318,7 @@ dialog::backdrop {
   margin: 0 auto 22px;
 }
 .success-section h1 {
-  font-size: 51px;
+  font-size: 38px;
   margin: 22px 0;
 }
 .success-section > p {
@@ -1375,11 +1327,14 @@ dialog::backdrop {
   max-width: 570px;
   margin: auto;
 }
+.success-section > p + p {
+  margin-top: 26px;
+}
 .success-order {
   max-width: 470px;
   margin: 30px auto;
-  background: var(--sand);
-  border-radius: 5px;
+  background: var(--soft);
+  border-radius: 4px;
   padding: 23px 28px;
   text-align: left;
 }
@@ -1389,11 +1344,11 @@ dialog::backdrop {
   gap: 20px;
   font-size: 14px;
   margin: 10px 0;
-  color: var(--brown);
+  color: var(--ink-2);
 }
 .success-order strong {
-  font-weight: 500;
-  color: var(--brown-2);
+  font-weight: 400;
+  color: var(--ink);
   text-align: right;
 }
 .toast {
@@ -1401,13 +1356,13 @@ dialog::backdrop {
   bottom: 24px;
   left: 50%;
   transform: translateX(-50%);
-  background: color-mix(in srgb, var(--dark) 93%, transparent);
-  color: var(--on-dark);
+  background: var(--tip);
+  color: var(--page);
   padding: 14px 23px;
-  border-radius: 5px;
+  border-radius: 4px;
   font-size: 14px;
   z-index: 100;
-  box-shadow: 0 5px 25px #2e1a151f;
+  box-shadow: 0 3px 14px rgb(0 0 0 / 0.2);
   max-width: calc(100% - 40px);
   width: max-content;
   text-align: center;
@@ -1436,7 +1391,7 @@ dialog::backdrop {
     gap: 21px;
   }
   .product-info h3 {
-    font-size: 22px;
+    font-size: 16px;
   }
   .product-info p {
     min-height: 46px;
@@ -1479,7 +1434,7 @@ dialog::backdrop {
     padding: 65px 0;
   }
   .section-title h2 {
-    font-size: 36px;
+    font-size: 27px;
   }
   .section-title-right {
     max-width: 340px;
@@ -1489,7 +1444,7 @@ dialog::backdrop {
     gap: 32px 24px;
   }
   .product-info h3 {
-    font-size: 25px;
+    font-size: 18px;
   }
   .product-info p {
     min-height: 0;
@@ -1512,7 +1467,7 @@ dialog::backdrop {
     height: 540px;
   }
   .story-detail h2 {
-    font-size: 35px;
+    font-size: 26px;
   }
   .story-detail article > p {
     font-size: 15px;
@@ -1525,7 +1480,7 @@ dialog::backdrop {
     padding: 28px;
   }
   .contact-card h2 {
-    font-size: 33px;
+    font-size: 24px;
   }
   .detail-grid {
     grid-template-columns: 38% 62%;
@@ -1534,7 +1489,7 @@ dialog::backdrop {
     padding: 36px 28px 28px;
   }
   .detail-body h2 {
-    font-size: 32px;
+    font-size: 24px;
   }
   .detail-actions .button {
     font-size: 12px;
@@ -1561,7 +1516,7 @@ dialog::backdrop {
     height: 75px;
   }
   .checkout-summary .cart-item-head h3 {
-    font-size: 19px;
+    font-size: 14px;
   }
 }
 @media (max-width: 700px) {
@@ -1574,12 +1529,10 @@ dialog::backdrop {
     gap: 12px;
   }
   .logo {
-    font-size: 43px;
-    letter-spacing: -2px;
+    font-size: 30px;
   }
   .logo > span {
     font-size: 8px;
-    letter-spacing: 1.8px;
     margin-top: 6px;
   }
   .header-actions {
@@ -1596,7 +1549,6 @@ dialog::backdrop {
   }
   .eyebrow {
     font-size: 11px;
-    letter-spacing: 1.3px;
   }
   .section {
     width: calc(100% - 44px);
@@ -1609,7 +1561,7 @@ dialog::backdrop {
     margin-bottom: 27px;
   }
   .section-title h2 {
-    font-size: 34px;
+    font-size: 25px;
     margin-top: 12px;
   }
   .section-title-right {
@@ -1664,9 +1616,8 @@ dialog::backdrop {
     letter-spacing: 0;
   }
   .product-info h3 {
-    font-size: 21px;
+    font-size: 16px;
     line-height: 1.4;
-    letter-spacing: -0.035em;
   }
   .product-info p {
     font-size: 12px;
@@ -1701,11 +1652,11 @@ dialog::backdrop {
     gap: 25px;
   }
   .footer-brand p {
-    font-size: 20px;
+    font-size: 15px;
     margin: 0;
   }
   .site-footer .logo {
-    font-size: 44px;
+    font-size: 30px;
   }
   .site-footer h3 {
     font-size: 14px;
@@ -1730,7 +1681,7 @@ dialog::backdrop {
     padding: 40px 22px 35px;
   }
   .page-intro h1 {
-    font-size: 40px;
+    font-size: 30px;
     margin: 16px 0;
   }
   .page-intro > p {
@@ -1777,7 +1728,7 @@ dialog::backdrop {
     padding: 35px 5px;
   }
   .empty-state h3 {
-    font-size: 27px;
+    font-size: 20px;
   }
   .empty-state p {
     font-size: 14px;
@@ -1792,7 +1743,7 @@ dialog::backdrop {
     width: 100%;
   }
   .story-detail h2 {
-    font-size: 36px;
+    font-size: 27px;
     margin: 20px 0;
   }
   .story-detail article > p {
@@ -1806,7 +1757,7 @@ dialog::backdrop {
     padding: 28px;
   }
   .contact-card h2 {
-    font-size: 34px;
+    font-size: 25px;
   }
   .contact-card p {
     font-size: 15px;
@@ -1824,7 +1775,7 @@ dialog::backdrop {
     padding: 24px 22px 22px;
   }
   .drawer-header h2 {
-    font-size: 27px;
+    font-size: 20px;
   }
   .cart-items {
     padding: 0 22px;
@@ -1841,7 +1792,7 @@ dialog::backdrop {
     height: 98px;
   }
   .cart-item-head h3 {
-    font-size: 21px;
+    font-size: 16px;
   }
   .cart-options {
     font-size: 12px;
@@ -1860,7 +1811,7 @@ dialog::backdrop {
     font-size: 14px;
   }
   .summary-line.grand-total strong {
-    font-size: 27px;
+    font-size: 20px;
   }
   .product-dialog {
     width: 94vw;
@@ -1876,13 +1827,13 @@ dialog::backdrop {
   .detail-image img {
     object-fit: contain;
     object-position: center;
-    background: var(--sand-2);
+    background: var(--blue);
   }
   .detail-body {
     padding: 25px 22px;
   }
   .detail-body h2 {
-    font-size: 32px;
+    font-size: 24px;
     margin: 12px 0;
   }
   .detail-description {
@@ -1919,13 +1870,13 @@ dialog::backdrop {
     padding: 22px 23px 18px;
   }
   .search-dialog h2 {
-    font-size: 30px;
+    font-size: 22px;
   }
   .search-input-wrap input {
     font-size: 14px;
   }
   .search-result strong {
-    font-size: 21px;
+    font-size: 16px;
   }
   .search-result small {
     font-size: 12px;
@@ -1948,10 +1899,10 @@ dialog::backdrop {
     height: 82px;
   }
   .checkout-summary .cart-item-head h3 {
-    font-size: 21px;
+    font-size: 16px;
   }
   .form-heading h2 {
-    font-size: 28px;
+    font-size: 21px;
   }
   .checkout-layout label {
     font-size: 14px;
@@ -1965,7 +1916,7 @@ dialog::backdrop {
     padding: 50px 0 65px;
   }
   .success-section h1 {
-    font-size: 39px;
+    font-size: 29px;
   }
   .success-section > p {
     font-size: 15px;
@@ -1995,7 +1946,7 @@ dialog::backdrop {
     gap: 27px 13px;
   }
   .product-info h3 {
-    font-size: 20px;
+    font-size: 15px;
   }
   .product-price {
     font-size: 14px;
@@ -2008,17 +1959,17 @@ dialog::backdrop {
     display: none;
   }
   .page-intro h1 {
-    font-size: 36px;
+    font-size: 27px;
   }
   .filter-tabs button {
     font-size: 12px;
     padding: 8px 10px;
   }
   .drawer-header h2 {
-    font-size: 25px;
+    font-size: 18px;
   }
   .cart-item-head h3 {
-    font-size: 20px;
+    font-size: 15px;
   }
   .cart-items {
     padding: 0 18px;
@@ -2040,7 +1991,7 @@ dialog::backdrop {
     flex: 1;
   }
   .footer-brand p {
-    font-size: 17px;
+    font-size: 13px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2064,23 +2015,23 @@ dialog::backdrop {
 .voucher-card,
 .service-card {
   padding: 46px;
-  background: var(--sand);
+  background: var(--soft);
   border: 1px solid var(--line-2);
-  border-radius: 7px;
+  border-radius: 4px;
 }
 .voucher-card h2,
 .service-card h2 {
-  font-size: 42px;
+  font-size: 31px;
   margin: 23px 0;
 }
 .voucher-card p,
 .service-card p {
   font-size: 16px;
-  color: var(--brown);
+  color: var(--ink-2);
   margin: 20px 0;
 }
 .service-card {
-  background: var(--sage);
+  background: var(--green);
 }
 .voucher-code {
   display: flex;
@@ -2093,7 +2044,6 @@ dialog::backdrop {
 }
 .voucher-code strong {
   font-size: 26px;
-  letter-spacing: 3px;
 }
 .demo-label {
   font-size: 12px !important;
@@ -2108,7 +2058,7 @@ dialog::backdrop {
 }
 .fulfilment-choice legend {
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 400;
   margin-bottom: 12px;
 }
 .checkout-layout .fulfilment-choice label {
@@ -2125,10 +2075,10 @@ dialog::backdrop {
   display: block;
   padding: 12px 17px;
   border: 1px solid var(--line-2);
-  border-radius: 5px;
+  border-radius: 4px;
 }
 .fulfilment-choice input:checked + span {
-  background: var(--sand-2);
+  background: var(--blue);
   border-color: var(--line-3);
 }
 .fulfilment-choice input:focus-visible + span {
@@ -2158,7 +2108,7 @@ dialog::backdrop {
   background: var(--paper);
   padding: 30px;
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: 4px;
 }
 .history-card header,
 .history-card footer {
@@ -2168,14 +2118,14 @@ dialog::backdrop {
   gap: 20px;
 }
 .history-card h2 {
-  font-size: 24px;
+  font-size: 18px;
   margin-top: 10px;
 }
 .order-badge {
-  background: var(--sage);
+  background: var(--green);
   padding: 7px 12px;
-  border-radius: 30px;
-  color: var(--olive);
+  border-radius: 4px;
+  color: var(--good);
   font-size: 12px;
 }
 .history-items {
@@ -2207,7 +2157,7 @@ dialog::backdrop {
 }
 .history-card footer strong {
   font-size: 23px;
-  color: var(--brown);
+  color: var(--ink-2);
 }
 .history-card footer p {
   font-size: 13px;
@@ -2220,7 +2170,7 @@ dialog::backdrop {
   }
   .voucher-card h2,
   .service-card h2 {
-    font-size: 33px;
+    font-size: 24px;
   }
   .voucher-code {
     flex-wrap: wrap;
@@ -2237,7 +2187,7 @@ dialog::backdrop {
     flex-direction: column;
   }
   .history-card h2 {
-    font-size: 22px;
+    font-size: 16px;
   }
   .order-badge {
     font-size: 11px;
@@ -2248,9 +2198,6 @@ dialog::backdrop {
   }
 }
 /* Readable commerce typography and consistent interactive targets. */
-.site-header {
-  box-shadow: 0 7px 24px #30281f05;
-}
 .product-info p {
   font-size: 15px;
   line-height: 1.75;
@@ -2281,15 +2228,15 @@ dialog::backdrop {
   font-size: 13px;
 }
 .product-photo {
-  border-radius: 8px;
+  border-radius: 4px;
 }
 .voucher-card,
 .service-card,
 .history-card {
-  border-radius: 12px;
+  border-radius: 4px;
 }
 .checkout-summary {
-  border-radius: 10px;
+  border-radius: 4px;
 }
 .fulfilment-choice label span {
   min-height: 48px;
@@ -2346,10 +2293,10 @@ dialog::backdrop {
     left: 0;
     right: 0;
     top: 100%;
-    background: var(--cream);
+    background: var(--page);
     border-bottom: 1px solid var(--line);
     padding: 12px 22px 22px;
-    box-shadow: 0 12px 20px #3524180d;
+    box-shadow: 0 6px 12px rgb(0 0 0 / 0.08);
   }
   .site-header nav.open {
     display: flex;

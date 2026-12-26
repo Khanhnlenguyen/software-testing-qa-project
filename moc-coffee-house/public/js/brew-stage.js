@@ -31,10 +31,7 @@ function inWorker(canvas, { onState, ...options }) {
 }
 
 async function onPage(canvas, options) {
-  const [{ createGlass }] = await Promise.all([
-    import('./brew-glass.js'),
-    document.fonts.load('500 100px Lora', 'Mộc'),
-  ]);
+  const { createGlass } = await import('./brew-glass.js');
   return createGlass(canvas, options);
 }
 

@@ -5,6 +5,11 @@
 - Vẽ lại toàn bộ biểu đồ của README bằng Matplotlib và seaborn trong một notebook chạy thật, thay cho bộ hình SVG cũ
 - Vẽ lại sáu sơ đồ bằng draw.io, kèm tệp nguồn
 - CI chạy lại notebook sau mỗi lần đẩy mã
+- Toàn bộ website đổi sang cùng kiểu với biểu đồ và sơ đồ: chữ Arial, nền trắng, màu tab10 của Matplotlib, khung kiểu draw.io, có cả giao diện tối
+- Biểu đồ ở trang Chất lượng có khung, vạch chia và tên trục; ma trận truy vết và điểm Lighthouse vẽ thành bảng nhiệt
+- Bỏ các tệp phông tải kèm nên trang mở nhẹ hơn
+- Sửa kết quả tìm kiếm bị đẩy tên món sang phải
+- Chụp lại toàn bộ hình website trong README
 
 ## 4.0.0 – 24/12/2026
 

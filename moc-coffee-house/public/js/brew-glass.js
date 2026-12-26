@@ -3,6 +3,9 @@ import { brew } from '/domain/brew/recipe.mjs';
 import { DRINKS, toRgb } from './brew-drinks.js';
 import { FRAGMENT, MAX_CUBES, VERTEX } from './brew-shader.js';
 
+/** Tên món viết sau ly, cùng phông với cả trang. */
+const WORD_FONT = "bold SIZEpx Arial, 'Helvetica Neue', sans-serif";
+
 const VECTORS = {
   float: (gl, at, value) => gl.uniform1f(at, value),
   int: (gl, at, value) => gl.uniform1i(at, value),
@@ -166,15 +169,16 @@ export async function createGlass(canvas, { view, still = false, onState = () =>
     pen.textAlign = 'center';
     pen.textBaseline = 'alphabetic';
     pen.fillStyle = drink.words;
+    pen.globalAlpha = dark ? 0.55 : 1;
     // Chữ có dấu cao hơn chữ thường, nên cỡ chữ suy từ khung bao thật của từng từ.
     const probe = 200;
-    pen.letterSpacing = `${-0.035 * probe}px`;
-    pen.font = `500 ${probe}px Lora, Georgia, serif`;
+    pen.letterSpacing = `${-0.02 * probe}px`;
+    pen.font = WORD_FONT.replace('SIZE', probe);
     const box = pen.measureText(drink.word);
     const room = word.bottom - word.top;
     const fit = Math.min(word.width / box.width, room / box.actualBoundingBoxAscent);
-    pen.letterSpacing = `${-0.035 * probe * fit}px`;
-    pen.font = `500 ${probe * fit}px Lora, Georgia, serif`;
+    pen.letterSpacing = `${-0.02 * probe * fit}px`;
+    pen.font = WORD_FONT.replace('SIZE', probe * fit);
     pen.fillText(
       drink.word,
       x,
@@ -263,7 +267,7 @@ export async function createGlass(canvas, { view, still = false, onState = () =>
 
   const goal = () => {
     const base = toRgb(drink.wall);
-    return dark ? base.map((value) => value * 0.42) : base;
+    return dark ? base.map((value) => value * 0.26) : base;
   };
 
   function advance(dt) {
@@ -386,6 +390,7 @@ export async function createGlass(canvas, { view, still = false, onState = () =>
     },
     setDark(value) {
       dark = value;
+      if (drink) paintWords();
       if (recipe) wake();
     },
     /** Gọi khi khung vẽ đổi kích thước hoặc bố cục. */

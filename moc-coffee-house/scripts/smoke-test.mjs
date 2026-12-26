@@ -32,7 +32,7 @@ const checks = {
   'Sáu trang chính mở được': async () => {
     for (const [path, text] of [
       ['/', 'Mộc Coffee House'],
-      ['/lab', 'TRAFFIC INSIGHTS'],
+      ['/lab', 'DevTools Lab'],
       ['/san-loi', 'Tủ tiêu bản'],
       ['/chat-luong', 'Bảng điều khiển kiểm thử'],
       ['/dot-bien', 'Phòng đột biến'],

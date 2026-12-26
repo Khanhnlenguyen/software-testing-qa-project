@@ -68,8 +68,11 @@ function renderPyramid({ cases, endToEnd }) {
       label: level,
       note: LEVEL_NOTES[level],
       value: vi(at(level)),
-      segments: [{ value: at(level), tip: `${vi(at(level))} ca|Tầng ${level}` }],
+      segments: [
+        { value: at(level), tone: level.toLowerCase(), tip: `${vi(at(level))} ca|Tầng ${level}` },
+      ],
     })),
+    { axis: 'Số ca' },
   );
 }
 
@@ -149,7 +152,11 @@ function renderCoverage({ coverage: { files } }) {
       value: branches,
       tip: `${percent(branches)} nhánh|${file}, dòng ${percent(lines)}`,
     })),
-    { from: Math.floor((lowest - 1) / 10) * 10, threshold: COVERAGE_THRESHOLD },
+    {
+      from: Math.floor((lowest - 1) / 10) * 10,
+      threshold: COVERAGE_THRESHOLD,
+      axis: 'Độ phủ nhánh (%), nét đứt là ngưỡng',
+    },
   );
   $('#coverage-table').replaceChildren(
     table(
@@ -176,9 +183,10 @@ function renderMutation({ mutation }) {
       value: percent((killed / (killed + survived)) * 100),
       segments: [
         { value: killed, tone: 'good', tip: `${vi(killed)} đột biến bị phát hiện|${file}` },
-        { value: survived, tone: 'bad', tip: `${vi(survived)} đột biến còn sống|${file}` },
+        { value: survived, tone: 'alive', tip: `${vi(survived)} đột biến còn sống|${file}` },
       ],
     })),
+    { axis: 'Số đột biến', room: 1.3 },
   );
   $('#survivors').replaceChildren(
     table(
@@ -233,18 +241,39 @@ function renderLighthouse({ lighthouse }) {
   const { pages, runs, version, measuredAt, target } = lighthouse;
   $('#lighthouse-note').textContent =
     `Trung vị của ${runs} lần chạy Lighthouse ${version} ngày ${day(measuredAt)} trên ${target}. Điểm Hiệu năng dao động theo máy đo.`;
+  const HEADERS = ['Hiệu năng', 'Tiếp cận', 'Thực hành tốt', 'SEO', 'LCP', 'TBT', 'CLS'];
+  // Thang màu từ 70 tới 100 điểm, giống hình trong notebook.
+  const step = (score) => Math.min(6, Math.max(1, Math.ceil((score - 70) / 5)));
+  const score = (value) =>
+    element('td', {
+      children: [element('span', { class: `heat step-${step(value)}`, text: value })],
+    });
+  const rows = pages.map((page) => {
+    const device = page.device === 'mobile' ? 'điện thoại' : 'máy tính';
+    return element('tr', {
+      children: [
+        element('td', { text: `${page.title}, ${device}` }),
+        ...[page.performance, page.accessibility, page.bestPractices, page.seo].map(score),
+        element('td', { text: `${vi(page.lcpMs / 1000, 1)} giây` }),
+        element('td', { text: `${vi(page.tbtMs)} ms` }),
+        element('td', { text: vi(page.cls, 3) }),
+      ],
+    });
+  });
   $('#lighthouse').replaceChildren(
-    table(
-      ['Trang', 'Thiết bị', 'Hiệu năng', 'Tiếp cận', 'Thực hành tốt', 'SEO', 'LCP', 'TBT', 'CLS'],
-      pages.map((page) => [
-        page.title,
-        page.device === 'mobile' ? 'Điện thoại' : 'Máy tính',
-        ...[page.performance, page.accessibility, page.bestPractices, page.seo].map(String),
-        `${vi(page.lcpMs / 1000, 1)} giây`,
-        `${vi(page.tbtMs)} ms`,
-        vi(page.cls, 3),
-      ]),
-    ),
+    element('table', {
+      class: 'scores',
+      children: [
+        element('thead', {
+          children: [
+            element('tr', {
+              children: ['Trang', ...HEADERS].map((text) => element('th', { text, scope: 'col' })),
+            }),
+          ],
+        }),
+        element('tbody', { children: rows }),
+      ],
+    }),
   );
 }
 
@@ -299,10 +328,12 @@ function renderDefects({ defects }) {
       segments: [
         {
           value: found.length,
+          tone: 'defect',
           tip: `${found.length} lỗi|${found.map((defect) => defect.id).join(', ')}`,
         },
       ],
     })),
+    { axis: 'Số lỗi' },
   );
   $('#defects').replaceChildren(
     ...table(

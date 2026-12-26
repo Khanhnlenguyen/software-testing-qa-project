@@ -1,12 +1,10 @@
 .intro {
-  display: grid;
-  grid-template-columns: auto minmax(0, 60ch);
-  gap: 16px 56px;
-  align-items: end;
-  padding: 52px 0 32px;
+  padding: 36px 0 24px;
 }
-.intro h1 {
-  font-size: clamp(42px, 6vw, 68px);
+.intro p {
+  max-width: 84ch;
+  margin-top: 10px;
+  color: var(--ink-2);
 }
 .deck {
   display: grid;
@@ -40,38 +38,32 @@
   gap: 20px 48px;
   margin-bottom: 36px;
   padding: 28px 32px;
-  border-radius: 10px;
-  background: var(--deep);
-  color: #edf3ec;
+  border: 1px solid var(--yellow-line);
+  background: var(--yellow);
 }
 .verdict .score {
   margin-bottom: 8px;
-  font: 500 76px/1 var(--serif);
-  letter-spacing: -0.03em;
+  font: 700 44px/1.1 var(--sans);
 }
 .verdict p + p {
   margin-top: 10px;
 }
 .verdict th,
 .verdict td {
-  border-color: #3a5547;
-}
-.verdict thead th {
-  color: #b9cbbf;
+  border-color: var(--yellow-line);
 }
 .verdict tbody th {
-  font-weight: 500;
+  font-weight: 700;
 }
 .survivors {
   grid-column: 1 / -1;
-  color: #cfdcd2;
 }
 .survivors button {
   margin: 4px 4px 4px 8px;
   padding: 6px 12px;
-  border: 1px solid #6f8c7c;
-  border-radius: 6px;
-  background: none;
+  border: 1px solid var(--field-line);
+  border-radius: 4px;
+  background: var(--surface);
 }
 
 .bench {
@@ -94,7 +86,7 @@
 .picks button {
   padding: 7px 14px;
   border: 1px solid var(--field-line);
-  border-radius: 999px;
+  border-radius: 4px;
   background: var(--surface);
   font-size: 15px;
 }
@@ -116,7 +108,7 @@
   text-align: left;
 }
 .files b {
-  font-weight: 500;
+  font-weight: 700;
 }
 .files small {
   font-size: 13px;
@@ -132,14 +124,14 @@
   padding: 14px 0;
   border: 1px solid var(--line);
   border-top: 0;
-  border-radius: 0 0 8px 8px;
+  border-radius: 0;
   background: var(--surface);
   list-style: none;
   counter-reset: line;
   font:
-    14px/1.65 ui-monospace,
-    'Cascadia Code',
-    Consolas,
+    14px/1.65 Consolas,
+    'Liberation Mono',
+    'Courier New',
     monospace;
 }
 .code > li {
@@ -196,19 +188,22 @@ button.gutter {
   font-style: italic;
 }
 .code .word {
-  color: #7a3e9d;
+  color: #7f2fa8;
 }
 .code .text {
-  color: var(--accent);
+  color: #a31515;
 }
 .code .digit {
-  color: #a4452a;
+  color: #0a7a52;
 }
 :root[data-theme='dark'] .code .word {
-  color: #d3a6f2;
+  color: #cf9ff0;
 }
 :root[data-theme='dark'] .code .digit {
-  color: #ffb39c;
+  color: #7fd6ac;
+}
+:root[data-theme='dark'] .code .text {
+  color: #f0a08c;
 }
 
 .mutants {
@@ -216,7 +211,7 @@ button.gutter {
   margin: 6px 14px 12px 76px;
   padding: 0;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--surface);
   overflow: hidden;
   list-style: none;
@@ -242,8 +237,8 @@ button.gutter {
   background: var(--soft);
 }
 .mutants button[aria-pressed='true'] {
-  background: var(--warn-soft);
-  color: var(--on-warn-soft);
+  background: var(--yellow);
+  color: var(--ink);
 }
 .mutants code {
   font: inherit;
@@ -254,7 +249,7 @@ button.gutter {
   font: 400 14px/1.5 var(--sans);
 }
 .mutants .fate {
-  font-weight: 600;
+  font-weight: 700;
 }
 .mutants .killed .fate {
   color: var(--good);
@@ -263,11 +258,11 @@ button.gutter {
   color: var(--bad);
 }
 .mutants del {
-  background: var(--bad-soft);
+  background: var(--red);
   color: color-mix(in srgb, var(--bad) 72%, var(--ink));
 }
 .mutants ins {
-  background: var(--good-soft);
+  background: var(--green);
   color: color-mix(in srgb, var(--good) 72%, var(--ink));
   text-decoration: none;
 }
@@ -280,12 +275,18 @@ button.gutter {
   max-height: calc(100vh - 32px);
   overflow-y: auto;
   padding: 24px;
-  border-radius: 10px;
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--green-line);
+}
+.suite-inner {
+  padding-top: 0;
 }
 .suite h2 {
-  font-size: 26px;
+  margin: 0 -24px 14px;
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--green-line);
+  background: var(--green);
+  font-size: 17px;
 }
 #suite-note {
   margin: 4px 0 18px;
@@ -314,7 +315,7 @@ button.gutter {
   background: var(--line);
 }
 .dots .pass {
-  background: #2f9e6b;
+  background: var(--tab-green);
 }
 .dots .fail {
   border-radius: 3px;
@@ -331,7 +332,7 @@ button.gutter {
 }
 .outcome h3 {
   margin: 0 0 4px;
-  font: 500 32px/1.2 var(--serif);
+  font: 700 22px/1.3 var(--sans);
 }
 .outcome .killed {
   color: var(--good);
@@ -357,7 +358,7 @@ button.gutter {
 }
 .outcome li strong {
   display: block;
-  font-weight: 500;
+  font-weight: 700;
 }
 .outcome li span {
   color: var(--ink-2);
@@ -395,7 +396,6 @@ button.gutter {
 }
 
 @media (max-width: 1000px) {
-  .intro,
   .deck,
   .verdict,
   .bench {
@@ -410,7 +410,10 @@ button.gutter {
   }
   .suite-inner {
     max-height: none;
-    padding: 18px;
+    padding: 0 18px 18px;
+  }
+  .suite h2 {
+    margin-inline: -18px;
   }
   .dots i {
     width: 12px;

@@ -87,7 +87,7 @@ function paintSection(id) {
   section.style.setProperty('--wall', drink.wall);
   section.style.setProperty('--words', drink.words);
   section.style.setProperty('--on-wall', drink.ink);
-  section.dataset.tone = isDark() || drink.night ? 'night' : 'day';
+  section.dataset.tone = isDark() ? 'night' : 'day';
 }
 
 function describe(recipe) {

@@ -32,7 +32,7 @@ describe('Trang và tài nguyên tĩnh', () => {
   test('API24 [RQ01] Trang Lab tách khỏi cửa hàng', async () => {
     const response = await app.get('/lab');
     assert.equal(response.status, 200);
-    assert.ok((await response.text()).includes('TRAFFIC INSIGHTS'));
+    assert.ok((await response.text()).includes('DevTools Lab'));
   });
   test('API25 [RQ01] JavaScript và mô-đun đúng kiểu MIME', async () => {
     for (const file of [

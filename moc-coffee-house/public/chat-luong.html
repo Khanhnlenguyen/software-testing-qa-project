@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#16281f" />
+    <meta name="theme-color" content="#dae8fc" />
     <meta
       name="description"
       content="Số liệu kiểm thử thật của dự án Mộc Coffee House: truy vết, độ phủ, đột biến, tải và hồ sơ lỗi."
@@ -12,7 +12,6 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/assets/icon.svg" type="image/svg+xml" />
     <script src="/js/theme.js"></script>
-    <link rel="stylesheet" href="/css/fonts.css" />
     <link rel="stylesheet" href="/css/site.css" />
     <link rel="stylesheet" href="/css/chat-luong.css" />
     <script type="module" src="/js/chat-luong.js"></script>
@@ -84,7 +83,7 @@
           <p class="takeaway" id="mutation-note"></p>
           <div class="legend" aria-hidden="true">
             <span><i class="swatch good"></i>Bị bộ test phát hiện</span>
-            <span><i class="swatch bad"></i>Còn sống</span>
+            <span><i class="swatch alive"></i>Còn sống</span>
           </div>
           <div id="mutation" class="bars"></div>
           <p class="more"><a href="/dot-bien">Tự cấy đột biến trong trình duyệt</a></p>
@@ -100,7 +99,7 @@
           </details>
         </section>
 
-        <section class="panel wide" aria-labelledby="load-title">
+        <section class="panel wide speed" aria-labelledby="load-title">
           <h2 id="load-title">Thời gian phản hồi khi tải tăng</h2>
           <p class="takeaway" id="load-note"></p>
           <div id="load" class="histograms"></div>
@@ -116,7 +115,7 @@
           </details>
         </section>
 
-        <section class="panel wide" aria-labelledby="pulse-title">
+        <section class="panel wide speed" aria-labelledby="pulse-title">
           <div class="panel-head">
             <div>
               <h2 id="pulse-title">Máy chủ ngay lúc này</h2>
@@ -129,7 +128,7 @@
           <div id="pulse" class="pulse"></div>
         </section>
 
-        <section class="panel wide" id="lighthouse-panel" aria-labelledby="lighthouse-title">
+        <section class="panel wide speed" id="lighthouse-panel" aria-labelledby="lighthouse-title">
           <h2 id="lighthouse-title">Điểm Lighthouse</h2>
           <p class="takeaway" id="lighthouse-note"></p>
           <div
@@ -141,7 +140,7 @@
           ></div>
         </section>
 
-        <section class="panel wide" aria-labelledby="library-title">
+        <section class="panel wide library-panel" aria-labelledby="library-title">
           <div class="panel-head">
             <div>
               <h2 id="library-title">Thư viện C#, trước và sau khi sửa</h2>
@@ -169,7 +168,7 @@
           </details>
         </section>
 
-        <section class="panel wide" aria-labelledby="defects-title">
+        <section class="panel wide defects-panel" aria-labelledby="defects-title">
           <h2 id="defects-title">Lỗi tìm được trong chính dự án này</h2>
           <p class="takeaway" id="defects-note"></p>
           <div class="defects">

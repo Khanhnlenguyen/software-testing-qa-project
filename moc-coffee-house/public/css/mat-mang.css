@@ -1,12 +1,10 @@
 .intro {
-  display: grid;
-  grid-template-columns: auto minmax(0, 62ch);
-  gap: 16px 56px;
-  align-items: end;
-  padding: 52px 0 32px;
+  padding: 36px 0 24px;
 }
-.intro h1 {
-  font-size: clamp(42px, 6vw, 68px);
+.intro p {
+  max-width: 84ch;
+  margin-top: 10px;
+  color: var(--ink-2);
 }
 .scenes {
   display: flex;
@@ -21,19 +19,27 @@
 .stage {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--surface);
+  gap: 20px;
 }
 .stage article {
   min-width: 0;
-  padding: 26px 30px 30px;
+  padding: 0 24px 24px;
+  border: 1px solid var(--green-line);
+  background: var(--surface);
 }
-.stage article + article {
-  border-left: 1px solid var(--line);
+.stage #unkeyed {
+  border-color: var(--red-line);
 }
 .stage h2 {
-  font-size: 28px;
+  margin: 0 -24px 12px;
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--green-line);
+  background: var(--green);
+  font-size: 17px;
+}
+#unkeyed h2 {
+  border-color: var(--red-line);
+  background: var(--red);
 }
 .stage h2 + p {
   color: var(--ink-2);
@@ -41,7 +47,7 @@
 .stage h3 {
   margin: 18px 0 8px;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .wire svg {
@@ -50,7 +56,7 @@
   margin-top: 16px;
 }
 .wire text {
-  font: 500 13px var(--sans);
+  font: 13px var(--sans);
   fill: var(--ink-2);
 }
 .wire .lane {
@@ -65,10 +71,10 @@
   stroke-width: 1.5;
 }
 line.request {
-  stroke: #d08a10;
+  stroke: var(--tab-orange);
 }
 line.response {
-  stroke: #2f9e6b;
+  stroke: var(--tab-green);
 }
 .packet rect {
   stroke-width: 1.5;
@@ -78,18 +84,18 @@ line.response {
   stroke-width: 1.5;
 }
 .packet.request rect {
-  fill: #f2b13a;
-  stroke: #6b4300;
+  fill: #ffe6cc;
+  stroke: #b35900;
 }
 .packet.request path {
-  stroke: #6b4300;
+  stroke: #b35900;
 }
 .packet.response rect {
-  fill: #6fd0a0;
-  stroke: #0d4a30;
+  fill: #d5e8d4;
+  stroke: #1f7a1f;
 }
 .packet.response path {
-  stroke: #0d4a30;
+  stroke: #1f7a1f;
 }
 .drop {
   stroke: var(--bad);
@@ -152,11 +158,11 @@ line.response {
   font-variant-numeric: tabular-nums;
 }
 .ledger li ~ li {
-  background: var(--bad-soft);
+  background: var(--red);
 }
 .bill {
   margin-top: 12px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--good);
 }
 .bill.over,
@@ -165,17 +171,13 @@ line.response {
 }
 
 .crowd {
-  margin-top: 72px;
+  margin-top: 48px;
 }
 .crowd-head {
   display: grid;
   grid-template-columns: 1fr minmax(300px, 420px);
   gap: 24px 56px;
   align-items: end;
-}
-.crowd h2,
-.why h2 {
-  font-size: clamp(30px, 3.6vw, 44px);
 }
 #theory {
   max-width: 52ch;
@@ -191,7 +193,7 @@ line.response {
   justify-content: space-between;
 }
 #settings output {
-  font-weight: 600;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 #settings input {
@@ -214,17 +216,15 @@ line.response {
 .crowd-result h3 {
   margin: 0;
   font-size: 17px;
-  font-weight: 600;
+  font-weight: 700;
 }
 .big {
   margin: 4px 0 14px;
-  font: 500 64px/1.1 var(--serif);
-  letter-spacing: -0.03em;
+  font: 700 40px/1.2 var(--sans);
   color: var(--good);
 }
 .big small {
   font: 400 17px/1.4 var(--sans);
-  letter-spacing: 0;
   color: var(--ink);
 }
 .crowd-result svg {
@@ -232,13 +232,13 @@ line.response {
   width: 100%;
 }
 .crowd .once {
-  fill: #2f9e6b;
+  fill: var(--tab-blue);
 }
 .crowd .none {
   fill: var(--line);
 }
 .crowd .twice {
-  fill: var(--bad);
+  fill: var(--tab-orange);
 }
 .crowd dl {
   margin: 18px 0 12px;
@@ -250,7 +250,7 @@ line.response {
   border-bottom: 1px solid var(--line);
 }
 .crowd dd {
-  font-weight: 600;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 .note {
@@ -258,7 +258,7 @@ line.response {
   font-size: 15px;
 }
 .why {
-  margin-top: 72px;
+  margin-top: 48px;
 }
 .why p {
   max-width: 74ch;
@@ -295,7 +295,6 @@ line.response {
 }
 
 @media (max-width: 860px) {
-  .intro,
   .stage,
   .crowd-head,
   .crowd-result {
@@ -304,15 +303,11 @@ line.response {
   .intro {
     padding: 32px 0 24px;
   }
-  .intro h1 {
-    max-width: none;
-  }
   .stage article {
-    padding: 22px 16px;
+    padding: 0 16px 20px;
   }
-  .stage article + article {
-    border-top: 1px solid var(--line);
-    border-left: 0;
+  .stage h2 {
+    margin-inline: -16px;
   }
   .ledger {
     min-height: 0;

@@ -1,13 +1,12 @@
 /**
  * Service worker của Mộc.
  * - Trang, mã, dữ liệu và danh mục: ưu tiên mạng, mất mạng mới dùng bản đã lưu.
- * - Ảnh và phông chữ: trả bản đã lưu ngay rồi cập nhật ngầm.
+ * - Ảnh: trả bản đã lưu ngay rồi cập nhật ngầm.
  * - Đơn hàng và mọi yêu cầu ghi dữ liệu: không bao giờ lưu, luôn đi thẳng tới máy chủ.
  */
-const CACHE = 'moc-v4';
+const CACHE = 'moc-v5';
 const SHELL = [
   '/',
-  '/css/fonts.css',
   '/css/store.css',
   '/css/tracking.css',
   '/css/home.css',
@@ -52,11 +51,6 @@ const SHELL = [
   '/assets/matcha-card.webp',
   '/assets/peach-card.webp',
   '/assets/lemon-card.webp',
-  '/assets/be-vietnam-regular.woff2',
-  '/assets/be-vietnam-medium.woff2',
-  '/assets/be-vietnam-semibold.woff2',
-  '/assets/lora-regular.woff2',
-  '/assets/lora-italic.woff2',
 ];
 const CACHEABLE_API = new Set(['/api/products', '/api/promotions']);
 

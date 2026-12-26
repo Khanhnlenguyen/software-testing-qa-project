@@ -12,12 +12,12 @@ body {
   --edge: max(48px, calc((100vw - 1240px) / 2));
 }
 .brew {
-  --wall: #d99a5b;
-  --words: #fff1dc;
-  --on-wall: #2a170b;
-  --pill: rgb(255 253 249 / 0.46);
-  --strong: #2a1a10;
-  --on-strong: #fff8ec;
+  --wall: #ffe6cc;
+  --words: #ffffff;
+  --on-wall: #1a1a1a;
+  --pill: rgb(255 255 255 / 0.75);
+  --strong: #1f77b4;
+  --on-strong: #ffffff;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -28,15 +28,19 @@ body {
   color: var(--on-wall);
   transition: background 0.5s ease-out;
 }
-/* Phông tối: giao diện tối, hoặc món có phông vốn đã tối như Espresso. */
+/* Giao diện tối: phông của món được pha tối đi. */
 .brew[data-tone='night'] {
-  --pill: rgb(0 0 0 / 0.3);
-  --strong: #fbeedd;
-  --on-strong: #2a1a10;
-  color: var(--words);
+  --pill: rgb(0 0 0 / 0.4);
+  --strong: #6baed6;
+  --on-strong: #0d0d0d;
+  color: #f2f2f2;
+}
+:root[data-theme='dark'] .brew-drinks,
+:root[data-theme='dark'] .brew-drinks label:hover span {
+  background: rgb(0 0 0 / 0.2);
 }
 :root[data-theme='dark'] .brew {
-  background: color-mix(in srgb, var(--wall) 42%, black);
+  background: color-mix(in srgb, var(--wall) 26%, black);
 }
 .brew-canvas {
   position: absolute;
@@ -72,8 +76,7 @@ body {
 }
 .brew-copy h1 {
   margin: 4px 0 12px;
-  font: 500 clamp(28px, 2.7vw, 38px) / 1.18 var(--serif);
-  letter-spacing: -0.025em;
+  font: 700 clamp(24px, 2.1vw, 30px) / 1.25 var(--sans);
 }
 .brew-copy p {
   margin: 0;
@@ -102,7 +105,7 @@ body {
 }
 .brew-title h2 {
   margin: 0 0 12px;
-  font: 500 24px/1.25 var(--serif);
+  font: 700 20px/1.3 var(--sans);
 }
 .brew-option {
   display: grid;
@@ -121,7 +124,7 @@ body {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
-  border-radius: 999px;
+  border-radius: 4px;
   background: var(--pill);
 }
 .brew-option input,
@@ -138,9 +141,9 @@ body {
   display: grid;
   place-items: center;
   min-height: 40px;
-  border-radius: 999px;
+  border-radius: 4px;
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 400;
 }
 .brew-option input:checked + span {
   background: var(--strong);
@@ -167,7 +170,7 @@ body {
 .brew-actions button {
   min-height: 50px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 4px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -219,7 +222,7 @@ body {
   padding: 0;
   border: 0;
   border-top: 1px solid color-mix(in srgb, currentcolor 30%, transparent);
-  background: rgb(255 253 249 / 0.14);
+  background: rgb(255 255 255 / 0.3);
 }
 .brew-drinks > div {
   display: grid;
@@ -241,7 +244,7 @@ body {
   line-height: 1.35;
 }
 .brew-drinks b {
-  font-weight: 500;
+  font-weight: 400;
 }
 .brew-drinks small {
   font-size: 14px;
@@ -253,35 +256,33 @@ body {
   font-weight: 700;
 }
 .brew-drinks label:hover span {
-  background: rgb(255 253 249 / 0.16);
+  background: rgb(255 255 255 / 0.3);
 }
 
-/* Bốn căn phòng phía sau quầy, dùng màu của khu kiểm thử. */
+/* Bốn căn phòng phía sau quầy. Mỗi phòng một màu khung như trong sơ đồ của dự án. */
 .counter {
-  background: #16281f;
-  color: #edf3ec;
+  border-top: 1px solid var(--line);
+  background: var(--soft);
 }
 .counter-inner {
-  padding: 92px var(--edge) 84px;
+  padding: 64px var(--edge) 56px;
 }
 .counter header {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
   gap: 24px 64px;
   align-items: end;
-  margin-bottom: 44px;
+  margin-bottom: 28px;
 }
 .counter h2 {
-  max-width: 13ch;
   margin: 0;
-  font: 500 clamp(36px, 4.6vw, 62px) / 1.08 var(--serif);
-  letter-spacing: -0.03em;
+  font: 700 clamp(26px, 2.6vw, 32px) / 1.25 var(--sans);
 }
 .counter header p {
   max-width: 48ch;
   margin: 0;
-  font-size: 17px;
-  color: #cfdcd2;
+  font-size: 16px;
+  color: var(--ink-2);
 }
 .counter-rooms {
   margin: 0;
@@ -293,8 +294,8 @@ body {
   grid-template-columns: 300px 1fr;
   gap: 20px 48px;
   align-items: center;
-  padding: 24px 0;
-  border-top: 1px solid #3a5547;
+  padding: 20px 0;
+  border-top: 1px solid var(--line-2);
 }
 .room-text {
   display: grid;
@@ -303,11 +304,11 @@ body {
   align-items: baseline;
 }
 .room-text strong {
-  font: 500 30px/1.2 var(--serif);
+  font: 700 20px/1.3 var(--sans);
 }
 .room-text span {
   max-width: 52ch;
-  color: #cfdcd2;
+  color: var(--ink-2);
 }
 .counter-rooms a:hover strong {
   text-decoration: underline;
@@ -319,13 +320,21 @@ body {
   align-items: center;
   justify-content: center;
   height: 104px;
-  border-radius: 6px;
-  background: #20382c;
+  border: 1px solid var(--room-line);
+  border-radius: 4px;
+  background: var(--room);
   overflow: hidden;
+}
+:root[data-theme='dark'] .room-art {
+  filter: brightness(0.82);
+}
+.room-mutant {
+  --room: #fff2cc;
+  --room-line: #d6b656;
 }
 .room-mutant code {
   font-size: 15px;
-  color: #dfe9e1;
+  color: #1a1a1a;
 }
 .room-mutant del,
 .room-mutant ins {
@@ -334,15 +343,17 @@ body {
   text-decoration: none;
 }
 .room-mutant del {
-  background: #5a2a20;
-  color: #ffc9b8;
+  background: #f8cecc;
+  color: #7a1c16;
   text-decoration: line-through;
 }
 .room-mutant ins {
-  background: #2f6b4c;
-  color: #d6ffe4;
+  background: #d5e8d4;
+  color: #1d4d1d;
 }
 .room-packets {
+  --room: #dae8fc;
+  --room-line: #6c8ebf;
   position: relative;
 }
 .room-packets::before,
@@ -352,7 +363,7 @@ body {
   top: 18px;
   bottom: 18px;
   width: 2px;
-  background: #6f8c7c;
+  background: #6c8ebf;
 }
 .room-packets::before {
   left: 54px;
@@ -365,8 +376,8 @@ body {
   left: 62px;
   width: 26px;
   height: 14px;
-  border-radius: 3px;
-  background: #e0a021;
+  border-radius: 2px;
+  background: #ff7f0e;
 }
 .room-packets i:nth-child(1) {
   top: 22px;
@@ -375,22 +386,25 @@ body {
 .room-packets i:nth-child(2) {
   top: 45px;
   translate: 60px;
-  background: #d5573b;
+  background: #d62728;
   rotate: 18deg;
 }
 .room-packets i:nth-child(3) {
   top: 68px;
   translate: 24px;
-  background: #4fae7e;
+  background: #2ca02c;
 }
 .room-bug {
-  background: #dfe8d8;
+  --room: #f8cecc;
+  --room-line: #b85450;
 }
 .room-bug svg {
   width: 96px;
   height: 96px;
 }
 .room-bars {
+  --room: #ffffff;
+  --room-line: #1a1a1a;
   gap: 10px;
   align-items: flex-end;
   padding: 18px;
@@ -398,7 +412,7 @@ body {
 .room-bars i {
   width: 28px;
   height: 100%;
-  background: #4fae7e;
+  background: #1f77b4;
   transform-origin: bottom;
 }
 .room-bars i:nth-child(1) {
@@ -418,8 +432,8 @@ body {
 .slow {
   position: relative;
   display: grid;
-  background: #2b1a10;
-  color: #fff6e8;
+  background: #1a1a1a;
+  color: #ffffff;
 }
 .slow-photo {
   grid-area: 1 / 1;
@@ -452,18 +466,17 @@ body {
   z-index: 1;
   width: min(56%, 720px);
   padding: 40px 90px 40px var(--edge);
-  background: linear-gradient(90deg, #24140bf2 45%, #24140b00);
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.8) 45%, transparent);
 }
 .slow-copy h2 {
-  max-width: 15ch;
+  max-width: 20ch;
   margin: 0 0 16px;
-  font: 500 clamp(30px, 3.4vw, 46px) / 1.15 var(--serif);
-  letter-spacing: -0.025em;
+  font: 700 clamp(24px, 2.4vw, 32px) / 1.25 var(--sans);
 }
 .slow-copy p {
   max-width: 40ch;
   margin: 0 0 22px;
-  color: #f1dfc8;
+  color: #e6e6e6;
 }
 
 .slow .underlined-link {

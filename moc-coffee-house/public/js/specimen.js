@@ -2,8 +2,8 @@
  * Vẽ một con bọ bằng SVG từ một chuỗi định danh. Cùng định danh luôn cho cùng một hình,
  * nên mỗi lỗi trong bộ sưu tập có diện mạo riêng mà không cần tệp ảnh nào.
  */
-const SHELLS = ['#a4452a', '#2f6b57', '#7a4b86', '#b07a1e', '#2d5f8a', '#8a3550', '#5b6b2c'];
-const INK = '#1d2621';
+const SHELLS = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd', '#8c564b', '#e377c2'];
+const INK = '#1a1a1a';
 
 function seeded(text) {
   let value = 2166136261;

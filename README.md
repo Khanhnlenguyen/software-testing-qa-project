@@ -367,12 +367,11 @@ dotnet test unit-tests/MethodLibrary.Tests
 - WebKit của Playwright gần với Safari nhưng không phải Safari. Điện thoại thật chưa được kiểm tra.
 - Ly nước 3D cần WebGL. Máy không có bộ xử lý đồ họa chỉ thấy một khung hình tĩnh, máy không có WebGL thấy ảnh chụp của món.
 - axe-core chỉ phát hiện một phần vấn đề tiếp cận, chưa thay thế việc thử với trình đọc màn hình.
-- Trang Chất lượng trên web công khai đang hiển thị lần đo ngay trước đó (440 ca). Netlify giới hạn số lần triển khai mỗi tháng nên số liệu trong README và trong kho mã mới hơn một bản.
+- Web công khai đang chậm hơn kho mã một bản: vẫn hiện phông và màu cũ, trang Chất lượng hiện lần đo trước đó (440 ca). Netlify giới hạn số lần triển khai mỗi tháng; hình trong README chụp từ bản mới, chạy `npm start` là thấy đúng như hình.
 - Đơn hàng chỉ là mô phỏng. Trên web công khai, đơn bị xóa sau 24 giờ; trên máy cục bộ, đơn mất khi máy chủ khởi động lại.
 
 ## Nguồn tài nguyên
 
-- Font Be Vietnam Pro và Lora từ Google Fonts, giấy phép OFL kèm trong [`assets/`](moc-coffee-house/public/assets)
 - Ảnh đồ uống là ảnh minh họa tạo bằng AI, xem [`credits.json`](moc-coffee-house/public/assets/credits.json)
 - Phòng đột biến dùng bộ cấy của [Stryker Mutator](https://stryker-mutator.io), giấy phép Apache-2.0
 - `MethodLibrary.dll` do học phần cung cấp để làm bài tập
