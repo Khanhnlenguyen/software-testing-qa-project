@@ -19,7 +19,7 @@
 Dự án cá nhân của **Nguyễn Lê Nguyên Khánh**<br>
 Học phần Đảm bảo chất lượng và Kiểm thử phần mềm, Trường Đại học Công nghiệp TP. Hồ Chí Minh
 
-[English](README.en.md) · [Tham quan](#tham-quan) · [Kết quả](#kết-quả) · [Lỗi tìm được](#lỗi-tìm-được) · [Bên trong](#bên-trong) · [Hiệu năng](#hiệu-năng) · [Chạy thử](#chạy-thử) · [DevTools](#thực-hành-chrome-devtools) · [Báo cáo](#báo-cáo)
+[English](README.en.md) · [Tham quan](#tham-quan) · [Kết quả](#kết-quả) · [Lỗi tìm được](#lỗi-tìm-được) · [Bên trong](#bên-trong) · [Hiệu năng](#hiệu-năng) · [Chạy thử](#chạy-thử) · [DevTools](#thực-hành-chrome-devtools)
 
 </div>
 
@@ -46,10 +46,9 @@ Một đơn hàng có thể hiển thị đúng trên màn hình mà vẫn sai �
 
 Sáu ly trên không phải ảnh chụp. Trình duyệt dò từng tia sáng qua thành ly, nước và đá để vẽ ra chúng, không dùng thư viện 3D. Đổi cỡ ly, độ ngọt hay lượng đá thì mực nước, màu nước và số viên đá đổi theo. Chạm vào ly để khuấy.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/charts/ly-nuoc-dark.svg">
-  <img src="docs/images/charts/ly-nuoc.svg" alt="Hình cắt của một ly cà phê sữa đá: mực nước tính từ thể tích, đá chìm 91,7%, ánh sáng khúc xạ và màu nước theo độ dày" width="100%">
-</picture>
+Hình dưới lấy từ chính phần tính toán của quầy pha: thả sáu viên đá vào ly cà phê sữa đá cỡ M, đá chìm xuống, nổi lên rồi đứng yên, mực nước dừng ở 9,5 cm.
+
+<div align="center"><img src="docs/bieu-do/ly-nuoc.png" alt="Mặt cắt ly nước với sáu viên đá, độ cao từng viên đá theo thời gian và mực nước theo lượng đổ vào" width="100%"></div>
 
 ### Phòng đột biến
 
@@ -59,10 +58,7 @@ Chọn một dòng mã, đổi `>=` thành `>`, và 150 ca unit test thật ch�
 
 Bộ kiểm thử vốn viết cho Node.js. Sơ đồ dưới đây cho thấy vì sao nó chạy được trong trình duyệt:
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/moc-mutation-lab-dark.svg">
-  <img src="docs/images/moc-mutation-lab.svg" alt="Stryker cấy đột biến vào mã nguồn, esbuild ghép với unit test, Web Worker chạy trong trình duyệt và so với kết quả trên Node" width="100%">
-</picture>
+<div align="center"><img src="docs/so-do/phong-dot-bien.svg" alt="Stryker cấy đột biến vào mã nguồn, esbuild ghép với unit test, Web Worker chạy trong trình duyệt và so với kết quả trên Node" width="100%"></div>
 
 ### Phòng mất mạng
 
@@ -70,16 +66,9 @@ Bộ kiểm thử vốn viết cho Node.js. Sơ đồ dưới đây cho thấy v
 
 Hai khách gặp đúng một chuỗi rớt gói như nhau. Người giữ khóa chống trùng có một đơn, người kia bị tính tiền ba lần. Trang này chạy chính tệp `order-service.mjs` của máy chủ.
 
-Bấm **Cho 1.000 khách đặt đơn** để xem chuyện đó xảy ra với bao nhiêu người:
+Bấm **Cho 1.000 khách đặt đơn** để xem chuyện đó xảy ra với bao nhiêu người. Trong lượt chạy dưới đây, mạng rớt 25% gói tin: 264 khách bị ghi từ hai đơn trở lên nếu mỗi lần gửi dùng một khóa mới, và không có khách nào nếu giữ nguyên khóa. Các chấm mô phỏng bám sát công thức xác suất (đường liền), bộ kiểm thử cũng kiểm tra điều này.
 
-<div align="center"><img src="docs/images/mat-mang-1000.jpg" alt="1.000 khách đặt đơn qua mạng rớt 25% gói tin: giữ khóa thì không ai trùng đơn, không giữ thì khoảng một phần tư số khách bị trùng" width="92%"></div>
-
-Kết quả mô phỏng được đối chiếu với công thức xác suất, cả trên trang lẫn trong bộ kiểm thử:
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/charts/trung-don-dark.svg">
-  <img src="docs/images/charts/trung-don.svg" alt="Tỉ lệ khách bị ghi trùng đơn theo tỉ lệ rớt gói, khi gửi lại tối đa 1, 2 và 4 lần; giữ khóa chống trùng thì luôn bằng 0" width="100%">
-</picture>
+<div align="center"><img src="docs/bieu-do/trung-don.png" alt="Tỉ lệ khách bị ghi trùng đơn theo tỉ lệ rớt gói, và số đơn mỗi khách nhận được khi giữ hoặc đổi khóa chống trùng" width="100%"></div>
 
 ### Những phần còn lại
 
@@ -98,10 +87,7 @@ Kết quả mô phỏng được đối chiếu với công thức xác suất, 
 
 ## Kết quả
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/charts/thap-kiem-thu-dark.svg">
-  <img src="docs/images/charts/thap-kiem-thu.svg" alt="Tháp kiểm thử: số ca E2E, API và unit, cùng độ phủ và điểm đột biến" width="100%">
-</picture>
+<div align="center"><img src="docs/bieu-do/tong-quan.png" alt="258 ca unit, 82 ca API, 101 ca E2E; độ phủ dòng 99,7%, nhánh 98,9%, hàm 99,4%, đột biến bị phát hiện 99,5%" width="100%"></div>
 
 | Bộ kiểm thử | Kết quả |
 |---|---|
@@ -114,40 +100,25 @@ Kết quả mô phỏng được đối chiếu với công thức xác suất, 
 
 Số liệu đo ngày 24/12/2026. Mỗi ca kiểm thử web gắn với một trong 21 yêu cầu trong [ma trận truy vết](docs/traceability.md), được sinh tự động từ kết quả chạy. Bản rút gọn:
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/charts/truy-vet-dark.svg">
-  <img src="docs/images/charts/truy-vet.svg" alt="Số ca kiểm thử của từng yêu cầu ở tầng unit, API và E2E" width="100%">
-</picture>
+<div align="center"><img src="docs/bieu-do/truy-vet.png" alt="Số ca unit, API và E2E của từng yêu cầu trong 21 yêu cầu" width="100%"></div>
 
 ### Trình duyệt nào, màn hình nào
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/charts/trinh-duyet-dark.svg">
-  <img src="docs/images/charts/trinh-duyet.svg" alt="Sáu cấu hình E2E: Chromium trên máy tính, Pixel 7, màn hình 320 px và khi mất mạng, Firefox, WebKit" width="100%">
-</picture>
+<div align="center"><img src="docs/bieu-do/trinh-duyet.png" alt="Số lượt E2E trên Chromium máy tính, Pixel 7, màn hình 320 px, khi mất mạng, Firefox và WebKit" width="92%"></div>
 
 ### Mã nào đã được chạy qua
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/charts/do-phu-dark.svg">
-  <img src="docs/images/charts/do-phu.svg" alt="Độ phủ dòng, nhánh và hàm của mã máy chủ, từng tệp chưa đạt 100%" width="100%">
-</picture>
+<div align="center"><img src="docs/bieu-do/do-phu.png" alt="Độ phủ dòng, nhánh và hàm của bảy tệp chưa đạt 100%" width="92%"></div>
 
 ### Bộ kiểm thử có bắt được lỗi không
 
 Độ phủ chỉ cho biết dòng nào đã chạy. Kiểm thử đột biến hỏi câu khó hơn: nếu dòng đó sai, có ca nào chuyển đỏ không?
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/charts/dot-bien-dark.svg">
-  <img src="docs/images/charts/dot-bien.svg" alt="Số đột biến bị phát hiện và sống sót ở từng tệp mã nguồn" width="100%">
-</picture>
+<div align="center"><img src="docs/bieu-do/dot-bien.png" alt="Số đột biến bị phát hiện và sống sót ở từng tệp mã nguồn" width="92%"></div>
 
 ### Bốn phiên bản
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/charts/phien-ban-dark.svg">
-  <img src="docs/images/charts/phien-ban.svg" alt="Số ca kiểm thử web và số lỗi được sửa ở từng phiên bản" width="100%">
-</picture>
+<div align="center"><img src="docs/bieu-do/phien-ban.png" alt="Số ca kiểm thử web tăng từ 70 lên 168, 329 rồi 441; số lỗi được sửa ở từng phiên bản" width="100%"></div>
 
 ### Vài ca đáng xem
 
@@ -172,10 +143,7 @@ Số liệu đo ngày 24/12/2026. Mỗi ca kiểm thử web gắn với một tr
 
 ## Lỗi tìm được
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/charts/loi-dark.svg">
-  <img src="docs/images/charts/loi.svg" alt="12 lỗi với mức độ, kỹ thuật tìm ra, phiên bản có lỗi và phiên bản đã sửa" width="100%">
-</picture>
+<div align="center"><img src="docs/bieu-do/loi.png" alt="12 lỗi chia theo mức độ và theo cách tìm ra" width="100%"></div>
 
 | Mã | Chuyện gì đã xảy ra | Cách sửa |
 |---|---|---|
@@ -209,28 +177,19 @@ Cách tái hiện và nguyên nhân của cả 12 lỗi nằm trong [hồ sơ l�
 
 Bộ test C# chỉ ra 11 lỗi trong thư viện được giao. Ví dụ, `Largest` luôn trả về 2147483647 và `IsLeapYear` xem năm 1900 là năm nhuận. Dự án có [bản viết lại](unit-tests/MethodLibrary.Corrected/CorrectedLibrary.cs) đúng với cả 135 ca.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/charts/thu-vien-dark.svg">
-  <img src="docs/images/charts/thu-vien.svg" alt="Từng ca đúng và sai của 13 hàm C#, bản gốc bên trái và bản viết lại bên phải" width="100%">
-</picture>
+<div align="center"><img src="docs/bieu-do/thu-vien.png" alt="Số ca đúng và sai của 13 hàm C#: bản gốc đúng 95 trên 135, bản viết lại đúng cả 135" width="100%"></div>
 
 ## Bên trong
 
 ### Một API cho cả hai môi trường
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/moc-architecture-dark.svg">
-  <img src="docs/images/moc-architecture.svg" alt="Máy chủ cục bộ và hàm Netlify cùng gọi một API, một dịch vụ đơn hàng và các quy tắc trong src/domain" width="100%">
-</picture>
+<div align="center"><img src="docs/so-do/kien-truc.svg" alt="Máy chủ cục bộ và hàm Netlify cùng gọi một API, một dịch vụ đơn hàng và các quy tắc trong src/domain" width="100%"></div>
 
 Trình duyệt, máy chủ, hàm đám mây và các phòng kiểm thử dùng chung đúng một bộ quy tắc. Lý do và đánh đổi của từng quyết định nằm trong [tài liệu kiến trúc](docs/architecture.md).
 
 ### Mất phản hồi mà không mất đơn
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/moc-order-sequence-dark.svg">
-  <img src="docs/images/moc-order-sequence.svg" alt="Mất phản hồi 201, khách gửi lại cùng Idempotency-Key và nhận đúng đơn đã tạo" width="100%">
-</picture>
+<div align="center"><img src="docs/so-do/dat-don.svg" alt="Mất phản hồi 201, khách gửi lại cùng Idempotency-Key và nhận đúng đơn đã tạo" width="100%"></div>
 
 ### Các tuyến API
 
@@ -248,10 +207,9 @@ Trình duyệt, máy chủ, hàm đám mây và các phòng kiểm thử dùng c
 
 ### Quy tắc nghiệp vụ
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/charts/gia-tri-bien-dark.svg">
-  <img src="docs/images/charts/gia-tri-bien.svg" alt="Bảy quy tắc với các giá trị ngay hai bên ranh giới và kết quả nhận hoặc từ chối" width="100%">
-</picture>
+Sáu hình dưới gọi thẳng các hàm trong `src/domain/` với nhiều giá trị quanh mỗi ngưỡng rồi vẽ lại câu trả lời:
+
+<div align="center"><img src="docs/bieu-do/quy-tac.png" alt="Phí giao, mức giảm của MOC10, FREESHIP, CHIEU20, giới hạn số ly và thời hạn hủy đơn quanh các giá trị biên" width="100%"></div>
 
 Bảng đầy đủ:
 
@@ -268,33 +226,27 @@ Bảng đầy đủ:
 
 Mỗi đơn dùng một mã. Các quy tắc nằm trong [`src/domain/`](moc-coffee-house/src/domain), dùng chung cho trình duyệt, máy chủ, hàm đám mây và bộ kiểm thử.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/moc-order-lifecycle-dark.svg">
-  <img src="docs/images/moc-order-lifecycle.svg" alt="Đơn đi từ Đã nhận, Đang pha chế, Đang giao tới Hoàn tất trong 180 giây, chỉ hủy được ở bước đầu" width="100%">
-</picture>
+<div align="center"><img src="docs/so-do/vong-doi-don.svg" alt="Đơn đi từ Đã nhận, Đang pha chế, Đang giao tới Hoàn tất trong 180 giây, chỉ hủy được ở bước đầu" width="100%"></div>
 
 ### Quy trình tự động
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/moc-ci-dark.svg">
-  <img src="docs/images/moc-ci.svg" alt="Mỗi lần đẩy mã, CI chạy lint, unit, API, so khớp tài liệu, E2E trên ba trình duyệt, Docker và unit test C#" width="100%">
-</picture>
+<div align="center"><img src="docs/so-do/ci.svg" alt="Mỗi lần đẩy mã, CI chạy lint, unit, API, so khớp số liệu, E2E trên ba trình duyệt, Docker, unit test C# và notebook biểu đồ" width="100%"></div>
 
-Số liệu trên trang này không nhập tay. Các công cụ đo ghi ra tệp, một lệnh gom lại, rồi trang Chất lượng và các biểu đồ cùng đọc từ đó:
+Số liệu trên trang này không nhập tay. Các công cụ đo ghi ra tệp, một lệnh gom lại, rồi trang Chất lượng và notebook biểu đồ cùng đọc từ đó:
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/moc-data-dark.svg">
-  <img src="docs/images/moc-data.svg" alt="Công cụ đo ghi ra tệp, npm run quality gom vào quality.json, trang Chất lượng, biểu đồ README và CI cùng đọc" width="100%">
-</picture>
+<div align="center"><img src="docs/so-do/so-lieu.svg" alt="Năm công cụ đo ghi ra tệp, npm run quality gom vào quality.json, trang Chất lượng, notebook biểu đồ và CI cùng đọc" width="100%"></div>
 
-CI vẽ lại các biểu đồ và báo lỗi nếu chúng khác số liệu đo. Cách chia tầng và kỹ thuật thiết kế ca nằm trong [chiến lược kiểm thử](docs/test-strategy.md).
+Các biểu đồ vẽ bằng Matplotlib và seaborn trong [`docs/bieu-do/bieu-do.ipynb`](docs/bieu-do/bieu-do.ipynb). Phần mô phỏng mạng, ly nước và quy tắc giá không chép lại công thức mà gọi mã JavaScript của cửa hàng.
+
+<div align="center"><img src="docs/images/notebook-truy-vet.png" alt="Notebook đang mở trong JupyterLab: mã vẽ ma trận truy vết và hình kết quả" width="100%"></div>
+
+<div align="center"><img src="docs/images/notebook-tai.png" alt="Notebook đang mở trong JupyterLab: mã vẽ kết quả đo tải và hình kết quả" width="100%"></div>
+
+CI chạy lại notebook sau mỗi lần đẩy mã và báo lỗi nếu hình cũ hơn số liệu đo. Cách chia tầng và kỹ thuật thiết kế ca nằm trong [chiến lược kiểm thử](docs/test-strategy.md).
 
 ## Hiệu năng
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/charts/lighthouse-dark.svg">
-  <img src="docs/images/charts/lighthouse.svg" alt="Điểm hiệu năng, tiếp cận, thực hành tốt và SEO của năm trang trên điện thoại và máy tính" width="100%">
-</picture>
+<div align="center"><img src="docs/bieu-do/lighthouse.png" alt="Điểm hiệu năng, tiếp cận, thực hành tốt và SEO của năm trang trên điện thoại và máy tính" width="100%"></div>
 
 Cột Thực hành tốt dừng ở 93 vì Netlify chèn một đoạn mã nội tuyến vào trang và chính sách bảo mật nội dung của dự án chặn đoạn mã đó. Dự án giữ chính sách chặt thay vì nới ra để lấy đủ điểm.
 
@@ -302,10 +254,7 @@ Bản đầu của quầy pha 3D chỉ đạt 76 điểm hiệu năng trên đi�
 
 ### Khi nhiều người cùng dùng
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/charts/tai-dark.svg">
-  <img src="docs/images/charts/tai.svg" alt="Phân bố thời gian phản hồi ở 1, 10 và 30 luồng" width="100%">
-</picture>
+<div align="center"><img src="docs/bieu-do/tai.png" alt="Phân bố thời gian phản hồi, P50, P95 và thông lượng ở 1, 10 và 30 luồng" width="100%"></div>
 
 Từ 10 lên 30 luồng, thông lượng giữ nguyên ở 315 yêu cầu/giây còn thời gian chờ tăng gần gấp ba. Tiến trình đã dùng hết công suất ở mức 10 luồng, thêm khách chỉ làm hàng đợi dài ra.
 
@@ -355,7 +304,7 @@ npx playwright install
 | `npm run docs:catalog` | Chạy lại mọi ca và sinh ma trận truy vết |
 | `npm run quality` | Gom số liệu đo cho trang Chất lượng |
 | `npm run mutation-lab` | Dựng lại dữ liệu cho Phòng đột biến khi mã hoặc ca kiểm thử đổi |
-| `npm run readme:charts` | Vẽ lại các biểu đồ trong README từ số liệu |
+| `npm run readme:charts` | Chạy lại notebook biểu đồ, cần Python và `pip install -r docs/bieu-do/requirements.txt` |
 | `npm run lighthouse -- <địa chỉ>` | Đo Lighthouse 3 lần cho mỗi trang và lấy trung vị |
 | `npm run smoke -- <địa chỉ>` | Kiểm tra nhanh một bản đang chạy |
 | `npm run lint` | Kiểm tra mã bằng ESLint |
@@ -383,12 +332,14 @@ dotnet test unit-tests/MethodLibrary.Tests
 │   ├── public/                   Sáu trang, bộ vẽ WebGL, service worker
 │   ├── tests/                    unit, api, e2e, load
 │   ├── evidence/, results/       Ảnh thực hành DevTools, dữ liệu đo gốc
-│   └── scripts/                  Sinh truy vết, phòng đột biến, số liệu, biểu đồ
+│   └── scripts/                  Sinh truy vết, phòng đột biến, số liệu
 ├── unit-tests/
 │   ├── lib/MethodLibrary.dll     Thư viện gốc của học phần
 │   ├── MethodLibrary.Corrected/  Bản viết lại đúng đặc tả
 │   └── MethodLibrary.Tests/      Mỗi hàm một tệp CSV, chạy trên cả hai bản
-├── docs/                         Kiến trúc, chiến lược, truy vết, hồ sơ lỗi, hình
+├── docs/                         Kiến trúc, chiến lược, truy vết, hồ sơ lỗi
+│   ├── bieu-do/                  Notebook và các biểu đồ
+│   └── so-do/                    Sơ đồ và tệp draw.io
 └── reports/                      Hai báo cáo và slide
 ```
 
@@ -410,18 +361,6 @@ dotnet test unit-tests/MethodLibrary.Tests
     <td><img src="moc-coffee-house/evidence/2026-10-30/31-load-dashboard.jpg" alt="Bảng kết quả đo tải trong Lab"><br><sub><b>Lab</b>: kết quả đo tải 1, 10 và 30 luồng</sub></td>
   </tr>
 </table>
-
-## Báo cáo
-
-<div align="center"><img src="docs/images/bao-cao.jpg" alt="Một số trang của hai báo cáo và slide" width="100%"></div>
-
-| Tài liệu | Tệp |
-|---|---|
-| Tìm hiểu công cụ kiểm thử Chrome DevTools | [PDF](reports/Bao-cao-Chrome-DevTools.pdf) · [Word](reports/Bao-cao-Chrome-DevTools.docx) |
-| Testing Mobile Web Applications | [PDF](reports/Bao-cao-Testing-Mobile-Web-Applications.pdf) · [Word](reports/Bao-cao-Testing-Mobile-Web-Applications.docx) |
-| Slide Chrome DevTools | [PDF](reports/Slide-Chrome-DevTools.pdf) · [PowerPoint](reports/Slide-Chrome-DevTools.pptx) |
-
-Đây là phiên bản cá nhân, biên tập tháng 12/2026. Bản nộp cho học phần vào tháng 11/2026 đứng tên Nhóm 9. Phụ lục A, B và C của báo cáo Chrome DevTools trình bày ba đợt nâng cấp lên phiên bản 2.0, 3.0 và 4.0; danh sách đầy đủ nằm trong [nhật ký thay đổi](CHANGELOG.md).
 
 ## Giới hạn
 

@@ -26,8 +26,8 @@
     "quality:check": "node scripts/generate-quality-data.mjs --check",
     "mutation-lab": "node scripts/generate-mutation-lab.mjs",
     "mutation-lab:check": "node scripts/generate-mutation-lab.mjs --check",
-    "readme:charts": "node scripts/generate-readme-charts.mjs",
-    "readme:check": "node scripts/generate-readme-charts.mjs --check",
+    "readme:charts": "jupyter nbconvert --to notebook --execute --inplace ../docs/bieu-do/bieu-do.ipynb",
+    "readme:check": "node scripts/check-notebook.mjs",
     "lighthouse": "node scripts/measure-lighthouse.mjs",
     "build": "node scripts/build-site.mjs",
     "smoke": "node scripts/smoke-test.mjs"
@@ -45,7 +45,6 @@
     "eslint": "^10.17.0",
     "fast-check": "^5.0.1",
     "globals": "^17.15.1",
-    "opentype.js": "^2.0.2",
     "prettier": "^3.10.3",
     "typed-inject": "^5.0.0",
     "yaml": "^2.9.1"

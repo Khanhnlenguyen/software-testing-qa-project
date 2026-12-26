@@ -2,10 +2,7 @@
 
 ## Tổng quan
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/moc-architecture-dark.svg">
-  <img src="images/moc-architecture.svg" alt="Máy chủ cục bộ và hàm Netlify cùng gọi một API, một dịch vụ đơn hàng và các quy tắc trong src/domain" width="100%">
-</picture>
+<div align="center"><img src="so-do/kien-truc.svg" alt="Máy chủ cục bộ và hàm Netlify cùng gọi một API, một dịch vụ đơn hàng và các quy tắc trong src/domain" width="100%"></div>
 
 API được viết theo chuẩn web: nhận `Request`, trả `Response`. Máy chủ Node.js và hàm Netlify chỉ là hai lớp vỏ mỏng quanh cùng một hàm, nên bản chạy trên máy và bản công khai không thể có hai cách tính tiền. Ca `CL06` gửi cùng 11 yêu cầu tới cả hai và so từng phản hồi.
 
@@ -30,33 +27,21 @@ API được viết theo chuẩn web: nhận `Request`, trả `Response`. Máy c
 
 ## Vòng đời đơn hàng
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/moc-order-lifecycle-dark.svg">
-  <img src="images/moc-order-lifecycle.svg" alt="Đơn đi từ Đã nhận, Đang pha chế, Đang giao tới Hoàn tất trong 180 giây, chỉ hủy được ở bước đầu" width="100%">
-</picture>
+<div align="center"><img src="so-do/vong-doi-don.svg" alt="Đơn đi từ Đã nhận, Đang pha chế, Đang giao tới Hoàn tất trong 180 giây, chỉ hủy được ở bước đầu" width="100%"></div>
 
 ## Gửi lại đơn khi mất phản hồi
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/moc-order-sequence-dark.svg">
-  <img src="images/moc-order-sequence.svg" alt="Mất phản hồi 201, khách gửi lại cùng Idempotency-Key và nhận đúng đơn đã tạo" width="100%">
-</picture>
+<div align="center"><img src="so-do/dat-don.svg" alt="Mất phản hồi 201, khách gửi lại cùng Idempotency-Key và nhận đúng đơn đã tạo" width="100%"></div>
 
 ## Phòng đột biến
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/moc-mutation-lab-dark.svg">
-  <img src="images/moc-mutation-lab.svg" alt="Stryker cấy đột biến vào mã nguồn, esbuild ghép với unit test, Web Worker chạy trong trình duyệt và so với kết quả trên Node" width="100%">
-</picture>
+<div align="center"><img src="so-do/phong-dot-bien.svg" alt="Stryker cấy đột biến vào mã nguồn, esbuild ghép với unit test, Web Worker chạy trong trình duyệt và so với kết quả trên Node" width="100%"></div>
 
 Mỗi đột biến là một công tắc trong mã đã cấy. Lượt chạy đầu trên mã gốc ghi lại ca nào đi qua công tắc nào, nên khi bật một đột biến, worker chỉ chạy những ca liên quan. Hơn 500 đột biến nhờ vậy xong trong vài giây. Đột biến nằm ở phần mã chạy lúc nạp mô-đun cần một worker mới. Đột biến tạo vòng lặp vô hạn bị ngắt sau 5 giây.
 
 ## Quy trình tự động
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/moc-ci-dark.svg">
-  <img src="images/moc-ci.svg" alt="Mỗi lần đẩy mã, CI chạy lint, unit, API, so khớp tài liệu, E2E trên ba trình duyệt, Docker và unit test C#" width="100%">
-</picture>
+<div align="center"><img src="so-do/ci.svg" alt="Mỗi lần đẩy mã, CI chạy lint, unit, API, so khớp số liệu, E2E trên ba trình duyệt, Docker, unit test C# và notebook biểu đồ" width="100%"></div>
 
 ## Triển khai
 
@@ -70,3 +55,5 @@ npm run smoke -- https://dia-chi-web
 `npm run build` sinh tiêu đề bảo mật của trang tĩnh từ chính mã máy chủ. `npm run smoke` kiểm tra 9 nhóm chức năng trên bản đang chạy, gồm cả việc 10 yêu cầu đồng thời cùng khóa chỉ tạo một đơn.
 
 Đặc tả đầy đủ của API nằm trong [openapi.yaml](openapi.yaml).
+
+Các sơ đồ trong tài liệu này vẽ bằng draw.io, tệp nguồn là [so-do.drawio](so-do/so-do.drawio).

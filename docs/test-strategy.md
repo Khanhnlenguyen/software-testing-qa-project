@@ -6,10 +6,7 @@ Bộ kiểm thử trả lời một câu hỏi: sau mỗi thay đổi, khách c�
 
 ## Phân bổ theo tầng
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/charts/thap-kiem-thu-dark.svg">
-  <img src="images/charts/thap-kiem-thu.svg" alt="Tháp kiểm thử: số ca E2E, API và unit" width="100%">
-</picture>
+<div align="center"><img src="bieu-do/tong-quan.png" alt="258 ca unit, 82 ca API, 101 ca E2E, cùng độ phủ và tỉ lệ đột biến bị phát hiện" width="100%"></div>
 
 | Tầng | Công cụ | Kiểm tra | Không kiểm tra |
 |---|---|---|---|
@@ -35,10 +32,7 @@ Mọi cấu hình bật chế độ giảm chuyển động để kết quả �
 
 ## Kỹ thuật thiết kế ca
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/charts/gia-tri-bien-dark.svg">
-  <img src="images/charts/gia-tri-bien.svg" alt="Bảy quy tắc với các giá trị ngay hai bên ranh giới và kết quả nhận hoặc từ chối" width="100%">
-</picture>
+<div align="center"><img src="bieu-do/quy-tac.png" alt="Sáu quy tắc quanh các giá trị biên, vẽ từ kết quả của chính các hàm trong src/domain" width="100%"></div>
 
 | Kỹ thuật | Áp dụng |
 |---|---|
@@ -63,7 +57,7 @@ CI chặn thay đổi khi có một trong các điều kiện sau:
 - Độ phủ dòng, nhánh hoặc hàm của `src/` dưới 95%
 - Số liệu trên trang Chất lượng lệch với danh mục ca hoặc hồ sơ lỗi
 - Dữ liệu của Phòng đột biến cũ hơn mã nguồn hoặc bộ kiểm thử
-- Biểu đồ trong README khác số liệu đo
+- Notebook biểu đồ không chạy được hoặc hình trong README cũ hơn số liệu đo
 - Ảnh Docker không dựng được hoặc không qua kiểm tra nhanh
 
 Hai phép đo sau chạy khi cần vì tốn thời gian hoặc phụ thuộc máy:

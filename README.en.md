@@ -46,7 +46,9 @@ These are not photos. The browser traces light through glass, liquid and ice in 
 
 Both customers face the same dropped packets. The one who keeps the idempotency key (left) gets one order. The other (right) is charged three times.
 
-<div align="center"><img src="docs/images/mat-mang-1000.jpg" alt="1,000 customers on a network that drops 25% of packets: none duplicated with a key, about a quarter without" width="92%"></div>
+The same experiment with 1,000 customers at each point, run through the shop's own code. Lines are the probability formula, dots are the simulation. Right: with 25% packet loss, 264 customers get two or more orders when every retry uses a new key (orange), and none do when the key is kept (blue).
+
+<div align="center"><img src="docs/bieu-do/trung-don.png" alt="Share of customers with duplicate orders by packet loss, and orders recorded per customer with and without a stable key" width="100%"></div>
 
 ### Light, dark and small screens
 
@@ -65,7 +67,7 @@ Both customers face the same dropped packets. The one who keeps the idempotency 
 | Mutation testing | **99.5%** of mutants detected (1091/1096) |
 | C# unit tests | **278/278 pass**, same data against the original library and a corrected one |
 
-Measured on 24 December 2026. The [Vietnamese README](README.md) has the full set of charts, drawn from the same data.
+Measured on 24 December 2026. The [Vietnamese README](README.md) has the full set of charts, drawn with Matplotlib in [this notebook](docs/bieu-do/bieu-do.ipynb).
 
 ## Worth a look
 

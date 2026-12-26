@@ -21,3 +21,6 @@ TestResults/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Python
+.ipynb_checkpoints/

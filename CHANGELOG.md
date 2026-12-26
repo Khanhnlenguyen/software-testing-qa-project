@@ -1,5 +1,11 @@
 # Nhật ký thay đổi
 
+## 26/12/2026
+
+- Vẽ lại toàn bộ biểu đồ của README bằng Matplotlib và seaborn trong một notebook chạy thật, thay cho bộ hình SVG cũ
+- Vẽ lại sáu sơ đồ bằng draw.io, kèm tệp nguồn
+- CI chạy lại notebook sau mỗi lần đẩy mã
+
 ## 4.0.0 – 24/12/2026
 
 ### Thêm
